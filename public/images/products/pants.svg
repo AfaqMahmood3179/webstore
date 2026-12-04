@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#EFE9DF"/>
+  <path d="M210 130H390L415 470H325L300 265L275 470H185L210 130Z" fill="#2C1E16" stroke="#1B1918" stroke-width="6" stroke-linejoin="round"/>
+  <line x1="215" y1="165" x2="385" y2="165" stroke="#C8A986" stroke-width="4"/>
+  <line x1="300" y1="130" x2="300" y2="215" stroke="#C8A986" stroke-width="4"/>
+  <text x="300" y="545" text-anchor="middle" fill="#2C1E16" font-family="Georgia, serif" font-size="22" font-weight="bold">TAILORED CHINOS &amp; PANTS</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#EFE9DF"/>
+  <rect x="130" y="190" width="340" height="220" rx="22" fill="#9A5B2F" stroke="#2C1E16" stroke-width="6"/>
+  <rect x="150" y="210" width="300" height="180" rx="14" stroke="#C8A986" stroke-width="3" stroke-dasharray="8 6"/>
+  <path d="M300 190V410" stroke="#2C1E16" stroke-width="5"/>
+  <rect x="380" y="275" width="90" height="50" rx="10" fill="#2C1E16"/>
+  <circle cx="408" cy="300" r="8" fill="#C8A986"/>
+  <text x="300" y="545" text-anchor="middle" fill="#2C1E16" font-family="Georgia, serif" font-size="22" font-weight="bold">HANDCRAFTED LEATHER WALLET</text>
+</svg>

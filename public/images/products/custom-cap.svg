@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <rect width="600" height="600" fill="#EFE9DF"/>
+  <path d="M165 310C165 200 230 155 300 155C370 155 435 200 435 310H165Z" fill="#9A5B2F" stroke="#2C1E16" stroke-width="6"/>
+  <path d="M150 310H485C450 355 375 375 290 360L150 310Z" fill="#2C1E16" stroke="#1B1918" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="260" y="215" width="80" height="45" rx="8" fill="#FAF7F2" stroke="#2C1E16" stroke-width="3"/>
+  <text x="300" y="244" text-anchor="middle" fill="#2C1E16" font-family="sans-serif" font-size="16" font-weight="bold">LOGO</text>
+  <text x="300" y="545" text-anchor="middle" fill="#2C1E16" font-family="Georgia, serif" font-size="22" font-weight="bold">CUSTOM EMBROIDERED CAP</text>
+</svg>

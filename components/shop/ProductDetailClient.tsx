@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Check, Palette, ShoppingBag } from 'lucide-react';
+import { Check, Palette, ShoppingBag, Sparkles } from 'lucide-react';
 import { formatPrice } from '@/lib/config';
 import type { ProductWithRelations } from '@/lib/supabase/types';
 import { useCartStore } from '@/store/cart';
@@ -274,6 +275,17 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
               </>
             )}
           </button>
+        </div>
+
+        {/* Photo Try-On */}
+        <div className="mt-4">
+          <Link
+            href={`/try-on?product=${product.slug}`}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-cognac/40 bg-brand-cream px-5 py-2.5 text-sm font-semibold text-brand-espresso transition hover:border-brand-cognac hover:bg-brand-sand/60"
+          >
+            <Sparkles className="h-4 w-4 text-brand-cognac" />
+            Try On With Your Photo
+          </Link>
         </div>
 
         {/* Phase 2 Customize placeholder */}

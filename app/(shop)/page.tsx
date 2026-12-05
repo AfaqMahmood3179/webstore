@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight, Sparkles, Truck, Shield } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/config';
+import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
 
@@ -12,37 +14,56 @@ export default async function HomePage({
   searchParams: Promise<{ error?: string }>;
 }) {
   const params = await searchParams;
-  const supabase = await createClient();
+  const configured = isSupabaseConfigured();
 
-  const [{ data: categoriesData }, { data: productsData }] = await Promise.all([
-    supabase
-      .from('categories')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true })
-      .order('name', { ascending: true }),
-    supabase
-      .from('products')
-      .select(
+  let categories: Category[] = [];
+  let featuredProducts: ProductWithRelations[] = [];
+
+  if (configured) {
+    const supabase = await createClient();
+    const [{ data: categoriesData }, { data: productsData }] = await Promise.all([
+      supabase
+        .from('categories')
+        .select('*')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true }),
+      supabase
+        .from('products')
+        .select(
+          `
+          *,
+          category:categories(*),
+          images:product_images(*)
         `
-        *,
-        category:categories(*),
-        images:product_images(*)
-      `
-      )
-      .eq('is_active', true)
-      .order('created_at', { ascending: false })
-      .limit(8),
-  ]);
+        )
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(8),
+    ]);
 
-  const categories = (categoriesData ?? []) as Category[];
-  const featuredProducts = (productsData ?? []) as ProductWithRelations[];
+    categories = (categoriesData ?? []) as Category[];
+    featuredProducts = (productsData ?? []) as ProductWithRelations[];
+  } else {
+    categories = DEMO_CATEGORIES;
+    featuredProducts = DEMO_PRODUCTS;
+  }
 
   const readyCategories = categories.filter((c) => !c.slug.startsWith('custom-'));
   const customCategories = categories.filter((c) => c.slug.startsWith('custom-'));
 
   return (
     <div>
+      {!configured && (
+        <div className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
+          Supabase is not configured yet. Add your project keys to{' '}
+          <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">
+            .env.local
+          </code>{' '}
+          and run <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">npm run seed</code> to load catalog data.
+        </div>
+      )}
+
       {params.error === 'unauthorized' && (
         <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-sm text-amber-900">
           You do not have permission to access the admin panel.
@@ -73,10 +94,10 @@ export default async function HomePage({
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/category/custom-uniforms"
+                href="/try-on"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
-                Explore Custom Apparel
+                Photo Try-On
               </Link>
             </div>
           </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { formatPrice } from '@/lib/config';
+import { formatPrice, isSupabaseConfigured } from '@/lib/config';
 import type { Order, Profile } from '@/lib/supabase/types';
 import { ProfileForm } from '@/components/account/ProfileForm';
 
@@ -22,6 +22,10 @@ const STATUS_BADGE: Record<string, string> = {
 };
 
 export default async function AccountPage() {
+  if (!isSupabaseConfigured()) {
+    redirect('/login?redirect=/account');
+  }
+
   const supabase = await createClient();
   const {
     data: { user },

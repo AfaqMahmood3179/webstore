@@ -1,7 +1,12 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/config';
 
 export async function requireAdmin() {
+  if (!isSupabaseConfigured()) {
+    redirect('/login?redirect=/admin');
+  }
+
   const supabase = await createClient();
   const {
     data: { user },

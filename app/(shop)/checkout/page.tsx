@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/config';
 import { CheckoutClient } from '@/components/shop/CheckoutClient';
 
 export const dynamic = 'force-dynamic';
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function CheckoutPage() {
+  if (!isSupabaseConfigured()) {
+    redirect('/login?redirect=/checkout');
+  }
+
   const supabase = await createClient();
   const {
     data: { user },

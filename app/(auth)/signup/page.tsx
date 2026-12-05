@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { isSupabaseConfigured } from '@/lib/config';
 import { SignupForm } from '@/components/auth/SignupForm';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default async function SignupPage({
 }) {
   const params = await searchParams;
   const redirectTo = params.redirect || '/account';
+  const configured = isSupabaseConfigured();
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
@@ -24,6 +26,14 @@ export default async function SignupPage({
         <p className="mt-1 text-sm text-neutral-600">
           Sign up to place Cash on Delivery orders and track deliveries.
         </p>
+
+        {!configured && (
+          <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            Supabase is not configured yet. Add your project keys to{' '}
+            <code className="font-mono">.env.local</code> to enable account
+            registration.
+          </p>
+        )}
 
         <SignupForm redirectTo={redirectTo} />
 

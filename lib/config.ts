@@ -21,6 +21,17 @@ export const STORE_CONFIG = {
 
 export type PaymentMethodId = (typeof STORE_CONFIG.paymentMethods)[number]['id'];
 
+export function isSupabaseConfigured(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return Boolean(
+    url &&
+      key &&
+      !url.includes('your-project-id') &&
+      !key.includes('your-anon-public-key')
+  );
+}
+
 export function formatPrice(amount: number | string): string {
   const num = typeof amount === 'string' ? Number(amount) : amount;
   if (!Number.isFinite(num)) return `${STORE_CONFIG.currency.symbol} 0`;

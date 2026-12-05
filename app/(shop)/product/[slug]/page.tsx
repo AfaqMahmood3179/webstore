@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/config';
+import { DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { ProductWithRelations } from '@/lib/supabase/types';
 import { ProductDetailClient } from '@/components/shop/ProductDetailClient';
 
@@ -13,6 +15,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+
+  if (!isSupabaseConfigured()) {
+    const demoProd = DEMO_PRODUCTS.find((p) => p.slug === slug);
+    return demoProd
+      ? { title: demoProd.name, description: demoProd.description ?? undefined }
+      : { title: 'Product Not Found' };
+  }
+
   const supabase = await createClient();
   const { data: product } = await supabase
     .from('products')
@@ -38,23 +48,30 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const supabase = await createClient();
+  let product: ProductWithRelations | null = null;
 
-  const { data } = await supabase
-    .from('products')
-    .select(
+  if (!isSupabaseConfigured()) {
+    product = DEMO_PRODUCTS.find((p) => p.slug === slug) ?? null;
+  } else {
+    const supabase = await createClient();
+
+    const { data } = await supabase
+      .from('products')
+      .select(
+        `
+        *,
+        category:categories(*),
+        images:product_images(*),
+        variants:product_variants(*)
       `
-      *,
-      category:categories(*),
-      images:product_images(*),
-      variants:product_variants(*)
-    `
-    )
-    .eq('slug', slug)
-    .eq('is_active', true)
-    .single();
+      )
+      .eq('slug', slug)
+      .eq('is_active', true)
+      .single();
 
-  const product = data as ProductWithRelations | null;
+    product = data as ProductWithRelations | null;
+  }
+
   if (!product) {
     notFound();
   }

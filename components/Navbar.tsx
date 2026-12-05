@@ -58,6 +58,9 @@ export async function Navbar() {
           <Link href="/category/custom-uniforms" className="hover:text-brand-cognac">
             Custom Apparel
           </Link>
+          <Link href="/try-on" className="font-semibold text-brand-cognac hover:underline">
+            Try On
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -124,6 +127,9 @@ export async function Navbar() {
         </Link>
         <Link href="/category/custom-hoodies" className="shrink-0 hover:text-brand-cognac">
           Custom Hoodies
+        </Link>
+        <Link href="/try-on" className="shrink-0 font-semibold text-brand-cognac">
+          Try On
         </Link>
       </div>
     </header>

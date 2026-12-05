@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/config';
+import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
 
@@ -13,6 +15,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+
+  if (!isSupabaseConfigured()) {
+    const demoCat = DEMO_CATEGORIES.find((c) => c.slug === slug);
+    return demoCat
+      ? { title: demoCat.name, description: `Shop ${demoCat.name}.` }
+      : { title: 'Category Not Found' };
+  }
+
   const supabase = await createClient();
   const { data: category } = await supabase
     .from('categories')
@@ -44,49 +54,67 @@ export default async function CategoryPage({
   const minPrice = sp.minPrice ? Number(sp.minPrice) : null;
   const maxPrice = sp.maxPrice ? Number(sp.maxPrice) : null;
 
-  const supabase = await createClient();
+  let category: Category | null = null;
+  let products: ProductWithRelations[] = [];
 
-  const { data: categoryData } = await supabase
-    .from('categories')
-    .select('*')
-    .eq('slug', slug)
-    .eq('is_active', true)
-    .single();
-
-  const category = categoryData as Category | null;
-  if (!category) {
-    notFound();
-  }
-
-  let query = supabase
-    .from('products')
-    .select(
-      `
-      *,
-      category:categories(*),
-      images:product_images(*)
-    `
-    )
-    .eq('category_id', category.id)
-    .eq('is_active', true);
-
-  if (minPrice !== null && Number.isFinite(minPrice)) {
-    query = query.gte('base_price', minPrice);
-  }
-  if (maxPrice !== null && Number.isFinite(maxPrice)) {
-    query = query.lte('base_price', maxPrice);
-  }
-
-  if (sort === 'price_asc') {
-    query = query.order('base_price', { ascending: true });
-  } else if (sort === 'price_desc') {
-    query = query.order('base_price', { ascending: false });
+  if (!isSupabaseConfigured()) {
+    category = DEMO_CATEGORIES.find((c) => c.slug === slug) ?? null;
+    if (!category) notFound();
+    products = DEMO_PRODUCTS.filter((p) => {
+      if (p.category?.slug !== slug) return false;
+      if (minPrice !== null && Number.isFinite(minPrice) && p.base_price < minPrice) return false;
+      if (maxPrice !== null && Number.isFinite(maxPrice) && p.base_price > maxPrice) return false;
+      return true;
+    }).sort((a, b) => {
+      if (sort === 'price_asc') return a.base_price - b.base_price;
+      if (sort === 'price_desc') return b.base_price - a.base_price;
+      return 0;
+    });
   } else {
-    query = query.order('created_at', { ascending: false });
-  }
+    const supabase = await createClient();
 
-  const { data: productsData } = await query;
-  const products = (productsData ?? []) as ProductWithRelations[];
+    const { data: categoryData } = await supabase
+      .from('categories')
+      .select('*')
+      .eq('slug', slug)
+      .eq('is_active', true)
+      .single();
+
+    category = categoryData as Category | null;
+    if (!category) {
+      notFound();
+    }
+
+    let query = supabase
+      .from('products')
+      .select(
+        `
+        *,
+        category:categories(*),
+        images:product_images(*)
+      `
+      )
+      .eq('category_id', category.id)
+      .eq('is_active', true);
+
+    if (minPrice !== null && Number.isFinite(minPrice)) {
+      query = query.gte('base_price', minPrice);
+    }
+    if (maxPrice !== null && Number.isFinite(maxPrice)) {
+      query = query.lte('base_price', maxPrice);
+    }
+
+    if (sort === 'price_asc') {
+      query = query.order('base_price', { ascending: true });
+    } else if (sort === 'price_desc') {
+      query = query.order('base_price', { ascending: false });
+    } else {
+      query = query.order('created_at', { ascending: false });
+    }
+
+    const { data: productsData } = await query;
+    products = (productsData ?? []) as ProductWithRelations[];
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">

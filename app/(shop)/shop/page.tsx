@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
+import { isSupabaseConfigured } from '@/lib/config';
+import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
 
@@ -31,48 +33,66 @@ export default async function ShopPage({
       ? params.type
       : null;
 
-  const supabase = await createClient();
+  const configured = isSupabaseConfigured();
+  let products: ProductWithRelations[] = [];
+  let categories: Category[] = [];
 
-  let query = supabase
-    .from('products')
-    .select(
+  if (configured) {
+    const supabase = await createClient();
+
+    let query = supabase
+      .from('products')
+      .select(
+        `
+        *,
+        category:categories(*),
+        images:product_images(*)
       `
-      *,
-      category:categories(*),
-      images:product_images(*)
-    `
-    )
-    .eq('is_active', true);
+      )
+      .eq('is_active', true);
 
-  if (minPrice !== null && Number.isFinite(minPrice)) {
-    query = query.gte('base_price', minPrice);
-  }
-  if (maxPrice !== null && Number.isFinite(maxPrice)) {
-    query = query.lte('base_price', maxPrice);
-  }
-  if (productType) {
-    query = query.eq('product_type', productType);
-  }
+    if (minPrice !== null && Number.isFinite(minPrice)) {
+      query = query.gte('base_price', minPrice);
+    }
+    if (maxPrice !== null && Number.isFinite(maxPrice)) {
+      query = query.lte('base_price', maxPrice);
+    }
+    if (productType) {
+      query = query.eq('product_type', productType);
+    }
 
-  if (sort === 'price_asc') {
-    query = query.order('base_price', { ascending: true });
-  } else if (sort === 'price_desc') {
-    query = query.order('base_price', { ascending: false });
+    if (sort === 'price_asc') {
+      query = query.order('base_price', { ascending: true });
+    } else if (sort === 'price_desc') {
+      query = query.order('base_price', { ascending: false });
+    } else {
+      query = query.order('created_at', { ascending: false });
+    }
+
+    const [{ data: productsData }, { data: categoriesData }] = await Promise.all([
+      query,
+      supabase
+        .from('categories')
+        .select('*')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true }),
+    ]);
+
+    products = (productsData ?? []) as ProductWithRelations[];
+    categories = (categoriesData ?? []) as Category[];
   } else {
-    query = query.order('created_at', { ascending: false });
+    categories = DEMO_CATEGORIES;
+    products = DEMO_PRODUCTS.filter((p) => {
+      if (minPrice !== null && Number.isFinite(minPrice) && p.base_price < minPrice) return false;
+      if (maxPrice !== null && Number.isFinite(maxPrice) && p.base_price > maxPrice) return false;
+      if (productType && p.product_type !== productType) return false;
+      return true;
+    }).sort((a, b) => {
+      if (sort === 'price_asc') return a.base_price - b.base_price;
+      if (sort === 'price_desc') return b.base_price - a.base_price;
+      return 0;
+    });
   }
-
-  const [{ data: productsData }, { data: categoriesData }] = await Promise.all([
-    query,
-    supabase
-      .from('categories')
-      .select('*')
-      .eq('is_active', true)
-      .order('sort_order', { ascending: true }),
-  ]);
-
-  const products = (productsData ?? []) as ProductWithRelations[];
-  const categories = (categoriesData ?? []) as Category[];
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">

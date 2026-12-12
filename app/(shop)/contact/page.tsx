@@ -1,0 +1,92 @@
+import type { Metadata } from 'next';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { getWebsiteContentMap } from '@/lib/cms';
+import { ContactForm } from '@/components/shop/ContactForm';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Contact Us',
+  description: 'Contact Hide and Wear for retail support or B2B trade inquiries.',
+};
+
+export default async function ContactPage() {
+  const cms = await getWebsiteContentMap();
+  const contact = cms.contact;
+  const info = contact.data as {
+    email?: string;
+    phone?: string;
+    whatsapp?: string;
+    address?: string;
+    hours?: string;
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="mb-8">
+        <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
+          {contact.subtitle || 'Support & Trade Desk'}
+        </span>
+        <h1 className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
+          {contact.title || 'Get in Touch'}
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm text-slate-300">{contact.body}</p>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-4">
+          <div className="glass-panel space-y-4 p-6 text-sm">
+            {info.email && (
+              <div className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 text-brand-amber" />
+                <div>
+                  <p className="text-xs font-semibold uppercase text-slate-400">
+                    Email
+                  </p>
+                  <p className="text-white">{info.email}</p>
+                </div>
+              </div>
+            )}
+            {info.phone && (
+              <div className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 text-brand-amber" />
+                <div>
+                  <p className="text-xs font-semibold uppercase text-slate-400">
+                    Phone / WhatsApp
+                  </p>
+                  <p className="text-white">{info.phone}</p>
+                </div>
+              </div>
+            )}
+            {info.address && (
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 text-brand-amber" />
+                <div>
+                  <p className="text-xs font-semibold uppercase text-slate-400">
+                    Address
+                  </p>
+                  <p className="text-white">{info.address}</p>
+                </div>
+              </div>
+            )}
+            {info.hours && (
+              <div className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-4 w-4 text-brand-amber" />
+                <div>
+                  <p className="text-xs font-semibold uppercase text-slate-400">
+                    Working Hours
+                  </p>
+                  <p className="text-white">{info.hours}</p>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="lg:col-span-8">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -3,6 +3,8 @@
 import { revalidatePath } from 'next/cache';
 import { assertAdminAction } from '@/lib/auth/admin';
 import { orderStatusSchema } from '@/lib/validators/order';
+import { logAdminActivity } from '@/lib/admin/audit';
+import { notifyOrderStatusUpdated } from '@/lib/email/mailer';
 
 export interface OrderStatusState {
   error?: string;
@@ -33,6 +35,20 @@ export async function updateOrderStatusAction(
   if (error) {
     return { error: error.message };
   }
+
+  await logAdminActivity({
+    supabase: auth.supabase,
+    actorId: auth.user.id,
+    action: 'order_status_updated',
+    entityType: 'order',
+    entityId: parsed.data.orderId,
+    metadata: { status: parsed.data.status },
+  });
+
+  await notifyOrderStatusUpdated({
+    orderId: parsed.data.orderId,
+    newStatus: parsed.data.status,
+  });
 
   revalidatePath('/admin');
   revalidatePath('/admin/orders');

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { STORE_CONFIG } from '@/lib/config';
+import { getWebsiteContentMap } from '@/lib/cms';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -13,14 +14,23 @@ const playfair = Playfair_Display({
   variable: '--font-serif',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${STORE_CONFIG.name} — ${STORE_CONFIG.tagline}`,
-    template: `%s | ${STORE_CONFIG.name}`,
-  },
-  description:
-    'Shop handcrafted leather jackets, wallets, belts, bags, pants, and customizable uniforms, caps, shirts, and hoodies with Cash on Delivery across Pakistan.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getWebsiteContentMap();
+  const seo = cms.seo;
+  const keywords =
+    typeof seo?.data?.keywords === 'string' ? seo.data.keywords : undefined;
+
+  return {
+    title: {
+      default: seo?.title || `${STORE_CONFIG.name} — ${STORE_CONFIG.tagline}`,
+      template: `%s | ${STORE_CONFIG.name}`,
+    },
+    description:
+      seo?.body ||
+      'Shop handcrafted leather jackets, wallets, belts, bags, pants, and request B2B custom OEM leather and apparel manufacturing.',
+    keywords,
+  };
+}
 
 export default function RootLayout({
   children,

@@ -332,14 +332,20 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
           </button>
         </div>
 
-        {/* Photo Try-On */}
-        <div className="mt-4">
+        {/* Photo Try-On & B2B Quote */}
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           <Link
             href={`/try-on?product=${product.slug}`}
-            className="glass-pill inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.14]"
+            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.14]"
           >
             <Sparkles className="h-4 w-4 text-brand-amber" />
-            Try On With Your Photo
+            Try On Photo
+          </Link>
+          <Link
+            href={`/inquiry?product=${product.id}`}
+            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-brand-tan transition hover:bg-white/[0.14]"
+          >
+            Request B2B Quote
           </Link>
         </div>
 

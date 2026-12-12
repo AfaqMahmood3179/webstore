@@ -125,3 +125,215 @@ export interface TryonPhoto {
   file_path: string;
   created_at: string;
 }
+
+// Phase 2 B2B, CRM, Quotations, CMS & Audit types
+export type BuyerStatus = 'lead' | 'active' | 'vip' | 'inactive' | 'blocked';
+
+export type InquiryStatus =
+  | 'New'
+  | 'Contacted'
+  | 'Qualified'
+  | 'Quotation Sent'
+  | 'Negotiation'
+  | 'Sample Requested'
+  | 'Converted'
+  | 'Rejected'
+  | 'Archived';
+
+export type RfqStatus =
+  | 'New'
+  | 'Under Review'
+  | 'Quoted'
+  | 'Approved'
+  | 'Declined'
+  | 'Archived';
+
+export type QuotationStatus =
+  | 'Draft'
+  | 'Sent'
+  | 'Viewed'
+  | 'Accepted'
+  | 'Rejected'
+  | 'Expired';
+
+export type ContactStatus = 'new' | 'read' | 'replied' | 'archived';
+
+export interface Buyer {
+  id: string;
+  profile_id: string | null;
+  contact_name: string;
+  company_name: string;
+  email: string;
+  phone: string | null;
+  country: string | null;
+  website: string | null;
+  status: BuyerStatus;
+  internal_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AttachmentMeta {
+  path: string;
+  name: string;
+  mime_type: string;
+  size_bytes: number;
+}
+
+export interface Inquiry {
+  id: string;
+  buyer_id: string | null;
+  name: string;
+  company: string;
+  business_email: string;
+  phone: string;
+  country: string;
+  website: string | null;
+  product_id: string | null;
+  product_name: string | null;
+  inquiry_type: string;
+  estimated_quantity: number | null;
+  material_requirements: string | null;
+  customization_requirements: string | null;
+  target_market: string | null;
+  additional_message: string | null;
+  attachments: AttachmentMeta[];
+  status: InquiryStatus;
+  assigned_to: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface InquiryNote {
+  id: string;
+  inquiry_id: string;
+  author_id: string | null;
+  note: string;
+  created_at: string;
+  author?: Pick<Profile, 'id' | 'full_name'> | null;
+}
+
+export interface InquiryHistoryItem {
+  id: string;
+  inquiry_id: string;
+  actor_id: string | null;
+  action: string;
+  from_value: string | null;
+  to_value: string | null;
+  created_at: string;
+  actor?: Pick<Profile, 'id' | 'full_name'> | null;
+}
+
+export interface Rfq {
+  id: string;
+  buyer_id: string | null;
+  inquiry_id: string | null;
+  profile_id: string | null;
+  buyer_name: string;
+  company: string;
+  email: string;
+  phone: string;
+  category_id: string | null;
+  product_specifications: string;
+  material: string;
+  colors: string | null;
+  sizes: string | null;
+  quantity: number;
+  branding_requirements: string | null;
+  packaging_requirements: string | null;
+  destination_country: string;
+  reference_images: AttachmentMeta[];
+  additional_instructions: string | null;
+  status: RfqStatus;
+  internal_notes: string | null;
+  created_at: string;
+  updated_at: string;
+  category?: Pick<Category, 'id' | 'name' | 'slug'> | null;
+}
+
+export interface QuotationItem {
+  id: string;
+  quotation_id: string;
+  product_id: string | null;
+  title: string;
+  specifications: string | null;
+  quantity: number;
+  unit_price: number;
+  line_total: number;
+  sort_order: number;
+}
+
+export interface Quotation {
+  id: string;
+  quote_number: string;
+  buyer_id: string;
+  inquiry_id: string | null;
+  rfq_id: string | null;
+  status: QuotationStatus;
+  currency: string;
+  subtotal: number;
+  shipping_cost: number;
+  discount: number;
+  total: number;
+  valid_until: string;
+  payment_terms: string;
+  delivery_terms: string;
+  notes: string | null;
+  created_by: string | null;
+  sent_at: string | null;
+  created_at: string;
+  updated_at: string;
+  buyer?: Buyer | null;
+  items?: QuotationItem[];
+}
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  subject: string;
+  message: string;
+  status: ContactStatus;
+  internal_notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WebsiteContent {
+  id: string;
+  key: string;
+  section: string;
+  title: string | null;
+  subtitle: string | null;
+  body: string | null;
+  data: Record<string, unknown>;
+  is_published: boolean;
+  updated_by: string | null;
+  updated_at: string;
+}
+
+export interface MediaAsset {
+  id: string;
+  bucket: string;
+  file_path: string;
+  public_url: string;
+  file_name: string;
+  mime_type: string | null;
+  size_bytes: number | null;
+  folder: string;
+  uploaded_by: string | null;
+  created_at: string;
+}
+
+export interface AdminActivityLog {
+  id: string;
+  actor_id: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  metadata: Record<string, unknown>;
+  created_at: string;
+  actor?: Pick<Profile, 'id' | 'full_name'> | null;
+}
+

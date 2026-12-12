@@ -52,37 +52,43 @@ export async function Navbar() {
         <nav className="hidden items-center gap-1 rounded-full bg-white/[0.04] p-1 text-xs font-medium text-slate-300 md:flex">
           <Link
             href="/shop"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
           >
-            All Products
+            Shop
           </Link>
           <Link
             href="/category/leather-jackets"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
           >
             Jackets
           </Link>
           <Link
-            href="/category/wallets"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
-          >
-            Wallets &amp; Belts
-          </Link>
-          <Link
             href="/category/hand-bags"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
           >
             Bags
           </Link>
           <Link
-            href="/category/custom-uniforms"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
+            href="/inquiry"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
           >
-            Custom
+            B2B Quote
+          </Link>
+          <Link
+            href="/rfq"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
+          >
+            RFQ
+          </Link>
+          <Link
+            href="/about"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-white"
+          >
+            About
           </Link>
           <Link
             href="/try-on"
-            className="inline-flex items-center gap-1 rounded-full bg-brand-cognac/20 px-3.5 py-1.5 font-semibold text-brand-tan transition hover:bg-brand-cognac hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-brand-cognac/20 px-3 py-1.5 font-semibold text-brand-tan transition hover:bg-brand-cognac hover:text-white"
           >
             <Sparkles className="h-3 w-3" />
             Try On

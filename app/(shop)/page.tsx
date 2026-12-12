@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Move3d, Shield, Sparkles, Truck } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
+import { getWebsiteContentMap } from '@/lib/cms';
 import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
@@ -19,6 +20,19 @@ export default async function HomePage({
 }) {
   const params = await searchParams;
   const configured = isSupabaseConfigured();
+  const cms = await getWebsiteContentMap();
+  const heroCms = cms.hero;
+  const heroData = (heroCms?.data ?? {}) as Record<string, string>;
+  const faqs = Array.isArray(cms.faqs?.data?.items)
+    ? (cms.faqs.data.items as Array<{ question: string; answer: string }>)
+    : [];
+  const testimonials = Array.isArray(cms.testimonials?.data?.items)
+    ? (cms.testimonials.data.items as Array<{
+        author: string;
+        role: string;
+        quote: string;
+      }>)
+    : [];
 
   let categories: Category[] = [];
   let featuredProducts: ProductWithRelations[] = [];
@@ -99,37 +113,40 @@ export default async function HomePage({
           <div className="space-y-6 lg:col-span-6">
             <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-tan">
               <Move3d className="h-3.5 w-3.5 text-brand-cognac" />
-              Spatial Leather &amp; Apparel Atelier
+              {heroCms?.subtitle || 'Spatial Leather & Apparel Atelier'}
             </span>
 
             <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl">
-              Crafted in{' '}
-              <span className="bg-gradient-to-r from-brand-tan via-brand-amber to-brand-cognac bg-clip-text text-transparent">
-                Full-Grain
-              </span>{' '}
-              Depth.
+              {heroCms?.title || (
+                <>
+                  Crafted in{' '}
+                  <span className="bg-gradient-to-r from-brand-tan via-brand-amber to-brand-cognac bg-clip-text text-transparent">
+                    Full-Grain
+                  </span>{' '}
+                  Depth.
+                </>
+              )}
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Inspect handcrafted leather jackets, wallets, belts, and bags in
-              interactive 3D, or preview any garment directly on your photo before
-              ordering with Cash on Delivery.
+              {heroCms?.body ||
+                'Inspect handcrafted leather jackets, wallets, belts, and bags in interactive 3D, or preview any garment directly on your photo before ordering with Cash on Delivery.'}
             </p>
 
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/shop"
+                href={heroData.primaryCtaHref || '/shop'}
                 className="inline-flex items-center gap-2 rounded-full bg-brand-cognac px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.4)] transition hover:scale-[1.02] hover:bg-brand-amber"
               >
-                Explore Drops
+                {heroData.primaryCtaLabel || 'Explore Drops'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/try-on"
+                href={heroData.secondaryCtaHref || '/inquiry'}
                 className="glass-pill inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.15]"
               >
                 <Sparkles className="h-4 w-4 text-brand-tan" />
-                Photo Try-On
+                {heroData.secondaryCtaLabel || 'Request B2B Quote'}
               </Link>
             </div>
 
@@ -275,15 +292,75 @@ export default async function HomePage({
                 a fitting snapshot before placing your order.
               </p>
             </div>
-            <Link
-              href="/try-on"
-              className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-obsidian shadow-lg transition hover:bg-brand-tan"
-            >
-              Launch Try-On Studio &rarr;
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/try-on"
+                className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-obsidian shadow-lg transition hover:bg-brand-tan"
+              >
+                Launch Try-On Studio &rarr;
+              </Link>
+              <Link
+                href="/rfq"
+                className="glass-pill shrink-0 px-6 py-3 text-sm font-semibold text-white hover:bg-white/[0.15]"
+              >
+                Submit Custom RFQ
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
+      {/* CMS Testimonials & FAQs */}
+      {(testimonials.length > 0 || faqs.length > 0) && (
+        <section className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-2">
+          {testimonials.length > 0 && (
+            <div className="glass-panel p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
+                {cms.testimonials?.subtitle || 'Client Feedback'}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-white">
+                {cms.testimonials?.title || 'What Buyers Say'}
+              </h2>
+              <div className="mt-4 space-y-3">
+                {testimonials.slice(0, 3).map((t, i) => (
+                  <div key={i} className="glass-card p-4">
+                    <p className="text-sm italic text-slate-200">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-brand-tan">
+                      {t.author} &middot;{' '}
+                      <span className="font-normal text-slate-400">{t.role}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {faqs.length > 0 && (
+            <div className="glass-panel p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
+                {cms.faqs?.subtitle || 'FAQs'}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-white">
+                {cms.faqs?.title || 'Frequently Asked Questions'}
+              </h2>
+              <div className="mt-4 space-y-3">
+                {faqs.slice(0, 4).map((f, i) => (
+                  <div key={i} className="glass-card p-4">
+                    <p className="text-sm font-semibold text-white">
+                      {f.question}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      {f.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }

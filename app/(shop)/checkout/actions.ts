@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { createClient } from '@/lib/supabase/server';
 import { checkoutSchema, type CheckoutInput } from '@/lib/validators/order';
+import { notifyOrderPlaced } from '@/lib/email/mailer';
 
 export interface PlaceOrderResult {
   error?: string;
@@ -53,6 +54,14 @@ export async function placeOrderAction(
   revalidatePath('/account');
   revalidatePath('/admin');
   revalidatePath('/admin/orders');
+
+  // Order is already persisted; send email confirmation/alert gracefully
+  await notifyOrderPlaced({
+    orderId: String(orderId),
+    userId: user.id,
+    shippingName: parsed.data.shipping_name,
+    shippingCity: parsed.data.shipping_city,
+  });
 
   return { orderId: String(orderId) };
 }

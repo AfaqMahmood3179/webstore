@@ -277,7 +277,7 @@ export function TryOnStudio({
       <div className="lg:col-span-7">
         <div
           ref={stageRef}
-          className="relative mx-auto aspect-[3/4] w-full max-w-lg overflow-hidden rounded-2xl border border-brand-sand bg-brand-sand/40 shadow-sm select-none"
+          className="glass-panel relative mx-auto aspect-[3/4] w-full max-w-lg overflow-hidden select-none"
         >
           {/* Base Photo */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -342,27 +342,27 @@ export function TryOnStudio({
       {/* Controls Panel */}
       <div className="space-y-6 lg:col-span-5">
         {/* Step 1: Your Photo */}
-        <div className="rounded-2xl border border-brand-sand bg-white p-5">
-          <h2 className="font-serif text-lg font-bold text-brand-espresso">
+        <div className="glass-panel p-5">
+          <h2 className="font-serif text-lg font-bold text-white">
             1. Your Photo
           </h2>
-          <p className="mt-1 text-xs text-neutral-600">
+          <p className="mt-1 text-xs text-slate-300">
             Upload a front-facing photo (JPG, PNG, or WebP, max 5MB).
           </p>
 
           {errorMessage && (
-            <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+            <p className="mt-3 rounded-lg bg-red-500/20 px-3 py-2 text-xs text-red-200">
               {errorMessage}
             </p>
           )}
           {statusMessage && (
-            <p className="mt-3 rounded-lg bg-brand-sand/60 px-3 py-2 text-xs text-brand-espresso">
+            <p className="mt-3 rounded-lg bg-white/10 px-3 py-2 text-xs text-brand-tan">
               {statusMessage}
             </p>
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-brand-espresso px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-cognac">
+            <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-brand-cognac px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-brand-amber">
               <Upload className="h-3.5 w-3.5" />
               {uploading ? 'Uploading...' : 'Upload Photo'}
               <input
@@ -377,16 +377,16 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setPhotoUrl(SAMPLE_SILHOUETTE_URL)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-brand-sand px-3.5 py-2.5 text-xs font-semibold text-brand-espresso hover:bg-brand-sand/40"
+              className="glass-pill inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/[0.15]"
             >
-              <UserRound className="h-3.5 w-3.5" />
+              <UserRound className="h-3.5 w-3.5 text-brand-tan" />
               Sample Model
             </button>
           </div>
 
           {savedPhotos.length > 0 && (
             <div className="mt-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Your Saved Photos
               </p>
               <div className="mt-2 grid grid-cols-4 gap-2">
@@ -396,7 +396,7 @@ export function TryOnStudio({
                     className={`relative aspect-square overflow-hidden rounded-lg border-2 ${
                       photoUrl === sp.signedUrl
                         ? 'border-brand-cognac'
-                        : 'border-brand-sand'
+                        : 'border-white/15'
                     }`}
                   >
                     <button
@@ -415,7 +415,7 @@ export function TryOnStudio({
                       type="button"
                       onClick={() => handleDeleteSavedPhoto(sp.id)}
                       aria-label="Delete saved photo"
-                      className="absolute right-1 top-1 rounded bg-white/90 p-0.5 text-red-600 shadow hover:bg-red-50"
+                      className="absolute right-1 top-1 rounded bg-black/70 p-0.5 text-red-400 shadow hover:bg-black"
                     >
                       <Trash2 className="h-3 w-3" />
                     </button>
@@ -427,8 +427,8 @@ export function TryOnStudio({
         </div>
 
         {/* Step 2: Choose Garment */}
-        <div className="rounded-2xl border border-brand-sand bg-white p-5">
-          <h2 className="font-serif text-lg font-bold text-brand-espresso">
+        <div className="glass-panel p-5">
+          <h2 className="font-serif text-lg font-bold text-white">
             2. Choose Product
           </h2>
 
@@ -438,7 +438,7 @@ export function TryOnStudio({
               setSelectedProductId(e.target.value);
               setTransform(DEFAULT_TRANSFORM);
             }}
-            className="mt-3 w-full rounded-xl border border-neutral-300 px-3 py-2.5 text-sm"
+            className="glass-input mt-3 [&>option]:bg-brand-charcoal [&>option]:text-white"
           >
             {products.map((p) => (
               <option key={p.id} value={p.id}>
@@ -449,15 +449,15 @@ export function TryOnStudio({
 
           {selectedProduct && (
             <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-              <span className="text-neutral-600">
+              <span className="text-slate-300">
                 {selectedProduct.category?.name ?? 'Catalog item'} &middot;{' '}
-                <strong className="text-brand-espresso">
+                <strong className="text-brand-amber">
                   {formatPrice(selectedProduct.base_price)}
                 </strong>
               </span>
               <Link
                 href={`/product/${selectedProduct.slug}`}
-                className="font-semibold text-brand-cognac hover:underline"
+                className="font-semibold text-brand-tan hover:underline"
               >
                 View Product &rarr;
               </Link>
@@ -466,13 +466,13 @@ export function TryOnStudio({
         </div>
 
         {/* Step 3: Adjust Fit */}
-        <div className="rounded-2xl border border-brand-sand bg-white p-5 space-y-4">
-          <h2 className="font-serif text-lg font-bold text-brand-espresso">
+        <div className="glass-panel p-5 space-y-4">
+          <h2 className="font-serif text-lg font-bold text-white">
             3. Adjust Fit
           </h2>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-neutral-600">
+            <div className="flex justify-between text-xs font-medium text-slate-300">
               <span>Size</span>
               <span>{transform.widthPct}%</span>
             </div>
@@ -489,7 +489,7 @@ export function TryOnStudio({
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-neutral-600">
+            <div className="flex justify-between text-xs font-medium text-slate-300">
               <span>Rotation</span>
               <span>{transform.rotation}&deg;</span>
             </div>
@@ -506,7 +506,7 @@ export function TryOnStudio({
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-neutral-600">
+            <div className="flex justify-between text-xs font-medium text-slate-300">
               <span>Opacity</span>
               <span>{Math.round(transform.opacity * 100)}%</span>
             </div>
@@ -529,7 +529,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setTransform((t) => ({ ...t, flipX: !t.flipX }))}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-300 px-3 py-2 text-xs font-semibold text-brand-espresso hover:bg-neutral-50"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/[0.15]"
             >
               <FlipHorizontal2 className="h-3.5 w-3.5" />
               Flip
@@ -537,7 +537,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setTransform(DEFAULT_TRANSFORM)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-300 px-3 py-2 text-xs font-semibold text-brand-espresso hover:bg-neutral-50"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/[0.15]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset
@@ -545,7 +545,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={handleDownloadPreview}
-              className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-brand-cognac px-4 py-2 text-xs font-semibold text-white hover:bg-brand-espresso"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-brand-cognac px-4 py-2 text-xs font-semibold text-white hover:bg-brand-amber"
             >
               <Download className="h-3.5 w-3.5" />
               Save Snapshot

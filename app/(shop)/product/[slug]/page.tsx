@@ -78,8 +78,8 @@ export default async function ProductPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <nav className="mb-6 text-xs text-neutral-500">
-        <Link href="/" className="hover:text-brand-cognac">
+      <nav className="mb-6 text-xs text-slate-400">
+        <Link href="/" className="hover:text-brand-tan">
           Home
         </Link>{' '}
         /{' '}
@@ -87,14 +87,14 @@ export default async function ProductPage({
           <>
             <Link
               href={`/category/${product.category.slug}`}
-              className="hover:text-brand-cognac"
+              className="hover:text-brand-tan"
             >
               {product.category.name}
             </Link>{' '}
             /{' '}
           </>
         )}
-        <span className="font-medium text-brand-espresso">{product.name}</span>
+        <span className="font-medium text-white">{product.name}</span>
       </nav>
 
       <ProductDetailClient product={product} />

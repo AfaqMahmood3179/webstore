@@ -3,10 +3,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { Check, Palette, ShoppingBag, Sparkles } from 'lucide-react';
+import {
+  Check,
+  Images,
+  Move3d,
+  Palette,
+  ShoppingBag,
+  Sparkles,
+  Truck,
+} from 'lucide-react';
 import { formatPrice } from '@/lib/config';
 import type { ProductWithRelations } from '@/lib/supabase/types';
 import { useCartStore } from '@/store/cart';
+import { Product3DShowcase } from '@/components/shop/Product3DShowcase';
 
 export function ProductDetailClient({ product }: { product: ProductWithRelations }) {
   const images = useMemo(
@@ -15,6 +24,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
   );
   const variants = useMemo(() => product.variants ?? [], [product.variants]);
 
+  const [viewMode, setViewMode] = useState<'3d' | 'gallery'>('3d');
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const uniqueSizes = useMemo(
@@ -39,7 +49,6 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
 
   const addItem = useCartStore((s) => s.addItem);
 
-  // Find exact matching variant for chosen size + color
   const selectedVariant = useMemo(() => {
     if (variants.length === 0) return null;
     return (
@@ -85,31 +94,75 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
   }
 
   return (
-    <div className="grid gap-8 md:grid-cols-2">
-      {/* Gallery */}
-      <div>
-        <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-brand-sand bg-white">
-          <Image
-            src={activeImageUrl}
-            alt={product.name}
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover"
-          />
+    <div className="grid gap-8 lg:grid-cols-12">
+      {/* Left: 3D Rotate Stage / Gallery Toggle */}
+      <div className="space-y-4 lg:col-span-6">
+        <div className="flex items-center justify-between">
+          <div className="glass-pill inline-flex p-1">
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                viewMode === '3d'
+                  ? 'bg-brand-cognac text-white'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Move3d className="h-3.5 w-3.5" />
+              3D Spatial
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('gallery')}
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                viewMode === 'gallery'
+                  ? 'bg-brand-cognac text-white'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Images className="h-3.5 w-3.5" />
+              Photos ({Math.max(1, images.length)})
+            </button>
+          </div>
         </div>
 
+        {viewMode === '3d' ? (
+          <Product3DShowcase
+            showInfoChip={false}
+            items={[
+              {
+                id: product.id,
+                name: product.name,
+                slug: product.slug,
+                price: activePrice,
+                imageUrl: activeImageUrl,
+              },
+            ]}
+          />
+        ) : (
+          <div className="glass-panel relative aspect-square w-full overflow-hidden">
+            <Image
+              src={activeImageUrl}
+              alt={product.name}
+              fill
+              priority
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-contain p-6"
+            />
+          </div>
+        )}
+
         {images.length > 1 && (
-          <div className="mt-3 grid grid-cols-5 gap-2">
+          <div className="grid grid-cols-5 gap-2">
             {images.map((img, idx) => (
               <button
                 key={img.id}
                 type="button"
                 onClick={() => setActiveImageIndex(idx)}
-                className={`relative aspect-square overflow-hidden rounded-xl border-2 transition ${
+                className={`glass-card relative aspect-square overflow-hidden border-2 transition ${
                   idx === activeImageIndex
                     ? 'border-brand-cognac'
-                    : 'border-brand-sand hover:border-brand-tan'
+                    : 'border-white/10 hover:border-white/30'
                 }`}
               >
                 <Image
@@ -125,24 +178,24 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         )}
       </div>
 
-      {/* Product Info */}
-      <div>
+      {/* Right: Spatial Product Info Card */}
+      <div className="glass-panel p-6 sm:p-8 lg:col-span-6">
         {product.category && (
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-cognac">
+          <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
             {product.category.name}
           </p>
         )}
 
-        <h1 className="mt-1 font-serif text-2xl font-bold text-brand-espresso sm:text-3xl">
+        <h1 className="mt-1 font-serif text-2xl font-bold text-white sm:text-4xl">
           {product.name}
         </h1>
 
-        <p className="mt-3 text-2xl font-bold text-brand-charcoal">
+        <p className="mt-3 text-2xl font-bold text-brand-amber">
           {formatPrice(activePrice)}
         </p>
 
         {product.description && (
-          <p className="mt-4 text-sm leading-relaxed text-neutral-700">
+          <p className="mt-4 text-sm leading-relaxed text-slate-300">
             {product.description}
           </p>
         )}
@@ -150,10 +203,10 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         {/* Size picker */}
         {uniqueSizes.length > 0 && (
           <div className="mt-6">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
-              Size
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Select Size
             </label>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2.5 flex flex-wrap gap-2">
               {uniqueSizes.map((size) => {
                 const active = selectedSize === size;
                 return (
@@ -164,10 +217,10 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                       setSelectedSize(size);
                       setQuantity(1);
                     }}
-                    className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
+                    className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
-                        ? 'border-brand-espresso bg-brand-espresso text-white'
-                        : 'border-neutral-300 bg-white text-brand-charcoal hover:border-brand-cognac'
+                        ? 'border-brand-cognac bg-brand-cognac text-white shadow-[0_8px_20px_rgba(217,119,54,0.35)]'
+                        : 'border-white/15 bg-white/[0.05] text-slate-200 hover:border-white/35'
                     }`}
                   >
                     {size}
@@ -181,10 +234,10 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         {/* Color picker */}
         {uniqueColors.length > 0 && (
           <div className="mt-5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
-              Color
+            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Colorway
             </label>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2.5 flex flex-wrap gap-2">
               {uniqueColors.map((color) => {
                 const active = selectedColor === color;
                 return (
@@ -195,10 +248,10 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                       setSelectedColor(color);
                       setQuantity(1);
                     }}
-                    className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition ${
+                    className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
-                        ? 'border-brand-espresso bg-brand-espresso text-white'
-                        : 'border-neutral-300 bg-white text-brand-charcoal hover:border-brand-cognac'
+                        ? 'border-brand-tan bg-white text-brand-obsidian shadow'
+                        : 'border-white/15 bg-white/[0.05] text-slate-200 hover:border-white/35'
                     }`}
                   >
                     {color}
@@ -209,25 +262,25 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
           </div>
         )}
 
-        {/* Stock & SKU status */}
-        <div className="mt-5 flex items-center gap-3 text-sm">
+        {/* Stock & SKU */}
+        <div className="mt-5 flex flex-wrap items-center gap-3 text-sm">
           {hasVariants && !selectedVariant ? (
-            <span className="font-medium text-amber-700">
+            <span className="font-medium text-amber-300">
               This size &amp; color combination is unavailable.
             </span>
           ) : isInStock ? (
-            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
-              <span className="h-2 w-2 rounded-full bg-emerald-600" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-300">
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
               In stock ({hasVariants ? `${availableStock} available` : 'Ready'})
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 font-medium text-red-600">
-              <span className="h-2 w-2 rounded-full bg-red-600" />
+            <span className="inline-flex items-center gap-1.5 font-medium text-red-400">
+              <span className="h-2 w-2 rounded-full bg-red-400" />
               Out of stock
             </span>
           )}
           {selectedVariant?.sku && (
-            <span className="text-xs text-neutral-400">
+            <span className="font-mono text-xs text-slate-400">
               SKU: {selectedVariant.sku}
             </span>
           )}
@@ -235,22 +288,24 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
 
         {/* Quantity + Add to Cart */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <div className="inline-flex items-center rounded-xl border border-neutral-300 bg-white">
+          <div className="glass-pill inline-flex items-center justify-between px-2">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="px-3.5 py-2.5 text-base font-semibold text-neutral-700 hover:text-brand-espresso"
+              className="px-3.5 py-2.5 text-base font-semibold text-slate-200 hover:text-white"
               aria-label="Decrease quantity"
             >
               -
             </button>
-            <span className="min-w-10 text-center text-sm font-semibold">{quantity}</span>
+            <span className="min-w-8 text-center text-sm font-bold text-white">
+              {quantity}
+            </span>
             <button
               type="button"
               onClick={() =>
                 setQuantity((q) => Math.min(Math.max(1, availableStock), q + 1))
               }
-              className="px-3.5 py-2.5 text-base font-semibold text-neutral-700 hover:text-brand-espresso"
+              className="px-3.5 py-2.5 text-base font-semibold text-slate-200 hover:text-white"
               aria-label="Increase quantity"
             >
               +
@@ -261,7 +316,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
             type="button"
             onClick={handleAddToCart}
             disabled={!isInStock || (hasVariants && !selectedVariant)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-espresso px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-cognac disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-cognac px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.4)] transition hover:bg-brand-amber disabled:cursor-not-allowed disabled:opacity-45"
           >
             {addedFeedback ? (
               <>
@@ -281,29 +336,29 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         <div className="mt-4">
           <Link
             href={`/try-on?product=${product.slug}`}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-cognac/40 bg-brand-cream px-5 py-2.5 text-sm font-semibold text-brand-espresso transition hover:border-brand-cognac hover:bg-brand-sand/60"
+            className="glass-pill inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.14]"
           >
-            <Sparkles className="h-4 w-4 text-brand-cognac" />
+            <Sparkles className="h-4 w-4 text-brand-amber" />
             Try On With Your Photo
           </Link>
         </div>
 
         {/* Phase 2 Customize placeholder */}
         {product.product_type === 'customizable' && (
-          <div className="mt-4 rounded-xl border border-brand-tan/70 bg-brand-sand/40 p-4">
+          <div className="glass-card mt-5 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-brand-espresso">
+                <p className="text-sm font-semibold text-white">
                   Custom Design Studio
                 </p>
-                <p className="text-xs text-neutral-600">
+                <p className="text-xs text-slate-400">
                   Interactive color, material, logo &amp; text customization
                 </p>
               </div>
               <button
                 type="button"
                 disabled
-                className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-neutral-300 bg-neutral-100 px-4 py-2 text-xs font-semibold text-neutral-500"
+                className="glass-pill inline-flex cursor-not-allowed items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-400 opacity-75"
               >
                 <Palette className="h-3.5 w-3.5" />
                 Customize (Coming soon)
@@ -312,9 +367,14 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
           </div>
         )}
 
-        <div className="mt-6 rounded-xl border border-brand-sand bg-white p-4 text-xs text-neutral-600 space-y-1">
-          <p className="font-semibold text-brand-espresso">Payment &amp; Delivery</p>
-          <p>Cash on Delivery (COD) available across Pakistan.</p>
+        <div className="glass-card mt-5 flex items-center gap-3 p-4 text-xs text-slate-300">
+          <Truck className="h-4 w-4 shrink-0 text-brand-amber" />
+          <div>
+            <p className="font-semibold text-white">Cash on Delivery (COD)</p>
+            <p className="text-slate-400">
+              Nationwide shipping across Pakistan &middot; Pay on arrival.
+            </p>
+          </div>
         </div>
       </div>
     </div>

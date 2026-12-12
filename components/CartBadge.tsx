@@ -19,12 +19,12 @@ export function CartBadge() {
     <Link
       href="/cart"
       aria-label="Shopping cart"
-      className="relative inline-flex items-center gap-1.5 rounded-lg border border-brand-sand bg-white px-3 py-2 text-sm font-medium text-brand-espresso transition hover:border-brand-cognac"
+      className="glass-pill relative inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-white/[0.14]"
     >
-      <ShoppingBag className="h-4 w-4" />
+      <ShoppingBag className="h-4 w-4 text-brand-tan" />
       <span className="hidden sm:inline">Cart</span>
       {count > 0 && (
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-cognac px-1.5 text-xs font-semibold text-white">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-cognac px-1.5 text-[11px] font-bold text-white shadow">
           {count}
         </span>
       )}

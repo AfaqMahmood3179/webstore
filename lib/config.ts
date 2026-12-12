@@ -1,5 +1,5 @@
 export const STORE_CONFIG = {
-  name: 'Hide & Stitch',
+  name: 'Hide and Wear',
   tagline: 'Handcrafted Leather Goods & Custom Apparel',
   currency: {
     code: 'PKR',

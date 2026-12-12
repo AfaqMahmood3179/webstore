@@ -19,16 +19,16 @@ export default async function SignupPage({
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
-      <div className="rounded-2xl border border-brand-sand bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="font-serif text-2xl font-bold text-brand-espresso">
+      <div className="glass-panel p-6 sm:p-8">
+        <h1 className="font-serif text-2xl font-bold text-white">
           Create Account
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-slate-300">
           Sign up to place Cash on Delivery orders and track deliveries.
         </p>
 
         {!configured && (
-          <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <p className="mt-4 rounded-xl border border-amber-400/30 bg-amber-500/15 px-3 py-2 text-xs text-amber-200">
             Supabase is not configured yet. Add your project keys to{' '}
             <code className="font-mono">.env.local</code> to enable account
             registration.
@@ -37,11 +37,11 @@ export default async function SignupPage({
 
         <SignupForm redirectTo={redirectTo} />
 
-        <p className="mt-6 text-center text-sm text-neutral-600">
+        <p className="mt-6 text-center text-sm text-slate-300">
           Already have an account?{' '}
           <Link
             href={`/login${redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : ''}`}
-            className="font-semibold text-brand-cognac hover:underline"
+            className="font-semibold text-brand-amber hover:underline"
           >
             Sign in
           </Link>

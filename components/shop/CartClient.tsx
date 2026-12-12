@@ -17,7 +17,7 @@ export function CartClient() {
 
   if (!mounted) {
     return (
-      <div className="rounded-2xl border border-brand-sand bg-white p-8 text-center text-sm text-neutral-500">
+      <div className="glass-panel p-8 text-center text-sm text-slate-400">
         Loading your cart...
       </div>
     );
@@ -25,17 +25,17 @@ export function CartClient() {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-brand-tan bg-white p-10 text-center">
+      <div className="glass-panel p-10 text-center">
         <ShoppingBag className="mx-auto h-10 w-10 text-brand-tan" />
-        <h2 className="mt-3 font-serif text-xl font-semibold text-brand-espresso">
+        <h2 className="mt-3 font-serif text-xl font-semibold text-white">
           Your cart is empty
         </h2>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-slate-400">
           Add leather goods or custom apparel to get started.
         </p>
         <Link
           href="/shop"
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-espresso px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-cognac"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-cognac px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-amber"
         >
           Browse Products
           <ArrowRight className="h-4 w-4" />
@@ -55,11 +55,11 @@ export function CartClient() {
         {items.map((item) => (
           <div
             key={item.key}
-            className="flex gap-4 rounded-2xl border border-brand-sand bg-white p-4"
+            className="glass-panel flex gap-4 p-4"
           >
             <Link
               href={`/product/${item.slug}`}
-              className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-brand-sand bg-brand-sand/30"
+              className="glass-card relative h-24 w-24 shrink-0 overflow-hidden"
             >
               <Image
                 src={item.imageUrl || '/images/products/bag.svg'}
@@ -75,12 +75,12 @@ export function CartClient() {
                 <div>
                   <Link
                     href={`/product/${item.slug}`}
-                    className="font-semibold text-brand-espresso hover:text-brand-cognac"
+                    className="font-semibold text-white hover:text-brand-tan"
                   >
                     {item.name}
                   </Link>
                   {(item.size || item.color) && (
-                    <p className="mt-0.5 text-xs text-neutral-500">
+                    <p className="mt-0.5 text-xs text-slate-400">
                       {[item.size, item.color].filter(Boolean).join(' / ')}
                     </p>
                   )}
@@ -89,37 +89,37 @@ export function CartClient() {
                   type="button"
                   onClick={() => removeItem(item.key)}
                   aria-label={`Remove ${item.name}`}
-                  className="rounded-lg p-1.5 text-neutral-400 hover:bg-red-50 hover:text-red-600"
+                  className="rounded-lg p-1.5 text-slate-400 hover:bg-red-500/20 hover:text-red-300"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="inline-flex items-center rounded-lg border border-neutral-300">
+                <div className="glass-pill inline-flex items-center px-1">
                   <button
                     type="button"
                     onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                    className="px-2.5 py-1 text-sm font-semibold text-neutral-700"
+                    className="px-2.5 py-1 text-sm font-semibold text-slate-200 hover:text-white"
                     aria-label="Decrease quantity"
                   >
                     -
                   </button>
-                  <span className="min-w-8 text-center text-xs font-semibold">
+                  <span className="min-w-8 text-center text-xs font-semibold text-white">
                     {item.quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => updateQuantity(item.key, item.quantity + 1)}
                     disabled={item.quantity >= item.maxStock}
-                    className="px-2.5 py-1 text-sm font-semibold text-neutral-700 disabled:opacity-40"
+                    className="px-2.5 py-1 text-sm font-semibold text-slate-200 hover:text-white disabled:opacity-40"
                     aria-label="Increase quantity"
                   >
                     +
                   </button>
                 </div>
 
-                <p className="text-sm font-bold text-brand-charcoal">
+                <p className="text-sm font-bold text-brand-amber">
                   {formatPrice(item.unitPrice * item.quantity)}
                 </p>
               </div>
@@ -129,32 +129,32 @@ export function CartClient() {
       </div>
 
       {/* Order Summary */}
-      <div className="h-fit rounded-2xl border border-brand-sand bg-white p-6">
-        <h2 className="font-serif text-xl font-bold text-brand-espresso">
+      <div className="glass-panel h-fit p-6">
+        <h2 className="font-serif text-xl font-bold text-white">
           Order Summary
         </h2>
 
-        <div className="mt-4 space-y-2 border-b border-brand-sand pb-4 text-sm">
-          <div className="flex justify-between text-neutral-600">
+        <div className="mt-4 space-y-2 border-b border-white/10 pb-4 text-sm">
+          <div className="flex justify-between text-slate-300">
             <span>Subtotal</span>
-            <span className="font-medium text-brand-charcoal">
+            <span className="font-medium text-white">
               {formatPrice(subtotal)}
             </span>
           </div>
-          <div className="flex justify-between text-neutral-600">
+          <div className="flex justify-between text-slate-300">
             <span>Shipping</span>
-            <span className="font-medium text-emerald-700">Free (COD)</span>
+            <span className="font-medium text-emerald-300">Free (COD)</span>
           </div>
         </div>
 
-        <div className="mt-4 flex justify-between text-base font-bold text-brand-espresso">
+        <div className="mt-4 flex justify-between text-base font-bold text-white">
           <span>Estimated Total</span>
-          <span>{formatPrice(subtotal)}</span>
+          <span className="text-brand-amber">{formatPrice(subtotal)}</span>
         </div>
 
         <Link
           href="/checkout"
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-brand-espresso px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-cognac"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand-cognac px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.4)] transition hover:bg-brand-amber"
         >
           Proceed to Checkout
           <ArrowRight className="h-4 w-4" />

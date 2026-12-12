@@ -1,10 +1,14 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Truck, Shield } from 'lucide-react';
+import { ArrowRight, Move3d, Shield, Sparkles, Truck } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
 import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
+import {
+  Product3DShowcase,
+  type ShowcaseItem,
+} from '@/components/shop/Product3DShowcase';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,132 +56,145 @@ export default async function HomePage({
   const readyCategories = categories.filter((c) => !c.slug.startsWith('custom-'));
   const customCategories = categories.filter((c) => c.slug.startsWith('custom-'));
 
+  const showcaseItems: ShowcaseItem[] = featuredProducts.slice(0, 3).map((p) => {
+    const sorted = [...(p.images ?? [])].sort(
+      (a, b) => a.sort_order - b.sort_order
+    );
+    return {
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      subtitle: p.category?.name ?? 'Featured Drop',
+      price: Number(p.base_price),
+      imageUrl: sorted[0]?.url || '/images/products/jacket.svg',
+      badge: p.category?.name?.split(' ')[0] ?? 'Featured',
+    };
+  });
+
   return (
-    <div>
+    <div className="space-y-14 pb-8">
       {!configured && (
-        <div className="border-b border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm text-amber-900">
-          Supabase is not configured yet. Add your project keys to{' '}
-          <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">
-            .env.local
-          </code>{' '}
-          and run <code className="rounded bg-amber-100 px-1.5 py-0.5 font-mono text-xs">npm run seed</code> to load catalog data.
+        <div className="mx-auto mt-4 max-w-6xl px-4">
+          <div className="glass-card border-amber-400/30 bg-amber-500/10 px-4 py-3 text-center text-xs text-amber-200 sm:text-sm">
+            Spatial Demo Mode active — add your Supabase keys to{' '}
+            <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs">
+              .env.local
+            </code>{' '}
+            and run <code className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-xs">npm run seed</code> for live database sync.
+          </div>
         </div>
       )}
 
       {params.error === 'unauthorized' && (
-        <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-sm text-amber-900">
-          You do not have permission to access the admin panel.
+        <div className="mx-auto mt-4 max-w-6xl px-4">
+          <div className="glass-card border-red-400/30 bg-red-500/15 px-4 py-3 text-center text-sm text-red-200">
+            You do not have permission to access the admin panel.
+          </div>
         </div>
       )}
 
-      {/* Hero */}
-      <section className="bg-brand-espresso text-brand-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:py-20 md:grid-cols-2">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
-              Crafted in Full-Grain Leather &amp; Custom Apparel
+      {/* Spatial Hero + Interactive 3D Centerpiece */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 sm:pt-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-6">
+            <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-tan">
+              <Move3d className="h-3.5 w-3.5 text-brand-cognac" />
+              Spatial Leather &amp; Apparel Atelier
             </span>
-            <h1 className="mt-4 font-serif text-3xl font-bold leading-tight text-white sm:text-5xl">
-              Built to Wear. Tailored to Your Brand.
+
+            <h1 className="font-serif text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-6xl">
+              Crafted in{' '}
+              <span className="bg-gradient-to-r from-brand-tan via-brand-amber to-brand-cognac bg-clip-text text-transparent">
+                Full-Grain
+              </span>{' '}
+              Depth.
             </h1>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-brand-sand/85 sm:text-base">
-              Discover timeless leather jackets, wallets, belts, and bags alongside
-              customizable team uniforms, caps, shirts, and hoodies. Delivered
-              nationwide with Cash on Delivery.
+
+            <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Inspect handcrafted leather jackets, wallets, belts, and bags in
+              interactive 3D, or preview any garment directly on your photo before
+              ordering with Cash on Delivery.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/shop"
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-cognac px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-tan hover:text-brand-espresso"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-cognac px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.4)] transition hover:scale-[1.02] hover:bg-brand-amber"
               >
-                Shop Collection
+                Explore Drops
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/try-on"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/25 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="glass-pill inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.15]"
               >
+                <Sparkles className="h-4 w-4 text-brand-tan" />
                 Photo Try-On
               </Link>
             </div>
+
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="glass-card p-3.5">
+                <Truck className="h-4 w-4 text-brand-amber" />
+                <p className="mt-2 text-xs font-semibold text-white">COD Ready</p>
+                <p className="text-[11px] text-slate-400">Nationwide delivery</p>
+              </div>
+              <div className="glass-card p-3.5">
+                <Move3d className="h-4 w-4 text-brand-amber" />
+                <p className="mt-2 text-xs font-semibold text-white">3D Inspect</p>
+                <p className="text-[11px] text-slate-400">Drag to rotate</p>
+              </div>
+              <div className="glass-card p-3.5">
+                <Shield className="h-4 w-4 text-brand-amber" />
+                <p className="mt-2 text-xs font-semibold text-white">Custom Studio</p>
+                <p className="text-[11px] text-slate-400">Uniforms &amp; gear</p>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-tan">
-                Ready Leather Goods
-              </p>
-              <p className="mt-2 font-serif text-xl font-bold text-white">
-                Jackets, Wallets &amp; Bags
-              </p>
-              <p className="mt-1 text-xs text-brand-sand/75">
-                Full-grain hides &amp; solid brass hardware
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-tan">
-                Custom Apparel
-              </p>
-              <p className="mt-2 font-serif text-xl font-bold text-white">
-                Uniforms, Caps &amp; Hoodies
-              </p>
-              <p className="mt-1 text-xs text-brand-sand/75">
-                Interactive design studio coming soon
-              </p>
-            </div>
-            <div className="col-span-2 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-xs text-brand-sand">
-              <span className="inline-flex items-center gap-2">
-                <Truck className="h-4 w-4 text-brand-tan" />
-                Cash on Delivery Available
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-brand-tan" />
-                Verified Artisan Quality
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-brand-tan" />
-                Custom Orders Ready
-              </span>
-            </div>
+          <div className="lg:col-span-6">
+            {showcaseItems.length > 0 && (
+              <Product3DShowcase items={showcaseItems} />
+            )}
           </div>
         </div>
       </section>
 
-      {/* Categories */}
-      <section className="mx-auto max-w-6xl px-4 py-12">
+      {/* Spatial Category Dock */}
+      <section className="mx-auto max-w-6xl px-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-brand-espresso sm:text-3xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
+              Collections
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
               Shop by Category
             </h2>
-            <p className="mt-1 text-sm text-neutral-600">
-              Ready-to-ship leather essentials and customizable team apparel.
-            </p>
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-brand-cognac hover:underline"
+            className="text-xs font-semibold text-brand-amber hover:underline sm:text-sm"
           >
-            View all
+            View all &rarr;
           </Link>
         </div>
 
         {readyCategories.length > 0 && (
-          <div className="mt-6">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-              Ready Products
-            </h3>
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="mt-5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Ready Leather &amp; Essentials
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {readyCategories.map((cat) => (
                 <Link
                   key={cat.id}
                   href={`/category/${cat.slug}`}
-                  className="group flex items-center justify-between rounded-xl border border-brand-sand bg-white px-4 py-3.5 transition hover:border-brand-cognac hover:shadow-sm"
+                  className="glass-card group flex items-center justify-between px-4 py-3.5 hover:border-brand-cognac/60 hover:bg-white/[0.1]"
                 >
-                  <span className="text-sm font-semibold text-brand-espresso group-hover:text-brand-cognac">
+                  <span className="text-sm font-semibold text-white group-hover:text-brand-tan">
                     {cat.name}
                   </span>
-                  <ArrowRight className="h-4 w-4 text-neutral-400 transition group-hover:translate-x-0.5 group-hover:text-brand-cognac" />
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-brand-amber" />
                 </Link>
               ))}
             </div>
@@ -185,21 +202,19 @@ export default async function HomePage({
         )}
 
         {customCategories.length > 0 && (
-          <div className="mt-8">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
-              Custom Products
-            </h3>
-            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+          <div className="mt-6">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Customizable Apparel
+            </p>
+            <div className="mt-2.5 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
               {customCategories.map((cat) => (
                 <Link
                   key={cat.id}
                   href={`/category/${cat.slug}`}
-                  className="group flex items-center justify-between rounded-xl border border-brand-tan/60 bg-brand-sand/40 px-4 py-3.5 transition hover:border-brand-cognac hover:bg-white"
+                  className="glass-pill shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-xs font-semibold text-brand-tan transition hover:border-brand-amber hover:bg-brand-cognac/20 hover:text-white"
                 >
-                  <span className="text-sm font-semibold text-brand-espresso group-hover:text-brand-cognac">
-                    {cat.name}
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-neutral-500 transition group-hover:translate-x-0.5 group-hover:text-brand-cognac" />
+                  <span>{cat.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               ))}
             </div>
@@ -207,29 +222,28 @@ export default async function HomePage({
         )}
       </section>
 
-      {/* Featured Products */}
-      <section className="mx-auto max-w-6xl px-4 pb-12">
+      {/* Featured 3D Product Grid */}
+      <section className="mx-auto max-w-6xl px-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="font-serif text-2xl font-bold text-brand-espresso sm:text-3xl">
-              Featured Products
-            </h2>
-            <p className="mt-1 text-sm text-neutral-600">
-              Fresh arrivals from our leather workshop and apparel studio.
+            <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
+              Featured Drops
             </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-white sm:text-3xl">
+              Curated Pieces
+            </h2>
           </div>
           <Link
             href="/shop"
-            className="text-sm font-semibold text-brand-cognac hover:underline"
+            className="text-xs font-semibold text-brand-amber hover:underline sm:text-sm"
           >
-            Browse catalog
+            Browse catalog &rarr;
           </Link>
         </div>
 
         {featuredProducts.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-dashed border-brand-tan bg-white p-8 text-center text-sm text-neutral-600">
-            No products found yet. Run the database seed script to populate sample
-            products.
+          <div className="glass-panel mt-6 p-8 text-center text-sm text-slate-300">
+            No products found yet. Run the seed script to populate sample products.
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -238,6 +252,37 @@ export default async function HomePage({
             ))}
           </div>
         )}
+      </section>
+
+      {/* Spatial Try-On Feature Banner */}
+      <section className="mx-auto max-w-6xl px-4">
+        <div className="glass-panel relative overflow-hidden p-6 sm:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-brand-cognac/25 blur-3xl"
+          />
+          <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-tan">
+                <Sparkles className="h-3.5 w-3.5 text-brand-cognac" />
+                Virtual Fitting Room
+              </span>
+              <h2 className="mt-3 font-serif text-2xl font-bold text-white sm:text-3xl">
+                Try Jackets, Hoodies &amp; Bags on Your Own Photo
+              </h2>
+              <p className="mt-2 text-sm text-slate-300">
+                Upload a photo, drag and resize any item in real time, and export
+                a fitting snapshot before placing your order.
+              </p>
+            </div>
+            <Link
+              href="/try-on"
+              className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-obsidian shadow-lg transition hover:bg-brand-tan"
+            >
+              Launch Try-On Studio &rarr;
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );

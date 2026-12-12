@@ -118,22 +118,22 @@ export default async function CategoryPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <nav className="text-xs text-neutral-500">
-        <Link href="/" className="hover:text-brand-cognac">
+      <nav className="text-xs text-slate-400">
+        <Link href="/" className="hover:text-brand-tan">
           Home
         </Link>{' '}
         /{' '}
-        <Link href="/shop" className="hover:text-brand-cognac">
+        <Link href="/shop" className="hover:text-brand-tan">
           Shop
         </Link>{' '}
-        / <span className="text-brand-espresso font-medium">{category.name}</span>
+        / <span className="font-medium text-white">{category.name}</span>
       </nav>
 
       <div className="mt-3">
-        <h1 className="font-serif text-3xl font-bold text-brand-espresso">
+        <h1 className="font-serif text-3xl font-bold text-white">
           {category.name}
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-slate-400">
           {products.length} {products.length === 1 ? 'item' : 'items'} in {category.name}
         </p>
       </div>
@@ -141,10 +141,10 @@ export default async function CategoryPage({
       {/* Price Filter & Sort */}
       <form
         method="GET"
-        className="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-brand-sand bg-white p-4 sm:flex sm:flex-wrap sm:items-end"
+        className="glass-panel mt-5 grid grid-cols-2 gap-3 p-4 sm:flex sm:flex-wrap sm:items-end"
       >
         <div>
-          <label className="block text-xs font-medium text-neutral-600">
+          <label className="block text-xs font-medium text-slate-300">
             Min Price (PKR)
           </label>
           <input
@@ -153,11 +153,11 @@ export default async function CategoryPage({
             min={0}
             defaultValue={sp.minPrice ?? ''}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-32"
+            className="glass-input mt-1 sm:w-32"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-neutral-600">
+          <label className="block text-xs font-medium text-slate-300">
             Max Price (PKR)
           </label>
           <input
@@ -166,15 +166,15 @@ export default async function CategoryPage({
             min={0}
             defaultValue={sp.maxPrice ?? ''}
             placeholder="50000"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-32"
+            className="glass-input mt-1 sm:w-32"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-neutral-600">Sort by</label>
+          <label className="block text-xs font-medium text-slate-300">Sort by</label>
           <select
             name="sort"
             defaultValue={sort}
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-44"
+            className="glass-input mt-1 sm:w-44 [&>option]:bg-brand-charcoal [&>option]:text-white"
           >
             <option value="newest">Newest</option>
             <option value="price_asc">Price: Low to High</option>
@@ -184,13 +184,13 @@ export default async function CategoryPage({
         <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
           <button
             type="submit"
-            className="rounded-lg bg-brand-espresso px-4 py-2 text-xs font-semibold text-white hover:bg-brand-cognac"
+            className="rounded-full bg-brand-cognac px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-amber"
           >
             Filter
           </button>
           <Link
             href={`/category/${slug}`}
-            className="rounded-lg border border-neutral-300 px-3 py-2 text-xs font-medium text-neutral-600 hover:bg-neutral-50"
+            className="glass-pill px-4 py-2.5 text-xs font-medium text-slate-200 hover:bg-white/[0.14]"
           >
             Reset
           </Link>
@@ -198,7 +198,7 @@ export default async function CategoryPage({
       </form>
 
       {products.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-brand-tan bg-white p-10 text-center text-sm text-neutral-600">
+        <div className="glass-panel mt-8 p-10 text-center text-sm text-slate-300">
           No products found in this category matching your filters.
         </div>
       ) : (

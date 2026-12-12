@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   LayoutDashboard,
@@ -18,12 +19,19 @@ export default async function AdminLayout({
   const { profile } = await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
       <header className="border-b border-neutral-200 bg-brand-espresso text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5">
           <div className="flex items-center gap-3">
-            <Link href="/admin" className="font-serif text-lg font-bold">
-              {STORE_CONFIG.name} Admin
+            <Link href="/admin" className="flex items-center gap-2 font-serif text-lg font-bold">
+              <Image
+                src="/images/logo.png"
+                alt={`${STORE_CONFIG.name} logo`}
+                width={28}
+                height={28}
+                className="h-7 w-7 object-contain"
+              />
+              <span>{STORE_CONFIG.name} Admin</span>
             </Link>
             <span className="hidden rounded bg-white/15 px-2 py-0.5 text-xs sm:inline">
               {profile.full_name || 'Admin'}

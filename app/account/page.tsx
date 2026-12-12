@@ -49,14 +49,14 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-serif text-3xl font-bold text-brand-espresso">
+      <h1 className="font-serif text-3xl font-bold text-white">
         My Account
       </h1>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-3">
         {/* Profile */}
-        <div className="h-fit rounded-2xl border border-brand-sand bg-white p-6">
-          <h2 className="font-serif text-xl font-bold text-brand-espresso">
+        <div className="glass-panel h-fit p-6">
+          <h2 className="font-serif text-xl font-bold text-white">
             Profile
           </h2>
           <ProfileForm
@@ -68,31 +68,31 @@ export default async function AccountPage() {
 
         {/* Orders */}
         <div className="lg:col-span-2">
-          <div className="rounded-2xl border border-brand-sand bg-white p-6">
-            <h2 className="font-serif text-xl font-bold text-brand-espresso">
+          <div className="glass-panel p-6">
+            <h2 className="font-serif text-xl font-bold text-white">
               My Orders
             </h2>
 
             {orders.length === 0 ? (
-              <div className="mt-6 rounded-xl border border-dashed border-brand-tan p-8 text-center text-sm text-neutral-600">
+              <div className="glass-card mt-6 p-8 text-center text-sm text-slate-300">
                 You haven&apos;t placed any orders yet.{' '}
-                <Link href="/shop" className="font-semibold text-brand-cognac underline">
+                <Link href="/shop" className="font-semibold text-brand-amber underline">
                   Start shopping
                 </Link>
               </div>
             ) : (
-              <div className="mt-4 divide-y divide-brand-sand">
+              <div className="mt-4 divide-y divide-white/10">
                 {orders.map((order) => (
                   <Link
                     key={order.id}
                     href={`/account/orders/${order.id}`}
-                    className="flex flex-wrap items-center justify-between gap-4 py-4 transition hover:bg-brand-cream/60 px-2 rounded-lg"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-xl px-3 py-4 transition hover:bg-white/[0.06]"
                   >
                     <div>
-                      <p className="font-mono text-sm font-semibold text-brand-espresso">
+                      <p className="font-mono text-sm font-semibold text-white">
                         Order #{order.id.slice(0, 8).toUpperCase()}
                       </p>
-                      <p className="mt-0.5 text-xs text-neutral-500">
+                      <p className="mt-0.5 text-xs text-slate-400">
                         {new Date(order.created_at).toLocaleDateString('en-PK', {
                           year: 'numeric',
                           month: 'short',
@@ -105,12 +105,12 @@ export default async function AccountPage() {
                     <div className="flex items-center gap-3">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
-                          STATUS_BADGE[order.status] ?? 'bg-neutral-100 text-neutral-700'
+                          STATUS_BADGE[order.status] ?? 'bg-white/10 text-slate-200'
                         }`}
                       >
                         {order.status}
                       </span>
-                      <span className="text-sm font-bold text-brand-charcoal">
+                      <span className="text-sm font-bold text-brand-amber">
                         {formatPrice(order.total)}
                       </span>
                     </div>

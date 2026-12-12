@@ -86,7 +86,7 @@ export const useCartStore = create<CartState>()(
       clearCart: () => set({ items: [] }),
     }),
     {
-      name: 'hide-and-stitch-cart',
+      name: 'hide-and-wear-cart',
     }
   )
 );

@@ -13,13 +13,13 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       <input type="hidden" name="redirectTo" value={redirectTo} />
 
       {state.error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-sm text-red-200">
           {state.error}
         </div>
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-neutral-700">
+        <label htmlFor="email" className="block text-sm font-medium text-slate-300">
           Email
         </label>
         <input
@@ -29,12 +29,12 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
           required
           autoComplete="email"
           placeholder="you@example.com"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-brand-cognac focus:outline-none focus:ring-1 focus:ring-brand-cognac"
+          className="glass-input mt-1"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-neutral-700">
+        <label htmlFor="password" className="block text-sm font-medium text-slate-300">
           Password
         </label>
         <input
@@ -44,14 +44,14 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
           required
           autoComplete="current-password"
           placeholder="••••••••"
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-brand-cognac focus:outline-none focus:ring-1 focus:ring-brand-cognac"
+          className="glass-input mt-1"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-brand-espresso px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-cognac disabled:opacity-60"
+        className="w-full rounded-full bg-brand-cognac px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.35)] transition hover:bg-brand-amber disabled:opacity-60"
       >
         {pending ? 'Signing in...' : 'Sign In'}
       </button>

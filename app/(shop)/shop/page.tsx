@@ -98,10 +98,13 @@ export default async function ShopPage({
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-serif text-3xl font-bold text-brand-espresso">
+          <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
+            Catalog
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-bold text-white">
             All Products
           </h1>
-          <p className="mt-1 text-sm text-neutral-600">
+          <p className="mt-1 text-sm text-slate-400">
             {products.length} {products.length === 1 ? 'product' : 'products'} available
           </p>
         </div>
@@ -111,7 +114,7 @@ export default async function ShopPage({
       <div className="mt-5 flex gap-2 overflow-x-auto pb-2">
         <Link
           href="/shop"
-          className="shrink-0 rounded-full bg-brand-espresso px-3.5 py-1.5 text-xs font-semibold text-white"
+          className="shrink-0 rounded-full bg-brand-cognac px-4 py-1.5 text-xs font-semibold text-white"
         >
           All
         </Link>
@@ -119,7 +122,7 @@ export default async function ShopPage({
           <Link
             key={cat.id}
             href={`/category/${cat.slug}`}
-            className="shrink-0 rounded-full border border-brand-sand bg-white px-3.5 py-1.5 text-xs font-medium text-neutral-700 hover:border-brand-cognac hover:text-brand-cognac"
+            className="glass-pill shrink-0 px-4 py-1.5 text-xs font-medium text-slate-200 transition hover:bg-white/[0.14] hover:text-white"
           >
             {cat.name}
           </Link>
@@ -129,10 +132,10 @@ export default async function ShopPage({
       {/* Filter & Sort bar */}
       <form
         method="GET"
-        className="mt-4 grid grid-cols-2 gap-3 rounded-2xl border border-brand-sand bg-white p-4 sm:flex sm:flex-wrap sm:items-end"
+        className="glass-panel mt-4 grid grid-cols-2 gap-3 p-4 sm:flex sm:flex-wrap sm:items-end"
       >
         <div>
-          <label className="block text-xs font-medium text-neutral-600">
+          <label className="block text-xs font-medium text-slate-300">
             Min Price (PKR)
           </label>
           <input
@@ -141,11 +144,11 @@ export default async function ShopPage({
             min={0}
             defaultValue={params.minPrice ?? ''}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-32"
+            className="glass-input mt-1 sm:w-32"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-neutral-600">
+          <label className="block text-xs font-medium text-slate-300">
             Max Price (PKR)
           </label>
           <input
@@ -154,15 +157,15 @@ export default async function ShopPage({
             min={0}
             defaultValue={params.maxPrice ?? ''}
             placeholder="50000"
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-32"
+            className="glass-input mt-1 sm:w-32"
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-neutral-600">Type</label>
+          <label className="block text-xs font-medium text-slate-300">Type</label>
           <select
             name="type"
             defaultValue={params.type ?? ''}
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-40"
+            className="glass-input mt-1 sm:w-40 [&>option]:bg-brand-charcoal [&>option]:text-white"
           >
             <option value="">All types</option>
             <option value="standard">Ready Products</option>
@@ -170,11 +173,11 @@ export default async function ShopPage({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-neutral-600">Sort</label>
+          <label className="block text-xs font-medium text-slate-300">Sort</label>
           <select
             name="sort"
             defaultValue={sort}
-            className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-1.5 text-sm sm:w-44"
+            className="glass-input mt-1 sm:w-44 [&>option]:bg-brand-charcoal [&>option]:text-white"
           >
             <option value="newest">Newest</option>
             <option value="price_asc">Price: Low to High</option>
@@ -184,13 +187,13 @@ export default async function ShopPage({
         <div className="col-span-2 flex items-center gap-2 sm:col-span-1">
           <button
             type="submit"
-            className="rounded-lg bg-brand-espresso px-4 py-2 text-xs font-semibold text-white hover:bg-brand-cognac"
+            className="rounded-full bg-brand-cognac px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-amber"
           >
             Apply
           </button>
           <Link
             href="/shop"
-            className="rounded-lg border border-neutral-300 px-3 py-2 text-xs font-medium text-neutral-600 hover:bg-neutral-50"
+            className="glass-pill px-4 py-2.5 text-xs font-medium text-slate-200 hover:bg-white/[0.14]"
           >
             Reset
           </Link>
@@ -198,7 +201,7 @@ export default async function ShopPage({
       </form>
 
       {products.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-brand-tan bg-white p-10 text-center text-sm text-neutral-600">
+        <div className="glass-panel mt-8 p-10 text-center text-sm text-slate-300">
           No products match these filters.
         </div>
       ) : (

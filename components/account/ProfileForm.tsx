@@ -22,28 +22,28 @@ export function ProfileForm({
   return (
     <form action={formAction} className="mt-4 space-y-4">
       {state.error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+        <div className="rounded-xl border border-red-400/30 bg-red-500/15 px-3 py-2 text-sm text-red-200">
           {state.error}
         </div>
       )}
       {state.success && (
-        <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+        <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/15 px-3 py-2 text-sm text-emerald-200">
           {state.success}
         </div>
       )}
 
       <div>
-        <label className="block text-xs font-medium text-neutral-600">Email</label>
+        <label className="block text-xs font-medium text-slate-300">Email</label>
         <input
           type="email"
           disabled
           value={email}
-          className="mt-1 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm text-neutral-500"
+          className="glass-input mt-1 opacity-60"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-neutral-600">
+        <label className="block text-xs font-medium text-slate-300">
           Full Name
         </label>
         <input
@@ -51,24 +51,24 @@ export function ProfileForm({
           name="full_name"
           required
           defaultValue={fullName}
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-cognac focus:outline-none"
+          className="glass-input mt-1"
         />
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-neutral-600">Phone</label>
+        <label className="block text-xs font-medium text-slate-300">Phone</label>
         <input
           type="tel"
           name="phone"
           defaultValue={phone}
-          className="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm focus:border-brand-cognac focus:outline-none"
+          className="glass-input mt-1"
         />
       </div>
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-brand-espresso px-4 py-2 text-sm font-semibold text-white hover:bg-brand-cognac disabled:opacity-60"
+        className="rounded-full bg-brand-cognac px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-amber disabled:opacity-60"
       >
         {pending ? 'Saving...' : 'Save Profile'}
       </button>

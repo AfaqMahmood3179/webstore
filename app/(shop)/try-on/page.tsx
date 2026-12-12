@@ -83,13 +83,13 @@ export default async function TryOnPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="mb-6">
-        <span className="inline-block rounded-full bg-brand-sand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-cognac">
-          Photo Try-On Studio
+        <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
+          Spatial Try-On Studio
         </span>
-        <h1 className="mt-2 font-serif text-3xl font-bold text-brand-espresso">
+        <h1 className="mt-2 font-serif text-3xl font-bold text-white">
           Try On With Your Photo
         </h1>
-        <p className="mt-1 text-sm text-neutral-600">
+        <p className="mt-1 text-sm text-slate-300">
           Upload your photo, pick a jacket, apparel item, or bag, and drag or
           resize it directly on top.
         </p>

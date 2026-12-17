@@ -131,7 +131,7 @@ export default async function HomePage({
 
             <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               {heroCms?.body ||
-                'Inspect handcrafted leather jackets, wallets, belts, and bags in interactive 3D, or preview any garment directly on your photo before ordering with Cash on Delivery.'}
+                'Explore leather goods and custom apparel, review product imagery, and request OEM or private-label production for your brand.'}
             </p>
 
             <div className="flex flex-wrap gap-3">
@@ -159,8 +159,8 @@ export default async function HomePage({
               </div>
               <div className="glass-card p-3.5">
                 <Move3d className="h-4 w-4 text-brand-amber" />
-                <p className="mt-2 text-xs font-semibold text-white">3D Inspect</p>
-                <p className="text-[11px] text-slate-400">Drag to rotate</p>
+                <p className="mt-2 text-xs font-semibold text-white">Product Preview</p>
+                <p className="text-[11px] text-slate-400">Interactive view</p>
               </div>
               <div className="glass-card p-3.5">
                 <Shield className="h-4 w-4 text-brand-amber" />
@@ -288,7 +288,7 @@ export default async function HomePage({
                 Virtual Fitting Room
               </span>
               <h2 className="mt-3 font-serif text-2xl font-bold text-white sm:text-3xl">
-                Try Jackets, Hoodies &amp; Bags on Your Own Photo
+                Preview Garments on Your Own Photo
               </h2>
               <p className="mt-2 text-sm text-slate-300">
                 Upload a photo, drag and resize any item in real time, and export

@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, Sparkles, User } from 'lucide-react';
+import { ShieldCheck, User } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { STORE_CONFIG, isSupabaseConfigured } from '@/lib/config';
 import { CartBadge } from '@/components/CartBadge';
@@ -87,11 +87,10 @@ export async function Navbar() {
             About
           </Link>
           <Link
-            href="/try-on"
-            className="inline-flex items-center gap-1 rounded-full bg-brand-cognac/20 px-3 py-1.5 font-semibold text-brand-tan transition hover:bg-brand-cognac hover:text-white"
+            href="/customize"
+            className="rounded-full bg-brand-cognac/20 px-3 py-1.5 font-semibold text-brand-tan transition hover:bg-brand-cognac hover:text-white"
           >
-            <Sparkles className="h-3 w-3" />
-            Try On
+            Customise
           </Link>
         </nav>
 

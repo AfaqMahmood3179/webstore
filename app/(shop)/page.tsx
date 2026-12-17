@@ -274,7 +274,7 @@ export default async function HomePage({
         )}
       </section>
 
-      {/* Spatial Try-On Feature Banner */}
+      {/* Custom Product Studio Banner */}
       <section className="mx-auto max-w-6xl px-4">
         <div className="glass-panel relative overflow-hidden p-6 sm:p-10">
           <div
@@ -285,7 +285,7 @@ export default async function HomePage({
             <div className="max-w-xl">
               <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-tan">
                 <Sparkles className="h-3.5 w-3.5 text-brand-cognac" />
-                Virtual Fitting Room
+                Custom Product Studio
               </span>
               <h2 className="mt-3 font-serif text-2xl font-bold text-white sm:text-3xl">
                 Preview Garments on Your Own Photo
@@ -297,16 +297,16 @@ export default async function HomePage({
             </div>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/try-on"
+                href="/customize"
                 className="shrink-0 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-obsidian shadow-lg transition hover:bg-brand-tan"
               >
-                Launch Try-On Studio &rarr;
+                Open Customisation Studio &rarr;
               </Link>
               <Link
                 href="/rfq"
                 className="glass-pill shrink-0 px-6 py-3 text-sm font-semibold text-white hover:bg-white/[0.15]"
               >
-                Submit Custom RFQ
+                Request a Production Quote
               </Link>
             </div>
           </div>

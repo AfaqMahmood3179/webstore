@@ -12,11 +12,13 @@ export function RfqForm({
   defaultName,
   defaultPhone,
   defaultEmail,
+  initialDesign,
 }: {
   categories: Array<{ id: string; name: string }>;
   defaultName?: string;
   defaultPhone?: string;
   defaultEmail?: string;
+  initialDesign?: Record<string, string>;
 }) {
   const [state, formAction, pending] = useActionState(
     submitRfqAction,
@@ -110,7 +112,7 @@ export function RfqForm({
           <select
             name="category_id"
             required
-            defaultValue={categories[0]?.id ?? ''}
+            defaultValue={categories.find((cat) => cat.name.toLowerCase().includes((initialDesign?.product ?? '').toLowerCase().includes('jacket') ? 'jacket' : (initialDesign?.product ?? '').toLowerCase().includes('hoodie') ? 'hoodie' : (initialDesign?.product ?? '').toLowerCase().includes('uniform') ? 'uniform' : '__none__'))?.id ?? categories[0]?.id ?? ''}
             className="glass-input mt-1 [&>option]:bg-brand-charcoal [&>option]:text-white"
           >
             {categories.map((cat) => (
@@ -129,6 +131,7 @@ export function RfqForm({
             name="quantity"
             required
             min={1}
+            defaultValue={initialDesign?.quantity ?? ""}
             placeholder="e.g. 500"
             className="glass-input mt-1"
           />
@@ -141,6 +144,7 @@ export function RfqForm({
             type="text"
             name="material"
             required
+            defaultValue={initialDesign?.material ?? ""}
             placeholder="Full-grain cowhide, lambskin, cotton fleece..."
             className="glass-input mt-1"
           />
@@ -164,6 +168,7 @@ export function RfqForm({
           <input
             type="text"
             name="colors"
+            defaultValue={initialDesign?.color ?? ""}
             placeholder="Black, Cognac, Custom Pantone..."
             className="glass-input mt-1"
           />
@@ -175,6 +180,7 @@ export function RfqForm({
           <input
             type="text"
             name="sizes"
+            defaultValue={initialDesign?.sizes ?? ""}
             placeholder="S, M, L, XL, 2XL or EU 46-56"
             className="glass-input mt-1"
           />
@@ -189,6 +195,7 @@ export function RfqForm({
           name="product_specifications"
           required
           rows={4}
+          defaultValue={initialDesign ? [`Product: ${initialDesign.product ?? "Custom garment"}`, `Style: ${initialDesign.style ?? "Not specified"}`, `Lining / finish: ${initialDesign.lining ?? "Not specified"}`, `Hardware / trim: ${initialDesign.hardware ?? "Not specified"}`, initialDesign.notes ? `Special instructions: ${initialDesign.notes}` : ""].filter(Boolean).join("\n") : ""}
           placeholder="Describe construction, stitching, hardware, lining, weight/thickness, or attach a tech pack below..."
           className="glass-input mt-1"
         />
@@ -202,6 +209,7 @@ export function RfqForm({
           <textarea
             name="branding_requirements"
             rows={2}
+            defaultValue={initialDesign?.branding ?? ""}
             placeholder="Embroidery, debossing, woven neck labels, hang tags..."
             className="glass-input mt-1"
           />

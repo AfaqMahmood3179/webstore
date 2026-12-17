@@ -108,7 +108,7 @@ export function Product3DShowcase({
       <div className="relative z-20 flex items-center justify-between gap-2">
         <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold text-brand-tan">
           <Move3d className="h-3.5 w-3.5 text-brand-cognac" />
-          3D View &middot; {normalizedAngle}&deg;
+          Interactive Preview &middot; {normalizedAngle}&deg;
         </span>
 
         <div className="flex items-center gap-1.5">
@@ -123,7 +123,7 @@ export function Product3DShowcase({
               </>
             ) : (
               <>
-                <Play className="h-3 w-3" /> 360&deg;
+                <Play className="h-3 w-3" /> Rotate
               </>
             )}
           </button>
@@ -133,7 +133,7 @@ export function Product3DShowcase({
               setAutoSpin(false);
               setRot({ x: 8, y: -18 });
             }}
-            aria-label="Reset 3D angle"
+            aria-label="Reset preview angle"
             className="glass-pill p-1.5 text-slate-200 hover:bg-white/[0.14]"
           >
             <RotateCcw className="h-3 w-3" />
@@ -250,7 +250,7 @@ export function Product3DShowcase({
         )}
 
         <p className="text-center text-[11px] text-slate-400">
-          Drag anywhere on the stage to rotate in 3D space
+          Drag to rotate the product preview
         </p>
       </div>
     </div>

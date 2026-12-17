@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, Palette, Ruler, Scissors, Shirt, Sparkles } from 'lucide-react';
+import { ArrowRight, Palette, Ruler, Scissors, Shirt } from 'lucide-react';
 
 type Garment = 'Leather Jacket' | 'Hoodie' | 'Sports Uniform';
 const options: Record<Garment, { image: string; materials: string[]; details: string[] }> = {
@@ -28,7 +28,7 @@ export function ProductCustomizer() {
   const summary=useMemo(()=>[
     ['Product',garment],['Material',material],['Color',color.name],['Style',style],['Lining / finish',lining],['Hardware',hardware],['Branding',branding||'Not specified'],['Size range',sizes],['Estimated quantity',quantity],['Notes',notes||'None']
   ] as const,[garment,material,color,style,lining,hardware,branding,sizes,quantity,notes]);
-  const design=encodeURIComponent(JSON.stringify(Object.fromEntries(summary)));
+  const design=encodeURIComponent(JSON.stringify({product:garment,material,color:color.name,style,lining,hardware,branding,sizes,quantity,notes}));
   function changeGarment(value:Garment){setGarment(value);setMaterial(options[value].materials[0]);setStyle(options[value].details[0]);setLining(value==='Leather Jacket'?'Quilted lining':value==='Hoodie'?'Brushed fleece':'Moisture-wicking finish');setHardware(value==='Leather Jacket'?'Antique brass':'No hardware');}
   return <div className="grid gap-6 xl:grid-cols-[1fr_1fr]">
     <section className="glass-panel overflow-hidden p-5 sm:p-7">

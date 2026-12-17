@@ -13,7 +13,19 @@ export const metadata: Metadata = {
     'Submit technical specifications, materials, quantities, and branding requirements for custom leather and apparel manufacturing.',
 };
 
-export default async function RfqPage() {
+export default async function RfqPage({ searchParams }: { searchParams: Promise<{ design?: string }> }) {
+  const params = await searchParams;
+  let initialDesign: Record<string, string> | undefined;
+  if (params.design) {
+    try {
+      const parsed: unknown = JSON.parse(params.design);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        initialDesign = Object.fromEntries(Object.entries(parsed).filter((entry): entry is [string, string] => typeof entry[1] === 'string'));
+      }
+    } catch {
+      initialDesign = undefined;
+    }
+  }
   let categories: Array<{ id: string; name: string }> = [];
   let defaultName = '';
   let defaultPhone = '';
@@ -75,6 +87,7 @@ export default async function RfqPage() {
         defaultName={defaultName}
         defaultPhone={defaultPhone}
         defaultEmail={defaultEmail}
+        initialDesign={initialDesign}
       />
     </div>
   );

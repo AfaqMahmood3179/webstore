@@ -6,6 +6,7 @@ import { getWebsiteContentMap } from '@/lib/cms';
 import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
+import { B2BAtelierSection } from '@/components/shop/B2BAtelierSection';
 import {
   Product3DShowcase,
   type ShowcaseItem,
@@ -176,6 +177,8 @@ export default async function HomePage({
           </div>
         </div>
       </section>
+
+      <section className="mx-auto max-w-6xl px-4"><B2BAtelierSection /></section>
 
       {/* Spatial Category Dock */}
       <section className="mx-auto max-w-6xl px-4">

@@ -1,3 +1,8 @@
+export const STORE_CONTACT = {
+  email: 'hideandwear1@gmail.com',
+  phone: '03079575055',
+} as const;
+
 export const STORE_CONFIG = {
   name: 'Hide and Wear',
   tagline: 'Handcrafted Leather Goods & Custom Apparel',

@@ -1,5 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
-import { STORE_CONFIG, isSupabaseConfigured } from '@/lib/config';
+import { STORE_CONFIG, STORE_CONTACT, isSupabaseConfigured } from '@/lib/config';
 import type { WebsiteContent } from '@/lib/supabase/types';
 
 export interface CmsMap {
@@ -92,9 +92,9 @@ const DEFAULT_CMS: CmsMap = {
     subtitle: 'Retail Support & B2B Trade Desk',
     body: 'Reach our sales and production team for retail order assistance, custom uniform projects, or wholesale partnerships.',
     data: {
-      email: 'sales@hideandwear.com',
-      phone: '+92 300 0000000',
-      whatsapp: '+92 300 0000000',
+      email: STORE_CONTACT.email,
+      phone: STORE_CONTACT.phone,
+      whatsapp: STORE_CONTACT.phone,
       address: 'Leather & Apparel Industrial Zone, Pakistan',
       hours: 'Mon - Sat, 9:00 AM - 6:00 PM PKT',
     },
@@ -152,6 +152,17 @@ export async function getWebsiteContentMap(): Promise<CmsMap> {
   } catch {
     // Fallback cleanly to defaults if table hasn't been migrated yet
   }
+
+  // Keep the public contact details consistent even when CMS data exists in Supabase.
+  result.contact = {
+    ...result.contact,
+    data: {
+      ...result.contact.data,
+      email: STORE_CONTACT.email,
+      phone: STORE_CONTACT.phone,
+      whatsapp: STORE_CONTACT.phone,
+    },
+  };
 
   return result;
 }

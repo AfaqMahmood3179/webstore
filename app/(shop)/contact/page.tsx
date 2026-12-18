@@ -43,7 +43,7 @@ export default async function ContactPage() {
                   <p className="text-xs font-semibold uppercase text-slate-400">
                     Email
                   </p>
-                  <p className="text-white">{info.email}</p>
+                  <a href={`mailto:${info.email}`} className="text-white hover:text-brand-tan">{info.email}</a>
                 </div>
               </div>
             )}
@@ -54,7 +54,7 @@ export default async function ContactPage() {
                   <p className="text-xs font-semibold uppercase text-slate-400">
                     Phone / WhatsApp
                   </p>
-                  <p className="text-white">{info.phone}</p>
+                  <a href={`tel:${info.phone.replace(/[^\d+]/g, '')}`} className="text-white hover:text-brand-tan">{info.phone}</a>
                 </div>
               </div>
             )}

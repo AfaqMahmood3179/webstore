@@ -20,10 +20,10 @@ export default async function LoginPage({
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="glass-panel p-6 sm:p-8">
-        <h1 className="font-serif text-2xl font-bold text-white">
+        <h1 className="font-serif text-2xl font-bold text-[#0F172A]">
           Welcome Back
         </h1>
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-[#475569]">
           Sign in to track your orders and speed up checkout.
         </p>
 
@@ -43,7 +43,7 @@ export default async function LoginPage({
 
         <LoginForm redirectTo={redirectTo} />
 
-        <p className="mt-6 text-center text-sm text-slate-300">
+        <p className="mt-6 text-center text-sm text-[#475569]">
           Don&apos;t have an account?{' '}
           <Link
             href={`/signup${redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : ''}`}

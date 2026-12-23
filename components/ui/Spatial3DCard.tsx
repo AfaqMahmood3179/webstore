@@ -58,7 +58,7 @@ export function Spatial3DCard({
           aria-hidden="true"
           style={{
             opacity: tilt.active ? 1 : 0,
-            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.16), transparent 58%)`,
+            background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255,255,255,0.75), rgba(219,234,254,0.28) 38%, transparent 62%)`,
           }}
           className="pointer-events-none absolute inset-0 z-10 rounded-2xl transition-opacity duration-300"
         />

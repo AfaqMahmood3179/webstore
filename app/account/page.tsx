@@ -49,14 +49,14 @@ export default async function AccountPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="font-serif text-3xl font-bold text-white">
+      <h1 className="font-serif text-3xl font-bold text-[#0F172A]">
         My Account
       </h1>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-3">
         {/* Profile */}
         <div className="glass-panel h-fit p-6">
-          <h2 className="font-serif text-xl font-bold text-white">
+          <h2 className="font-serif text-xl font-bold text-[#0F172A]">
             Profile
           </h2>
           <ProfileForm
@@ -69,7 +69,7 @@ export default async function AccountPage() {
         {/* Orders */}
         <div className="lg:col-span-2">
           <div className="glass-panel p-6">
-            <h2 className="font-serif text-xl font-bold text-white">
+            <h2 className="font-serif text-xl font-bold text-[#0F172A]">
               My Orders
             </h2>
 
@@ -89,7 +89,7 @@ export default async function AccountPage() {
                     className="flex flex-wrap items-center justify-between gap-4 rounded-xl px-3 py-4 transition hover:bg-white/[0.06]"
                   >
                     <div>
-                      <p className="font-mono text-sm font-semibold text-white">
+                      <p className="font-mono text-sm font-semibold text-[#0F172A]">
                         Order #{order.id.slice(0, 8).toUpperCase()}
                       </p>
                       <p className="mt-0.5 text-xs text-slate-400">

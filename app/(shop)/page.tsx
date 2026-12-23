@@ -1,118 +1,476 @@
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Globe2, Layers3, Scissors } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Clock,
+  Move3d,
+  PackageCheck,
+  Shield,
+  Sparkles,
+  Truck,
+} from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
 import { getWebsiteContentMap } from '@/lib/cms';
 import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
-import { B2BAtelierSection } from '@/components/shop/B2BAtelierSection';
-import { Product3DShowcase, type ShowcaseItem } from '@/components/shop/Product3DShowcase';
+import {
+  Product3DShowcase,
+  type ShowcaseItem,
+} from '@/components/shop/Product3DShowcase';
 
 export const dynamic = 'force-dynamic';
 
-export default async function HomePage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
   const params = await searchParams;
   const configured = isSupabaseConfigured();
   const cms = await getWebsiteContentMap();
   const heroCms = cms.hero;
-  const heroData = (heroCms?.data ?? {}) as Record<string,string>;
+  const heroData = (heroCms?.data ?? {}) as Record<string, string>;
+  const faqs = Array.isArray(cms.faqs?.data?.items)
+    ? (cms.faqs.data.items as Array<{ question: string; answer: string }>)
+    : [];
+  const testimonials = Array.isArray(cms.testimonials?.data?.items)
+    ? (cms.testimonials.data.items as Array<{
+        author: string;
+        role: string;
+        quote: string;
+      }>)
+    : [];
+
   let categories: Category[] = [];
   let featuredProducts: ProductWithRelations[] = [];
 
   if (configured) {
     const supabase = await createClient();
-    const [{data: categoryRows},{data: productRows}] = await Promise.all([
-      supabase.from('categories').select('*').eq('is_active',true).order('sort_order',{ascending:true}).order('name',{ascending:true}),
-      supabase.from('products').select('*, category:categories(*), images:product_images(*)').eq('is_active',true).order('created_at',{ascending:false}).limit(8),
+    const [{ data: categoriesData }, { data: productsData }] = await Promise.all([
+      supabase
+        .from('categories')
+        .select('*')
+        .eq('is_active', true)
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true }),
+      supabase
+        .from('products')
+        .select(
+          `
+          *,
+          category:categories(*),
+          images:product_images(*),
+          variants:product_variants(*)
+        `
+        )
+        .eq('is_active', true)
+        .order('created_at', { ascending: false })
+        .limit(8),
     ]);
-    categories = (categoryRows ?? []) as Category[];
-    featuredProducts = (productRows ?? []) as ProductWithRelations[];
+
+    categories = (categoriesData ?? []) as Category[];
+    featuredProducts = (productsData ?? []) as ProductWithRelations[];
   } else {
     categories = DEMO_CATEGORIES;
     featuredProducts = DEMO_PRODUCTS;
   }
 
-  const readyCategories = categories.filter((c)=>!c.slug.startsWith('custom-'));
-  const customCategories = categories.filter((c)=>c.slug.startsWith('custom-'));
-  const showcaseItems: ShowcaseItem[] = featuredProducts.slice(0,3).map((p)=>{
-    const images = [...(p.images ?? [])].sort((a,b)=>a.sort_order-b.sort_order);
-    return {id:p.id,name:p.name,slug:p.slug,subtitle:p.category?.name ?? 'Featured collection',price:Number(p.base_price),imageUrl:images[0]?.url || '/images/products/jacket.svg',badge:p.category?.name?.split(' ')[0] ?? 'Featured'};
+  const readyCategories = categories.filter((c) => !c.slug.startsWith('custom-'));
+  const customCategories = categories.filter((c) => c.slug.startsWith('custom-'));
+
+  const showcaseItems: ShowcaseItem[] = featuredProducts.slice(0, 3).map((p) => {
+    const sorted = [...(p.images ?? [])].sort(
+      (a, b) => a.sort_order - b.sort_order
+    );
+    return {
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      subtitle: p.category?.name ?? 'Studio Outerwear',
+      price: Number(p.base_price),
+      imageUrl: sorted[0]?.url || '/images/products/moto-jacket.jpg',
+      badge: p.name.includes('Moto')
+        ? 'Moto'
+        : p.name.includes('Cafe')
+          ? 'Cafe Racer'
+          : p.name.includes('Bomber')
+            ? 'Bomber'
+            : p.category?.name?.split(' ')[0] ?? 'Featured',
+    };
   });
 
   return (
-    <div className="pb-10">
-      {!configured && <div className="mx-auto max-w-[1440px] px-5 pt-4"><div className="border border-[#d6b18a]/20 bg-[#d6b18a]/[.07] px-4 py-2.5 text-center text-[11px] tracking-wide text-[#d8c9b6]">Preview environment · Connect your private Supabase environment variables and seed the catalogue to enable live store data.</div></div>}
-      {params.error === 'unauthorized' && <div className="mx-auto max-w-[1440px] px-5 pt-4"><div className="rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-center text-sm text-red-200">You do not have permission to access the admin panel.</div></div>}
-
-      <section className="relative mx-auto grid min-h-[650px] max-w-[1600px] items-center gap-8 overflow-hidden px-5 pb-14 pt-12 lg:min-h-[740px] lg:grid-cols-[.88fr_1.12fr] lg:px-12 lg:py-16">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-48 top-24 h-[32rem] w-[32rem] rounded-full bg-[#98663f]/10 blur-[100px]" />
-        <div className="relative z-10 max-w-2xl py-8 lg:pl-8">
-          <p className="eyebrow flex items-center gap-3"><span className="h-px w-8 bg-brand-tan"/> Hide&amp;Wear · Leather &amp; Apparel Atelier</p>
-          <h1 className="mt-7 max-w-2xl font-serif text-[3.4rem] font-medium leading-[.98] tracking-[-.045em] text-[#f0e7dc] sm:text-7xl xl:text-[5.7rem]">
-            Made with <span className="italic text-[#c9a77e]">purpose.</span><br/>Built to be<br/><span className="text-[#c9a77e]">remembered.</span>
-          </h1>
-          <p className="mt-7 max-w-lg text-sm leading-7 text-[#bdb1a2] sm:text-base">
-            {heroCms?.body || 'A leather goods and apparel partner for brands with a point of view. Develop your next collection through considered materials, custom details and coordinated production.'}
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Link href={heroData.primaryCtaHref || '/shop'} className="inline-flex items-center gap-3 rounded-full bg-[#d8c4a8] px-7 py-3.5 text-[10px] font-bold uppercase tracking-[.16em] text-[#211a14] transition hover:bg-[#f0e7dc]">{heroData.primaryCtaLabel || 'Explore collections'}<ArrowUpRight className="h-4 w-4"/></Link>
-            <Link href={heroData.secondaryCtaHref || '/inquiry'} className="inline-flex items-center gap-3 rounded-full border border-[#d6b18a]/40 px-7 py-3.5 text-[10px] font-semibold uppercase tracking-[.16em] text-[#e8ded1] transition hover:border-brand-tan hover:bg-white/5">{heroData.secondaryCtaLabel || 'Start a project'}<ArrowRight className="h-3.5 w-3.5"/></Link>
-          </div>
-          <div className="mt-14 grid max-w-lg grid-cols-3 border-t border-[#d6b18a]/20 pt-5">
-            <div><p className="font-serif text-xl text-[#e7d7c2]">01</p><p className="mt-1 text-[9px] uppercase tracking-[.16em] text-[#9d9081]">Develop</p></div>
-            <div className="border-l border-[#d6b18a]/20 pl-5"><p className="font-serif text-xl text-[#e7d7c2]">02</p><p className="mt-1 text-[9px] uppercase tracking-[.16em] text-[#9d9081]">Refine</p></div>
-            <div className="border-l border-[#d6b18a]/20 pl-5"><p className="font-serif text-xl text-[#e7d7c2]">03</p><p className="mt-1 text-[9px] uppercase tracking-[.16em] text-[#9d9081]">Produce</p></div>
+    <div className="space-y-14 pb-8">
+      {!configured && (
+        <div className="mx-auto mt-4 max-w-6xl px-4">
+          <div className="glass-card border-[#1D4ED8]/20 bg-[#DBEAFE]/60 px-4 py-3 text-center text-xs text-[#0F172A] sm:text-sm">
+            Architectural Studio Demo Mode active — add your Supabase keys to{' '}
+            <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
+              .env.local
+            </code>{' '}
+            and run{' '}
+            <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
+              npm run seed
+            </code>{' '}
+            for live database sync.
           </div>
         </div>
-        <div className="relative z-10 mx-auto w-full max-w-2xl lg:max-w-none">
-          <div className="absolute -right-3 top-10 hidden h-[78%] w-[78%] border border-[#d6b18a]/15 lg:block"/>
-          <div className="relative">
-            {showcaseItems.length>0 ? <Product3DShowcase items={showcaseItems} heightClass="h-[390px] sm:h-[510px] lg:h-[590px]" /> : <div className="flex h-[390px] items-center justify-center border border-[#d6b18a]/20 bg-[#261e17] text-sm text-[#b8aa98]">Product imagery coming soon</div>}
-            <p className="mt-3 text-right text-[9px] uppercase tracking-[.22em] text-[#897d70]">Material · Form · Finish</p>
-          </div>
-          <div className="absolute -bottom-5 -left-3 hidden bg-[#d8c4a8] px-5 py-4 text-[#211a14] shadow-2xl sm:block">
-            <p className="text-[9px] font-bold uppercase tracking-[.2em]">From concept to collection</p>
-            <p className="mt-1 font-serif text-lg">Your label. Your details.</p>
+      )}
+
+      {params.error === 'unauthorized' && (
+        <div className="mx-auto mt-4 max-w-6xl px-4">
+          <div className="glass-card border-red-300 bg-red-50 px-4 py-3 text-center text-sm text-red-800">
+            You do not have permission to access the admin panel.
           </div>
         </div>
-        <div className="absolute bottom-5 left-6 hidden items-center gap-3 text-[9px] uppercase tracking-[.2em] text-[#8d8174] lg:flex"><ArrowDown className="h-3.5 w-3.5"/> Scroll to explore</div>
-      </section>
+      )}
 
-      <section className="border-y border-[#d6b18a]/15 bg-[#100e0c]/55">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-5 px-5 py-7 sm:grid-cols-4 lg:px-12">
-          {[{icon:Scissors,title:'Custom development',desc:'From idea to sample'},{icon:Layers3,title:'OEM & private label',desc:'Built around your brand'},{icon:BadgeCheck,title:'Quality-led process',desc:'Clear product specifications'},{icon:Globe2,title:'Export coordination',desc:'Worldwide buyer enquiries'}].map(({icon:Icon,title,desc})=><div key={title} className="flex items-center gap-3 sm:justify-center"><Icon className="h-5 w-5 shrink-0 text-brand-tan"/><div><p className="text-[10px] font-semibold uppercase tracking-[.12em] text-[#e6dbce]">{title}</p><p className="mt-1 text-[10px] text-[#938779]">{desc}</p></div></div>)}
-        </div>
-      </section>
+      {/* Editorial Split Hero + Interactive 3D Glass Showcase */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 sm:pt-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-6">
+            <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+              <Move3d className="h-3.5 w-3.5 text-[#1D4ED8]" />
+              {heroCms?.subtitle || 'Architectural Leather Atelier & B2B Portal'}
+            </span>
 
-      <section className="mx-auto max-w-[1440px] px-5 py-20 lg:px-12">
-        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-          <div><p className="eyebrow">Explore the range</p><h2 className="mt-3 font-serif text-4xl font-medium tracking-tight text-[#eee5da] sm:text-5xl">Objects of <span className="italic text-[#c9a77e]">character.</span></h2></div>
-          <Link href="/shop" className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand-tan hover:text-white">View all collections <ArrowUpRight className="h-4 w-4"/></Link>
-        </div>
-        {readyCategories.length>0 && <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">{readyCategories.slice(0,8).map((cat,index)=><Link key={cat.id} href={'/category/'+cat.slug} className="group relative flex min-h-36 flex-col justify-between overflow-hidden border border-[#d6b18a]/15 bg-gradient-to-br from-[#30251c] to-[#171411] p-5 transition hover:border-[#c9a77e]/60 sm:min-h-44 sm:p-6"><span className="text-[9px] uppercase tracking-[.2em] text-[#968675]">Collection · 0{index+1}</span><span className="flex items-end justify-between gap-2 font-serif text-xl text-[#e8ded1] sm:text-2xl">{cat.name}<ArrowUpRight className="mb-1 h-4 w-4 text-brand-tan transition group-hover:-translate-y-1 group-hover:translate-x-1"/></span><span aria-hidden="true" className="absolute -right-8 -top-10 h-28 w-28 rounded-full border border-[#d6b18a]/10 transition group-hover:scale-125"/></Link>)}</div>}
-        {customCategories.length>0 && <div className="mt-5 flex flex-wrap gap-2">{customCategories.map((cat)=><Link key={cat.id} href={'/category/'+cat.slug} className="rounded-full border border-[#d6b18a]/20 px-4 py-2 text-[10px] uppercase tracking-[.12em] text-[#c6b8a7] transition hover:border-brand-tan hover:text-white">{cat.name}</Link>)}</div>}
-      </section>
+            <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-tight text-[#0F172A] sm:text-6xl">
+              {heroCms?.title || (
+                <>
+                  Tailored in{' '}
+                  <span className="text-[#1D4ED8]">Full-Grain</span>{' '}
+                  Precision.
+                </>
+              )}
+            </h1>
 
-      <section className="border-y border-[#d6b18a]/15 bg-[#100e0c]/50 py-20">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-12">
-          <div className="flex items-end justify-between gap-4"><div><p className="eyebrow">Selected pieces</p><h2 className="mt-3 font-serif text-4xl font-medium text-[#eee5da] sm:text-5xl">The edit.</h2><p className="mt-3 max-w-md text-sm leading-6 text-[#a99d8e]">A considered look at products and starting points for your next range.</p></div><Link href="/shop" className="hidden items-center gap-2 text-[10px] font-semibold uppercase tracking-[.16em] text-brand-tan hover:text-white sm:inline-flex">Browse catalogue <ArrowUpRight className="h-4 w-4"/></Link></div>
-          {featuredProducts.length===0 ? <div className="mt-8 border border-[#d6b18a]/15 p-8 text-center text-sm text-[#b8aa98]">Product catalogue will appear here once products are added.</div> : <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{featuredProducts.map((product)=><ProductCard key={product.id} product={product}/>)}</div>}
-        </div>
-      </section>
+            <p className="max-w-xl text-sm leading-relaxed text-[#475569] sm:text-base">
+              {heroCms?.body ||
+                'Explore studio-crafted moto, cafe racer, and bomber silhouettes in interactive 3D, preview garments on your photo, or launch custom OEM production.'}
+            </p>
 
-      <section className="mx-auto max-w-[1440px] px-5 py-20 lg:px-12"><B2BAtelierSection/></section>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href={heroData.primaryCtaHref || '/shop'}
+                className="inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3B82F6]"
+              >
+                {heroData.primaryCtaLabel || 'Explore Collection'}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href={heroData.secondaryCtaHref || '/inquiry'}
+                className="glass-pill inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#0F172A] transition hover:border-[#1D4ED8]/30 hover:bg-white"
+              >
+                <Sparkles className="h-4 w-4 text-[#1D4ED8]" />
+                {heroData.secondaryCtaLabel || 'Request B2B Quote'}
+              </Link>
+            </div>
 
-      <section className="mx-auto max-w-[1440px] px-5 pb-10 lg:px-12">
-        <div className="relative overflow-hidden border border-[#d6b18a]/20 bg-[#d8c4a8] px-7 py-10 text-[#211a14] sm:px-12 sm:py-14">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full border border-[#211a14]/15"/>
-          <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 h-56 w-56 rounded-full border border-[#211a14]/15"/>
-          <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-            <div className="max-w-2xl"><p className="text-[9px] font-bold uppercase tracking-[.25em] text-[#70573e]">Make it yours</p><h2 className="mt-3 font-serif text-4xl leading-tight sm:text-5xl">A collection starts<br/><span className="italic">with a conversation.</span></h2><p className="mt-4 max-w-lg text-sm leading-6 text-[#574735]">Choose a product, define the details and send your brief to our team. We will review the requirements and discuss the next steps.</p></div>
-            <div className="flex flex-wrap gap-3"><Link href="/customize" className="inline-flex items-center gap-2 rounded-full bg-[#211a14] px-6 py-3.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#f0e7dc] transition hover:bg-[#3b2c20]">Open design studio <ArrowUpRight className="h-4 w-4"/></Link><Link href="/rfq" className="inline-flex items-center gap-2 rounded-full border border-[#211a14]/30 px-6 py-3.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#211a14] transition hover:bg-[#211a14]/5">Send an RFQ</Link></div>
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="glass-card p-3.5">
+                <Truck className="h-4 w-4 text-[#1D4ED8]" />
+                <p className="mt-2 text-xs font-semibold text-[#0F172A]">
+                  COD Ready
+                </p>
+                <p className="text-[11px] text-[#475569]">Nationwide dispatch</p>
+              </div>
+              <div className="glass-card p-3.5">
+                <Move3d className="h-4 w-4 text-[#1D4ED8]" />
+                <p className="mt-2 text-xs font-semibold text-[#0F172A]">
+                  3D &amp; Arc View
+                </p>
+                <p className="text-[11px] text-[#475569]">Interactive stage</p>
+              </div>
+              <div className="glass-card p-3.5">
+                <Shield className="h-4 w-4 text-[#1D4ED8]" />
+                <p className="mt-2 text-xs font-semibold text-[#0F172A]">
+                  OEM Studio
+                </p>
+                <p className="text-[11px] text-[#475569]">Private label gear</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            {showcaseItems.length > 0 && (
+              <Product3DShowcase items={showcaseItems} />
+            )}
           </div>
         </div>
       </section>
+
+      {/* B2B Wholesale KPI Panel */}
+      <section className="mx-auto max-w-6xl px-4">
+        <div className="glass-panel relative overflow-hidden p-6 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#DBEAFE] opacity-80 blur-3xl"
+          />
+          <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-md space-y-2">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+                B2B Wholesale &amp; OEM Portal
+              </p>
+              <h2 className="font-serif text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Direct Tannery Production Metrics
+              </h2>
+              <p className="text-sm text-[#475569]">
+                Transparent minimums, rapid sampling, and export-grade hides for global retail partners.
+              </p>
+            </div>
+
+            <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="glass-card p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                    MOQ
+                  </span>
+                  <PackageCheck className="h-4 w-4 text-[#1D4ED8]" />
+                </div>
+                <p className="mt-2 font-serif text-2xl font-bold text-[#0F172A]">
+                  25 Units
+                </p>
+                <p className="mt-0.5 text-xs text-[#475569]">
+                  Per style &middot; mixed sizing
+                </p>
+              </div>
+
+              <div className="glass-card p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                    Lead Time
+                  </span>
+                  <Clock className="h-4 w-4 text-[#1D4ED8]" />
+                </div>
+                <p className="mt-2 font-serif text-2xl font-bold text-[#0F172A]">
+                  14–21 Days
+                </p>
+                <p className="mt-0.5 text-xs text-[#475569]">
+                  7-day proto sampling
+                </p>
+              </div>
+
+              <div className="glass-card p-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                    Leather Grade
+                  </span>
+                  <Award className="h-4 w-4 text-[#1D4ED8]" />
+                </div>
+                <p className="mt-2 font-serif text-2xl font-bold text-[#0F172A]">
+                  Grade A+
+                </p>
+                <p className="mt-0.5 text-xs text-[#475569]">
+                  Full-grain &amp; aniline hides
+                </p>
+              </div>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-col">
+              <Link
+                href="/rfq"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#3B82F6]"
+              >
+                Submit RFQ
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/inquiry"
+                className="glass-pill inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-[#0F172A] transition hover:bg-white"
+              >
+                Wholesale Inquiry
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured 4-Column Product Grid */}
+      <section className="mx-auto max-w-6xl px-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+              Studio Collection
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Curated Leather Pieces
+            </h2>
+          </div>
+          <Link
+            href="/shop"
+            className="text-xs font-semibold text-[#1D4ED8] hover:underline sm:text-sm"
+          >
+            Browse catalog &rarr;
+          </Link>
+        </div>
+
+        {featuredProducts.length === 0 ? (
+          <div className="glass-panel mt-6 p-8 text-center text-sm text-[#475569]">
+            No products found yet. Run the seed script to populate sample products.
+          </div>
+        ) : (
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {featuredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Spatial Category Dock */}
+      <section className="mx-auto max-w-6xl px-4">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+              Collections
+            </p>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Shop by Category
+            </h2>
+          </div>
+          <Link
+            href="/shop"
+            className="text-xs font-semibold text-[#1D4ED8] hover:underline sm:text-sm"
+          >
+            View all &rarr;
+          </Link>
+        </div>
+
+        {readyCategories.length > 0 && (
+          <div className="mt-5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+              Ready Leather &amp; Essentials
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {readyCategories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/category/${cat.slug}`}
+                  className="glass-card group flex items-center justify-between px-4 py-3.5 hover:border-[#1D4ED8]/30 hover:bg-white"
+                >
+                  <span className="text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
+                    {cat.name}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-[#475569] transition group-hover:translate-x-0.5 group-hover:text-[#1D4ED8]" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {customCategories.length > 0 && (
+          <div className="mt-6">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+              Customizable OEM Apparel
+            </p>
+            <div className="mt-2.5 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
+              {customCategories.map((cat) => (
+                <Link
+                  key={cat.id}
+                  href={`/category/${cat.slug}`}
+                  className="glass-pill shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-xs font-semibold text-[#1D4ED8] transition hover:border-[#1D4ED8] hover:bg-[#1D4ED8] hover:text-white"
+                >
+                  <span>{cat.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Virtual Try-On Feature Banner */}
+      <section className="mx-auto max-w-6xl px-4">
+        <div className="glass-panel relative overflow-hidden p-6 sm:p-10">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#60A5FA]/25 blur-3xl"
+          />
+          <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                <Sparkles className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                3D Virtual Fitting Room
+              </span>
+              <h2 className="mt-3 font-serif text-2xl font-bold text-[#0F172A] sm:text-3xl">
+                Try Jackets, Hoodies &amp; Bags on Your Own Photo
+              </h2>
+              <p className="mt-2 text-sm text-[#475569]">
+                Upload a photo, drag and resize any garment in real time, and
+                export a fitting snapshot before placing your order.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/try-on"
+                className="shrink-0 rounded-full bg-[#1D4ED8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#3B82F6]"
+              >
+                Launch Try-On Studio &rarr;
+              </Link>
+              <Link
+                href="/rfq"
+                className="glass-pill shrink-0 px-6 py-3 text-sm font-semibold text-[#0F172A] hover:bg-white"
+              >
+                Submit Custom RFQ
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CMS Testimonials & FAQs */}
+      {(testimonials.length > 0 || faqs.length > 0) && (
+        <section className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-2">
+          {testimonials.length > 0 && (
+            <div className="glass-panel p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+                {cms.testimonials?.subtitle || 'Client Feedback'}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#0F172A]">
+                {cms.testimonials?.title || 'What Buyers Say'}
+              </h2>
+              <div className="mt-4 space-y-3">
+                {testimonials.slice(0, 3).map((t, i) => (
+                  <div key={i} className="glass-card p-4">
+                    <p className="text-sm italic text-[#0F172A]">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
+                    <p className="mt-2 text-xs font-semibold text-[#1D4ED8]">
+                      {t.author} &middot;{' '}
+                      <span className="font-normal text-[#475569]">{t.role}</span>
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {faqs.length > 0 && (
+            <div className="glass-panel p-6 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+                {cms.faqs?.subtitle || 'FAQs'}
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#0F172A]">
+                {cms.faqs?.title || 'Frequently Asked Questions'}
+              </h2>
+              <div className="mt-4 space-y-3">
+                {faqs.slice(0, 4).map((f, i) => (
+                  <div key={i} className="glass-card p-4">
+                    <p className="text-sm font-semibold text-[#0F172A]">
+                      {f.question}
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+                      {f.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
     </div>
   );
 }

@@ -19,6 +19,9 @@ export interface CartItem {
 
 interface CartState {
   items: CartItem[];
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
   addItem: (item: Omit<CartItem, 'key'>) => void;
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
@@ -33,6 +36,9 @@ export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
+      isDrawerOpen: false,
+      openDrawer: () => set({ isDrawerOpen: true }),
+      closeDrawer: () => set({ isDrawerOpen: false }),
       addItem: (incoming) =>
         set((state) => {
           const key = buildCartKey(incoming.productId, incoming.variantId);
@@ -87,6 +93,7 @@ export const useCartStore = create<CartState>()(
     }),
     {
       name: 'hide-and-wear-cart',
+      partialize: (state) => ({ items: state.items }),
     }
   )
 );

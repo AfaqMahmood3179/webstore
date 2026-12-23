@@ -57,14 +57,42 @@ export const DEMO_PRODUCTS: ProductWithRelations[] = [
     'leather-jackets',
     'Classic Moto Leather Jacket',
     'classic-moto-leather-jacket',
-    'Full-grain cowhide moto jacket with YKK brass zippers, quilted inner lining, and tailored fit.',
+    'Full-grain cowhide moto jacket with asymmetrical silver hardware, quilted inner lining, and tailored fit.',
     28500,
     'customizable',
-    '/images/products/jacket.svg',
+    '/images/products/moto-jacket.jpg',
     [
       { id: 'demo-var-1', sku: 'JKT-MOTO-M-BLK', size: 'M', color: 'Black', price_override: null, stock: 12 },
       { id: 'demo-var-2', sku: 'JKT-MOTO-L-BLK', size: 'L', color: 'Black', price_override: null, stock: 10 },
       { id: 'demo-var-3', sku: 'JKT-MOTO-L-COG', size: 'L', color: 'Cognac', price_override: 29500, stock: 6 },
+    ]
+  ),
+  makeProduct(
+    'demo-prod-1b',
+    'leather-jackets',
+    'Atelier Cafe Racer Jacket',
+    'atelier-cafe-racer-jacket',
+    'Supple full-grain espresso-black calfskin cafe racer with mandarin snap collar and minimalist vertical zip.',
+    29800,
+    'customizable',
+    '/images/products/cafe-racer-jacket.jpg',
+    [
+      { id: 'demo-var-1b1', sku: 'JKT-CAFE-M-ESP', size: 'M', color: 'Espresso Black', price_override: null, stock: 9 },
+      { id: 'demo-var-1b2', sku: 'JKT-CAFE-L-ESP', size: 'L', color: 'Espresso Black', price_override: null, stock: 7 },
+    ]
+  ),
+  makeProduct(
+    'demo-prod-1c',
+    'leather-jackets',
+    'Nordic Shearling Bomber Jacket',
+    'nordic-shearling-bomber-jacket',
+    'Full-grain lambskin flight bomber with detachable shearling collar, matte gunmetal zip, and ribbed hem.',
+    32500,
+    'customizable',
+    '/images/products/bomber-jacket.jpg',
+    [
+      { id: 'demo-var-1c1', sku: 'JKT-BMB-M-SLT', size: 'M', color: 'Slate Black', price_override: null, stock: 8 },
+      { id: 'demo-var-1c2', sku: 'JKT-BMB-L-SLT', size: 'L', color: 'Slate Black', price_override: null, stock: 6 },
     ]
   ),
   makeProduct(

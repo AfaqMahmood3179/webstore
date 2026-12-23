@@ -40,10 +40,10 @@ export default async function InquiryPage({
           <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
             Global B2B Trade Desk
           </span>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-white sm:text-4xl">
+          <h1 className="mt-2 font-serif text-3xl font-bold text-[#0F172A] sm:text-4xl">
             B2B &amp; Private Label Inquiry
           </h1>
-          <p className="mt-1 text-sm text-slate-300">
+          <p className="mt-1 text-sm text-[#475569]">
             No account required. Share your company details, product interest,
             and target volume.
           </p>
@@ -51,7 +51,7 @@ export default async function InquiryPage({
 
         <Link
           href="/rfq"
-          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-white/[0.14]"
+          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#F1F5F9]/80"
         >
           Need detailed custom specs? Go to RFQ &rarr;
         </Link>

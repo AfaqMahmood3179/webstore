@@ -33,7 +33,7 @@ export default async function CheckoutPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="mb-6 font-serif text-3xl font-bold text-white">
+      <h1 className="mb-6 font-serif text-3xl font-bold text-[#0F172A]">
         Checkout
       </h1>
       <CheckoutClient

@@ -34,7 +34,7 @@ export function CheckoutClient({
 
   if (!mounted) {
     return (
-      <div className="glass-panel p-8 text-center text-sm text-slate-400">
+      <div className="glass-panel p-8 text-center text-sm text-[#475569]">
         Loading checkout...
       </div>
     );
@@ -43,10 +43,10 @@ export function CheckoutClient({
   if (items.length === 0) {
     return (
       <div className="glass-panel p-10 text-center">
-        <p className="font-serif text-xl font-semibold text-white">
+        <p className="font-serif text-xl font-semibold text-[#0F172A]">
           Your cart is empty
         </p>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-[#475569]">
           Add products before proceeding to checkout.
         </p>
         <Link
@@ -99,7 +99,7 @@ export function CheckoutClient({
     <form onSubmit={handleSubmit} className="grid gap-8 lg:grid-cols-3">
       <div className="space-y-6 lg:col-span-2">
         <div className="glass-panel p-6">
-          <h2 className="font-serif text-xl font-bold text-white">
+          <h2 className="font-serif text-xl font-bold text-[#0F172A]">
             Shipping Details
           </h2>
 
@@ -111,7 +111,7 @@ export function CheckoutClient({
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-[#475569]">
                 Full Name *
               </label>
               <input
@@ -125,7 +125,7 @@ export function CheckoutClient({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-[#475569]">
                 Phone Number *
               </label>
               <input
@@ -139,7 +139,7 @@ export function CheckoutClient({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-[#475569]">
                 Delivery Address *
               </label>
               <input
@@ -153,7 +153,7 @@ export function CheckoutClient({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-[#475569]">
                 City *
               </label>
               <input
@@ -167,7 +167,7 @@ export function CheckoutClient({
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-300">
+              <label className="block text-sm font-medium text-[#475569]">
                 Delivery Notes (Optional)
               </label>
               <input
@@ -182,7 +182,7 @@ export function CheckoutClient({
         </div>
 
         <div className="glass-panel p-6">
-          <h2 className="font-serif text-xl font-bold text-white">
+          <h2 className="font-serif text-xl font-bold text-[#0F172A]">
             Payment Method
           </h2>
           <div className="mt-4 space-y-3">
@@ -192,7 +192,7 @@ export function CheckoutClient({
                 className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${
                   paymentMethod === method.id
                     ? 'border-brand-cognac bg-brand-cognac/15'
-                    : 'border-white/15 bg-white/[0.03]'
+                    : 'border-[#0F172A]/[0.08] bg-[#F1F5F9]/80'
                 }`}
               >
                 <input
@@ -204,11 +204,11 @@ export function CheckoutClient({
                   className="mt-1"
                 />
                 <div className="flex-1">
-                  <div className="flex items-center gap-2 font-semibold text-white">
+                  <div className="flex items-center gap-2 font-semibold text-[#0F172A]">
                     <Banknote className="h-4 w-4 text-brand-amber" />
                     {method.label}
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-300">
+                  <p className="mt-0.5 text-xs text-[#475569]">
                     {method.description}
                   </p>
                 </div>
@@ -220,7 +220,7 @@ export function CheckoutClient({
 
       {/* Summary */}
       <div className="glass-panel h-fit p-6">
-        <h2 className="font-serif text-xl font-bold text-white">
+        <h2 className="font-serif text-xl font-bold text-[#0F172A]">
           Order Summary
         </h2>
 
@@ -228,8 +228,8 @@ export function CheckoutClient({
           {items.map((item) => (
             <li key={item.key} className="flex justify-between gap-2 py-2.5">
               <div>
-                <p className="font-medium text-white">{item.name}</p>
-                <p className="text-xs text-slate-400">
+                <p className="font-medium text-[#0F172A]">{item.name}</p>
+                <p className="text-xs text-[#475569]">
                   Qty {item.quantity}
                   {(item.size || item.color) &&
                     ` · ${[item.size, item.color].filter(Boolean).join(' / ')}`}
@@ -242,7 +242,7 @@ export function CheckoutClient({
           ))}
         </ul>
 
-        <div className="mt-4 flex justify-between border-t border-white/10 pt-4 text-base font-bold text-white">
+        <div className="mt-4 flex justify-between border-t border-[#0F172A]/[0.08] pt-4 text-base font-bold text-[#0F172A]">
           <span>Total</span>
           <span className="text-brand-amber">{formatPrice(subtotal)}</span>
         </div>

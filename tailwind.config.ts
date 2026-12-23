@@ -10,15 +10,24 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          obsidian: '#07080C',
-          surface: '#11131B',
-          cream: '#F5F2ED',
-          sand: '#D8CFC4',
-          tan: '#D6B18A',
-          cognac: '#D97736',
-          amber: '#E89150',
-          espresso: '#1E1612',
-          charcoal: '#14161D',
+          porcelain: '#F8FAFC',
+          mist: '#F1F5F9',
+          ink: '#0F172A',
+          steel: '#475569',
+          cobalt: '#1D4ED8',
+          electric: '#3B82F6',
+          ice: '#DBEAFE',
+          sky: '#60A5FA',
+          // Semantic aliases mapped to the architectural White + Blue palette
+          obsidian: '#0F172A',
+          surface: '#F1F5F9',
+          cream: '#F8FAFC',
+          sand: '#E2E8F0',
+          tan: '#1D4ED8',
+          cognac: '#1D4ED8',
+          amber: '#3B82F6',
+          espresso: '#0F172A',
+          charcoal: '#1E293B',
         },
       },
       fontFamily: {

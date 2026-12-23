@@ -105,7 +105,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 viewMode === '3d'
                   ? 'bg-brand-cognac text-white'
-                  : 'text-slate-300 hover:text-white'
+                  : 'text-[#475569] hover:text-[#1D4ED8]'
               }`}
             >
               <Move3d className="h-3.5 w-3.5" />
@@ -117,7 +117,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
               className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 viewMode === 'gallery'
                   ? 'bg-brand-cognac text-white'
-                  : 'text-slate-300 hover:text-white'
+                  : 'text-[#475569] hover:text-[#1D4ED8]'
               }`}
             >
               <Images className="h-3.5 w-3.5" />
@@ -162,7 +162,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                 className={`glass-card relative aspect-square overflow-hidden border-2 transition ${
                   idx === activeImageIndex
                     ? 'border-brand-cognac'
-                    : 'border-white/10 hover:border-white/30'
+                    : 'border-[#0F172A]/[0.08] hover:border-white/30'
                 }`}
               >
                 <Image
@@ -186,7 +186,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
           </p>
         )}
 
-        <h1 className="mt-1 font-serif text-2xl font-bold text-white sm:text-4xl">
+        <h1 className="mt-1 font-serif text-2xl font-bold text-[#0F172A] sm:text-4xl">
           {product.name}
         </h1>
 
@@ -195,7 +195,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         </p>
 
         {product.description && (
-          <p className="mt-4 text-sm leading-relaxed text-slate-300">
+          <p className="mt-4 text-sm leading-relaxed text-[#475569]">
             {product.description}
           </p>
         )}
@@ -203,7 +203,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         {/* Size picker */}
         {uniqueSizes.length > 0 && (
           <div className="mt-6">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
               Select Size
             </label>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -220,7 +220,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                     className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
                         ? 'border-brand-cognac bg-brand-cognac text-white shadow-[0_8px_20px_rgba(217,119,54,0.35)]'
-                        : 'border-white/15 bg-white/[0.05] text-slate-200 hover:border-white/35'
+                        : 'border-[#0F172A]/[0.08] bg-[#F1F5F9]/80 text-[#0F172A] hover:border-white/35'
                     }`}
                   >
                     {size}
@@ -234,7 +234,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         {/* Color picker */}
         {uniqueColors.length > 0 && (
           <div className="mt-5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#475569]">
               Colorway
             </label>
             <div className="mt-2.5 flex flex-wrap gap-2">
@@ -251,7 +251,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                     className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
                         ? 'border-brand-tan bg-white text-brand-obsidian shadow'
-                        : 'border-white/15 bg-white/[0.05] text-slate-200 hover:border-white/35'
+                        : 'border-[#0F172A]/[0.08] bg-[#F1F5F9]/80 text-[#0F172A] hover:border-white/35'
                     }`}
                   >
                     {color}
@@ -280,7 +280,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
             </span>
           )}
           {selectedVariant?.sku && (
-            <span className="font-mono text-xs text-slate-400">
+            <span className="font-mono text-xs text-[#475569]">
               SKU: {selectedVariant.sku}
             </span>
           )}
@@ -292,12 +292,12 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="px-3.5 py-2.5 text-base font-semibold text-slate-200 hover:text-white"
+              className="px-3.5 py-2.5 text-base font-semibold text-[#0F172A] hover:text-[#1D4ED8]"
               aria-label="Decrease quantity"
             >
               -
             </button>
-            <span className="min-w-8 text-center text-sm font-bold text-white">
+            <span className="min-w-8 text-center text-sm font-bold text-[#0F172A]">
               {quantity}
             </span>
             <button
@@ -305,7 +305,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
               onClick={() =>
                 setQuantity((q) => Math.min(Math.max(1, availableStock), q + 1))
               }
-              className="px-3.5 py-2.5 text-base font-semibold text-slate-200 hover:text-white"
+              className="px-3.5 py-2.5 text-base font-semibold text-[#0F172A] hover:text-[#1D4ED8]"
               aria-label="Increase quantity"
             >
               +
@@ -336,14 +336,14 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           <Link
             href={`/try-on?product=${product.slug}`}
-            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/[0.14]"
+            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#0F172A] transition hover:bg-[#F1F5F9]/80"
           >
             <Sparkles className="h-4 w-4 text-brand-amber" />
             Try On Photo
           </Link>
           <Link
             href={`/inquiry?product=${product.id}`}
-            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-brand-tan transition hover:bg-white/[0.14]"
+            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-brand-tan transition hover:bg-[#F1F5F9]/80"
           >
             Request B2B Quote
           </Link>
@@ -354,17 +354,17 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
           <div className="glass-card mt-5 p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-[#0F172A]">
                   Custom Design Studio
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#475569]">
                   Interactive color, material, logo &amp; text customization
                 </p>
               </div>
               <button
                 type="button"
                 disabled
-                className="glass-pill inline-flex cursor-not-allowed items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-400 opacity-75"
+                className="glass-pill inline-flex cursor-not-allowed items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#475569] opacity-75"
               >
                 <Palette className="h-3.5 w-3.5" />
                 Customize (Coming soon)
@@ -373,11 +373,11 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
           </div>
         )}
 
-        <div className="glass-card mt-5 flex items-center gap-3 p-4 text-xs text-slate-300">
+        <div className="glass-card mt-5 flex items-center gap-3 p-4 text-xs text-[#475569]">
           <Truck className="h-4 w-4 shrink-0 text-brand-amber" />
           <div>
-            <p className="font-semibold text-white">Cash on Delivery (COD)</p>
-            <p className="text-slate-400">
+            <p className="font-semibold text-[#0F172A]">Cash on Delivery (COD)</p>
+            <p className="text-[#475569]">
               Nationwide shipping across Pakistan &middot; Pay on arrival.
             </p>
           </div>

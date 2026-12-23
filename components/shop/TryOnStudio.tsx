@@ -343,10 +343,10 @@ export function TryOnStudio({
       <div className="space-y-6 lg:col-span-5">
         {/* Step 1: Your Photo */}
         <div className="glass-panel p-5">
-          <h2 className="font-serif text-lg font-bold text-white">
+          <h2 className="font-serif text-lg font-bold text-[#0F172A]">
             1. Your Photo
           </h2>
-          <p className="mt-1 text-xs text-slate-300">
+          <p className="mt-1 text-xs text-[#475569]">
             Upload a front-facing photo (JPG, PNG, or WebP, max 5MB).
           </p>
 
@@ -377,7 +377,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setPhotoUrl(SAMPLE_SILHOUETTE_URL)}
-              className="glass-pill inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white hover:bg-white/[0.15]"
+              className="glass-pill inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]/80"
             >
               <UserRound className="h-3.5 w-3.5 text-brand-tan" />
               Sample Model
@@ -386,7 +386,7 @@ export function TryOnStudio({
 
           {savedPhotos.length > 0 && (
             <div className="mt-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
                 Your Saved Photos
               </p>
               <div className="mt-2 grid grid-cols-4 gap-2">
@@ -396,7 +396,7 @@ export function TryOnStudio({
                     className={`relative aspect-square overflow-hidden rounded-lg border-2 ${
                       photoUrl === sp.signedUrl
                         ? 'border-brand-cognac'
-                        : 'border-white/15'
+                        : 'border-[#0F172A]/[0.08]'
                     }`}
                   >
                     <button
@@ -428,7 +428,7 @@ export function TryOnStudio({
 
         {/* Step 2: Choose Garment */}
         <div className="glass-panel p-5">
-          <h2 className="font-serif text-lg font-bold text-white">
+          <h2 className="font-serif text-lg font-bold text-[#0F172A]">
             2. Choose Product
           </h2>
 
@@ -438,7 +438,7 @@ export function TryOnStudio({
               setSelectedProductId(e.target.value);
               setTransform(DEFAULT_TRANSFORM);
             }}
-            className="glass-input mt-3 [&>option]:bg-brand-charcoal [&>option]:text-white"
+            className="glass-input mt-3 [&>option]:bg-white [&>option]:text-[#0F172A]"
           >
             {products.map((p) => (
               <option key={p.id} value={p.id}>
@@ -449,7 +449,7 @@ export function TryOnStudio({
 
           {selectedProduct && (
             <div className="mt-3 flex items-center justify-between gap-2 text-xs">
-              <span className="text-slate-300">
+              <span className="text-[#475569]">
                 {selectedProduct.category?.name ?? 'Catalog item'} &middot;{' '}
                 <strong className="text-brand-amber">
                   {formatPrice(selectedProduct.base_price)}
@@ -467,12 +467,12 @@ export function TryOnStudio({
 
         {/* Step 3: Adjust Fit */}
         <div className="glass-panel p-5 space-y-4">
-          <h2 className="font-serif text-lg font-bold text-white">
+          <h2 className="font-serif text-lg font-bold text-[#0F172A]">
             3. Adjust Fit
           </h2>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-slate-300">
+            <div className="flex justify-between text-xs font-medium text-[#475569]">
               <span>Size</span>
               <span>{transform.widthPct}%</span>
             </div>
@@ -489,7 +489,7 @@ export function TryOnStudio({
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-slate-300">
+            <div className="flex justify-between text-xs font-medium text-[#475569]">
               <span>Rotation</span>
               <span>{transform.rotation}&deg;</span>
             </div>
@@ -506,7 +506,7 @@ export function TryOnStudio({
           </div>
 
           <div>
-            <div className="flex justify-between text-xs font-medium text-slate-300">
+            <div className="flex justify-between text-xs font-medium text-[#475569]">
               <span>Opacity</span>
               <span>{Math.round(transform.opacity * 100)}%</span>
             </div>
@@ -529,7 +529,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setTransform((t) => ({ ...t, flipX: !t.flipX }))}
-              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/[0.15]"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]/80"
             >
               <FlipHorizontal2 className="h-3.5 w-3.5" />
               Flip
@@ -537,7 +537,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setTransform(DEFAULT_TRANSFORM)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/[0.15]"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]/80"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset

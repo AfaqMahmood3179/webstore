@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { promises as fs } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DEMO_CATEGORIES } from '@/lib/demo-catalog';
 import type {
@@ -16,7 +17,9 @@ interface LocalCatalogData {
 }
 
 const DATA_DIR = path.join(process.cwd(), 'data');
+const TMP_DATA_DIR = path.join(os.tmpdir(), 'hideandwear-data');
 const CATALOG_FILE = path.join(DATA_DIR, 'catalog.json');
+const TMP_CATALOG_FILE = path.join(TMP_DATA_DIR, 'catalog.json');
 const UPLOAD_DIR = path.join(process.cwd(), 'public', 'uploads', 'products');
 
 const ALLOWED_IMAGE_TYPES = new Set([
@@ -27,30 +30,42 @@ const ALLOWED_IMAGE_TYPES = new Set([
 ]);
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
-async function ensureCatalog(): Promise<LocalCatalogData> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  try {
-    const raw = await fs.readFile(CATALOG_FILE, 'utf8');
-    const parsed = JSON.parse(raw) as Partial<LocalCatalogData>;
-    return {
-      categories: Array.isArray(parsed.categories) && parsed.categories.length > 0
+function parseCatalog(raw: string): LocalCatalogData {
+  const parsed = JSON.parse(raw) as Partial<LocalCatalogData>;
+  return {
+    categories:
+      Array.isArray(parsed.categories) && parsed.categories.length > 0
         ? parsed.categories
         : DEMO_CATEGORIES,
-      products: Array.isArray(parsed.products) ? parsed.products : [],
-    };
-  } catch {
-    const initial: LocalCatalogData = {
-      categories: DEMO_CATEGORIES,
-      products: [],
-    };
-    await fs.writeFile(CATALOG_FILE, JSON.stringify(initial, null, 2), 'utf8');
-    return initial;
+    products: Array.isArray(parsed.products) ? parsed.products : [],
+  };
+}
+
+async function ensureCatalog(): Promise<LocalCatalogData> {
+  for (const file of [CATALOG_FILE, TMP_CATALOG_FILE]) {
+    try {
+      const raw = await fs.readFile(file, 'utf8');
+      return parseCatalog(raw);
+    } catch {
+      // Try next location or return empty in-memory catalog without writing on read
+    }
   }
+
+  return {
+    categories: DEMO_CATEGORIES,
+    products: [],
+  };
 }
 
 async function writeCatalog(data: LocalCatalogData): Promise<void> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.writeFile(CATALOG_FILE, JSON.stringify(data, null, 2), 'utf8');
+  const payload = JSON.stringify(data, null, 2);
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.writeFile(CATALOG_FILE, payload, 'utf8');
+  } catch {
+    await fs.mkdir(TMP_DATA_DIR, { recursive: true });
+    await fs.writeFile(TMP_CATALOG_FILE, payload, 'utf8');
+  }
 }
 
 function hydrateProduct(
@@ -244,7 +259,11 @@ export async function saveLocalProductImages(
   if (!product) return 'Product not found.';
 
   const productUploadDir = path.join(UPLOAD_DIR, productId);
-  await fs.mkdir(productUploadDir, { recursive: true });
+  try {
+    await fs.mkdir(productUploadDir, { recursive: true });
+  } catch {
+    return 'File uploads require Supabase Storage on read-only serverless hosting (set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY).';
+  }
 
   let sortOrder = startingSortOrder;
   const images = [...(product.images ?? [])];

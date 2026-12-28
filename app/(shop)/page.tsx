@@ -50,31 +50,39 @@ export default async function HomePage({
   let featuredProducts: ProductWithRelations[] = [];
 
   if (configured) {
-    const supabase = await createClient();
-    const [{ data: categoriesData }, { data: productsData }] = await Promise.all([
-      supabase
-        .from('categories')
-        .select('*')
-        .eq('is_active', true)
-        .order('sort_order', { ascending: true })
-        .order('name', { ascending: true }),
-      supabase
-        .from('products')
-        .select(
+    try {
+      const supabase = await createClient();
+      const [{ data: categoriesData }, { data: productsData }] = await Promise.all([
+        supabase
+          .from('categories')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true })
+          .order('name', { ascending: true }),
+        supabase
+          .from('products')
+          .select(
+            `
+            *,
+            category:categories(*),
+            images:product_images(*),
+            variants:product_variants(*)
           `
-          *,
-          category:categories(*),
-          images:product_images(*),
-          variants:product_variants(*)
-        `
-        )
-        .eq('is_active', true)
-        .order('created_at', { ascending: false })
-        .limit(8),
-    ]);
+          )
+          .eq('is_active', true)
+          .order('created_at', { ascending: false })
+          .limit(8),
+      ]);
 
-    categories = (categoriesData ?? []) as Category[];
-    featuredProducts = (productsData ?? []) as ProductWithRelations[];
+      categories = (categoriesData ?? []) as Category[];
+      featuredProducts = (productsData ?? []) as ProductWithRelations[];
+    } catch {
+      [categories, featuredProducts] = await Promise.all([
+        getLocalCategories(),
+        getLocalProducts(),
+      ]);
+      featuredProducts = featuredProducts.slice(0, 8);
+    }
   } else {
     [categories, featuredProducts] = await Promise.all([
       getLocalCategories(),

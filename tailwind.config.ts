@@ -10,19 +10,18 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          obsidian: '#171721',
+          obsidian: '#0B0B0D',
           navy: '#0A1D4B',
-          crimson: '#9E0E18',
           gold: '#CC9E4A',
           ivory: '#F7EBE0',
-          surface: '#1D1D29',
-          charcoal: '#1F202E',
+          surface: '#121215',
+          charcoal: '#18181C',
           cream: '#F7EBE0',
           sand: '#C7BCB0',
           tan: '#CC9E4A',
           cognac: '#CC9E4A',
           amber: '#DFB66A',
-          espresso: '#171721',
+          espresso: '#0B0B0D',
         },
       },
       fontFamily: {

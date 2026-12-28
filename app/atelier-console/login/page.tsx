@@ -16,8 +16,8 @@ export default function AtelierLoginPage() {
   );
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#171721] px-4 text-[#F7EBE0]">
-      <div className="w-full max-w-md rounded-3xl border border-white/[0.08] bg-[#171721] p-8 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-[#0B0B0D] px-4 text-[#F7EBE0]">
+      <div className="w-full max-w-md rounded-3xl border border-white/[0.08] bg-[#0B0B0D] p-8 shadow-2xl">
         <div className="flex items-center gap-3">
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#CC9E4A]/15 text-[#CC9E4A]">
             <Lock className="h-5 w-5" />
@@ -57,14 +57,14 @@ export default function AtelierLoginPage() {
               required
               autoFocus
               placeholder="Enter passcode"
-              className="mt-1.5 w-full rounded-xl border border-white/[0.12] bg-[#1D1D29] px-3.5 py-2.5 text-sm text-[#F7EBE0] placeholder:text-[#C7BCB0]/60 focus:border-[#CC9E4A] focus:outline-none focus:ring-1 focus:ring-[#CC9E4A]"
+              className="mt-1.5 w-full rounded-xl border border-white/[0.12] bg-[#18181C] px-3.5 py-2.5 text-sm text-[#F7EBE0] placeholder:text-[#C7BCB0]/60 focus:border-[#CC9E4A] focus:outline-none focus:ring-1 focus:ring-[#CC9E4A]"
             />
           </div>
 
           <button
             type="submit"
             disabled={pending}
-            className="w-full rounded-full bg-[#CC9E4A] px-5 py-2.5 text-sm font-semibold text-[#171721] transition hover:bg-[#CC9E4A] disabled:opacity-60"
+            className="w-full rounded-full bg-[#CC9E4A] px-5 py-2.5 text-sm font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A] disabled:opacity-60"
           >
             {pending ? 'Verifying...' : 'Unlock Console'}
           </button>

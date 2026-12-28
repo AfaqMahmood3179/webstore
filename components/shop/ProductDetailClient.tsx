@@ -220,7 +220,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                     className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
                         ? 'border-brand-cognac bg-brand-cognac text-white shadow-[0_8px_20px_rgba(217,119,54,0.35)]'
-                        : 'border-white/[0.08] bg-[#1D1D29]/80 text-[#F7EBE0] hover:border-white/35'
+                        : 'border-white/[0.08] bg-[#18181C]/80 text-[#F7EBE0] hover:border-white/35'
                     }`}
                   >
                     {size}
@@ -251,7 +251,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                     className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
                         ? 'border-brand-tan bg-white text-brand-obsidian shadow'
-                        : 'border-white/[0.08] bg-[#1D1D29]/80 text-[#F7EBE0] hover:border-white/35'
+                        : 'border-white/[0.08] bg-[#18181C]/80 text-[#F7EBE0] hover:border-white/35'
                     }`}
                   >
                     {color}
@@ -336,14 +336,14 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
         <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           <Link
             href={`/try-on?product=${product.slug}`}
-            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#F7EBE0] transition hover:bg-[#1D1D29]/80"
+            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-[#F7EBE0] transition hover:bg-[#18181C]/80"
           >
             <Sparkles className="h-4 w-4 text-brand-amber" />
             Try On Photo
           </Link>
           <Link
             href={`/inquiry?product=${product.id}`}
-            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-brand-tan transition hover:bg-[#1D1D29]/80"
+            className="glass-pill inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-brand-tan transition hover:bg-[#18181C]/80"
           >
             Request B2B Quote
           </Link>

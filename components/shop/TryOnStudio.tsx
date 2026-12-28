@@ -377,7 +377,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setPhotoUrl(SAMPLE_SILHOUETTE_URL)}
-              className="glass-pill inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#F7EBE0] hover:bg-[#1D1D29]/80"
+              className="glass-pill inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#F7EBE0] hover:bg-[#18181C]/80"
             >
               <UserRound className="h-3.5 w-3.5 text-brand-tan" />
               Sample Model
@@ -529,7 +529,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setTransform((t) => ({ ...t, flipX: !t.flipX }))}
-              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] hover:bg-[#1D1D29]/80"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] hover:bg-[#18181C]/80"
             >
               <FlipHorizontal2 className="h-3.5 w-3.5" />
               Flip
@@ -537,7 +537,7 @@ export function TryOnStudio({
             <button
               type="button"
               onClick={() => setTransform(DEFAULT_TRANSFORM)}
-              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] hover:bg-[#1D1D29]/80"
+              className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] hover:bg-[#18181C]/80"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset

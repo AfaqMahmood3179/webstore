@@ -123,7 +123,7 @@ export default async function ShopPage({
           <Link
             key={cat.id}
             href={`/category/${cat.slug}`}
-            className="glass-pill shrink-0 px-4 py-1.5 text-xs font-medium text-[#F7EBE0] transition hover:bg-[#1D1D29]/80 hover:text-[#CC9E4A]"
+            className="glass-pill shrink-0 px-4 py-1.5 text-xs font-medium text-[#F7EBE0] transition hover:bg-[#18181C]/80 hover:text-[#CC9E4A]"
           >
             {cat.name}
           </Link>
@@ -194,7 +194,7 @@ export default async function ShopPage({
           </button>
           <Link
             href="/shop"
-            className="glass-pill px-4 py-2.5 text-xs font-medium text-[#F7EBE0] hover:bg-[#1D1D29]/80"
+            className="glass-pill px-4 py-2.5 text-xs font-medium text-[#F7EBE0] hover:bg-[#18181C]/80"
           >
             Reset
           </Link>

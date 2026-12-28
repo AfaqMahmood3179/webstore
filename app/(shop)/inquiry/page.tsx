@@ -51,7 +51,7 @@ export default async function InquiryPage({
 
         <Link
           href="/rfq"
-          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#1D1D29]/80"
+          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#18181C]/80"
         >
           Need detailed custom specs? Go to RFQ &rarr;
         </Link>

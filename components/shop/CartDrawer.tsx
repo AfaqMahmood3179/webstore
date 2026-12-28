@@ -49,7 +49,7 @@ export function CartDrawer() {
       />
 
       {/* Slide-Over Glass Bag Panel */}
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.08] bg-[#171721]/90 shadow-2xl backdrop-blur-2xl">
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/[0.08] bg-[#0B0B0D]/90 shadow-2xl backdrop-blur-2xl">
         {/* Top Header */}
         <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
           <div className="flex items-center gap-2.5">
@@ -107,7 +107,7 @@ export function CartDrawer() {
                   <Link
                     href={`/product/${item.slug}`}
                     onClick={closeDrawer}
-                    className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.06] bg-[#1D1D29]"
+                    className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-white/[0.06] bg-[#18181C]"
                   >
                     <Image
                       src={item.imageUrl || '/images/products/moto-jacket.png'}

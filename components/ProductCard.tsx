@@ -44,7 +44,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
       <div className="glass-card group flex h-full flex-col overflow-hidden hover:border-[#CC9E4A]/25">
         <Link
           href={`/product/${product.slug}`}
-          className="relative aspect-square w-full overflow-hidden bg-[#1D1D29]"
+          className="relative aspect-square w-full overflow-hidden bg-[#18181C]"
         >
           <Image
             src={primaryImage}
@@ -56,7 +56,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
 
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {product.product_type === 'customizable' && (
-              <span className="rounded-full border border-[#CC9E4A]/35 bg-[#9E0E18]/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#F7EBE0]">
+              <span className="rounded-full border border-[#CC9E4A]/40 bg-[#0A1D4B]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
                 Custom OEM
               </span>
             )}
@@ -86,7 +86,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="inline-flex items-center gap-1 rounded-full bg-[#CC9E4A] px-3 py-1.5 text-[11px] font-semibold text-[#171721] transition hover:bg-[#CC9E4A]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#CC9E4A] px-3 py-1.5 text-[11px] font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A]"
             >
               <Plus className="h-3 w-3" />
               Quick Add

@@ -76,7 +76,7 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
 
         <Link
           href="/inquiry"
-          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#1D1D29]/80"
+          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#18181C]/80"
         >
           General B2B Inquiry &rarr;
         </Link>

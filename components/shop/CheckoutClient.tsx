@@ -192,7 +192,7 @@ export function CheckoutClient({
                 className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${
                   paymentMethod === method.id
                     ? 'border-brand-cognac bg-brand-cognac/15'
-                    : 'border-white/[0.08] bg-[#1D1D29]/80'
+                    : 'border-white/[0.08] bg-[#18181C]/80'
                 }`}
               >
                 <input

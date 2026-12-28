@@ -254,7 +254,7 @@ export function Product3DShowcase({
                       : 'hover:border-[#CC9E4A]/25'
                   }`}
                 >
-                  <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl bg-[#1D1D29]">
+                  <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl bg-[#18181C]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.imageUrl}

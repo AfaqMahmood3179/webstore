@@ -311,7 +311,7 @@ export default async function HomePage({
             </p>
             <Link
               href="/inquiry"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-semibold text-[#171721] transition hover:bg-[#CC9E4A]"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A]"
             >
               Request Custom Production &rarr;
             </Link>

@@ -78,7 +78,7 @@ export async function Navbar() {
           </Link>
           <Link
             href="/try-on"
-            className="inline-flex items-center gap-1 rounded-full bg-[#9E0E18]/80 px-3 py-1.5 font-semibold text-[#F7EBE0] transition hover:bg-[#9E0E18]"
+            className="inline-flex items-center gap-1 rounded-full border border-[#CC9E4A]/40 bg-[#0A1D4B] px-3 py-1.5 font-semibold text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
           >
             <Sparkles className="h-3 w-3" />
             Try On
@@ -100,7 +100,7 @@ export async function Navbar() {
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#C7BCB0] transition hover:bg-[#1D1D29] hover:text-[#F7EBE0]"
+                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#C7BCB0] transition hover:bg-[#18181C] hover:text-[#F7EBE0]"
                 >
                   Logout
                 </button>
@@ -109,7 +109,7 @@ export async function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-[#CC9E4A] px-4 py-2 text-xs font-semibold text-[#171721] transition hover:bg-[#CC9E4A]"
+              className="rounded-full bg-[#CC9E4A] px-4 py-2 text-xs font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A]"
             >
               Sign In
             </Link>

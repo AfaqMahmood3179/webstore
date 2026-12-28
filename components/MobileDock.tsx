@@ -47,7 +47,7 @@ export function MobileDock() {
               className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition ${
                 active
                   ? 'bg-[#CC9E4A] text-white'
-                  : 'text-[#C7BCB0] hover:bg-[#1D1D29] hover:text-[#F7EBE0]'
+                  : 'text-[#C7BCB0] hover:bg-[#18181C] hover:text-[#F7EBE0]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -60,7 +60,7 @@ export function MobileDock() {
           type="button"
           onClick={openDrawer}
           aria-label="Open bag"
-          className="relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-[#C7BCB0] transition hover:bg-[#1D1D29] hover:text-[#F7EBE0]"
+          className="relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-[#C7BCB0] transition hover:bg-[#18181C] hover:text-[#F7EBE0]"
         >
           <ShoppingBag className="h-4 w-4 text-[#CC9E4A]" />
           {cartCount > 0 && (

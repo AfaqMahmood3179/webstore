@@ -65,7 +65,7 @@ export default async function ServicesPage() {
           </Link>
           <Link
             href="/contact"
-            className="glass-pill px-5 py-2.5 text-sm font-semibold text-[#F7EBE0] hover:bg-[#1D1D29]/80"
+            className="glass-pill px-5 py-2.5 text-sm font-semibold text-[#F7EBE0] hover:bg-[#18181C]/80"
           >
             Contact Us
           </Link>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { requireAdmin } from '@/lib/auth/admin';
+import { requireProductAdmin } from '@/lib/auth/admin';
 import { formatPrice } from '@/lib/config';
+import { getLocalProducts } from '@/lib/local-catalog';
 import type { ProductWithRelations } from '@/lib/supabase/types';
 import {
   deleteProductAction,
@@ -21,19 +22,25 @@ export default async function AdminProductsPage({
 }) {
   const params = await searchParams;
   const search = params.q?.trim() ?? '';
-  const { supabase } = await requireAdmin();
+  const { supabase, isLocal } = await requireProductAdmin();
 
-  let query = supabase
-    .from('products')
-    .select('*, category:categories(name), variants:product_variants(stock)')
-    .order('created_at', { ascending: false });
+  let products: ProductWithRelations[] = [];
 
-  if (search) {
-    query = query.ilike('name', `%${search}%`);
+  if (isLocal || !supabase) {
+    products = await getLocalProducts({ includeInactive: true, search });
+  } else {
+    let query = supabase
+      .from('products')
+      .select('*, category:categories(name), variants:product_variants(stock)')
+      .order('created_at', { ascending: false });
+
+    if (search) {
+      query = query.ilike('name', `%${search}%`);
+    }
+
+    const { data } = await query;
+    products = (data ?? []) as ProductWithRelations[];
   }
-
-  const { data } = await query;
-  const products = (data ?? []) as ProductWithRelations[];
 
   return (
     <div className="space-y-6">
@@ -43,7 +50,7 @@ export default async function AdminProductsPage({
         </h1>
         <Link
           href="/admin/products/new"
-          className="rounded-xl bg-brand-espresso px-4 py-2 text-sm font-semibold text-white hover:bg-brand-cognac"
+          className="rounded-xl bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#3B82F6]"
         >
           + Add Product
         </Link>

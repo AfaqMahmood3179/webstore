@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { requireAdmin } from '@/lib/auth/admin';
+import { requireProductAdmin } from '@/lib/auth/admin';
 import { formatPrice } from '@/lib/config';
+import { getLocalCategories, getLocalProducts } from '@/lib/local-catalog';
 import type { AdminActivityLog, Order } from '@/lib/supabase/types';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +12,71 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminDashboardPage() {
-  const { supabase } = await requireAdmin();
+  const { supabase, isLocal } = await requireProductAdmin();
+
+  if (isLocal || !supabase) {
+    const [localProducts, localCategories] = await Promise.all([
+      getLocalProducts({ includeInactive: true }),
+      getLocalCategories(),
+    ]);
+    const activeCount = localProducts.filter((p) => p.is_active).length;
+
+    return (
+      <div className="space-y-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="font-serif text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Product Management Overview
+            </h1>
+            <p className="mt-1 text-xs text-[#475569]">
+              Local catalog storage active — add, edit, and upload product images directly.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/admin/products"
+              className="rounded-xl border border-[#0F172A]/10 bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9]"
+            >
+              Manage Products
+            </Link>
+            <Link
+              href="/admin/products/new"
+              className="rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3B82F6]"
+            >
+              + Add Product
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#0F172A]/[0.08] bg-white p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+              Total Products
+            </p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#0F172A]">
+              {localProducts.length}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#0F172A]/[0.08] bg-white p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+              Active in Store
+            </p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#1D4ED8]">
+              {activeCount}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#0F172A]/[0.08] bg-white p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+              Categories
+            </p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#0F172A]">
+              {localCategories.length}
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const startOfToday = new Date();
   startOfToday.setHours(0, 0, 0, 0);

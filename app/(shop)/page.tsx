@@ -12,7 +12,10 @@ import {
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
 import { getWebsiteContentMap } from '@/lib/cms';
-import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import {
+  getLocalCategories,
+  getLocalProducts,
+} from '@/lib/local-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
 import {
@@ -73,8 +76,11 @@ export default async function HomePage({
     categories = (categoriesData ?? []) as Category[];
     featuredProducts = (productsData ?? []) as ProductWithRelations[];
   } else {
-    categories = DEMO_CATEGORIES;
-    featuredProducts = DEMO_PRODUCTS;
+    [categories, featuredProducts] = await Promise.all([
+      getLocalCategories(),
+      getLocalProducts(),
+    ]);
+    featuredProducts = featuredProducts.slice(0, 8);
   }
 
   const readyCategories = categories.filter((c) => !c.slug.startsWith('custom-'));
@@ -103,22 +109,6 @@ export default async function HomePage({
 
   return (
     <div className="space-y-14 pb-8">
-      {!configured && (
-        <div className="mx-auto mt-4 max-w-6xl px-4">
-          <div className="glass-card border-[#1D4ED8]/20 bg-[#DBEAFE]/60 px-4 py-3 text-center text-xs text-[#0F172A] sm:text-sm">
-            Architectural Studio Demo Mode active — add your Supabase keys to{' '}
-            <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
-              .env.local
-            </code>{' '}
-            and run{' '}
-            <code className="rounded bg-white px-1.5 py-0.5 font-mono text-xs text-[#1D4ED8]">
-              npm run seed
-            </code>{' '}
-            for live database sync.
-          </div>
-        </div>
-      )}
-
       {params.error === 'unauthorized' && (
         <div className="mx-auto mt-4 max-w-6xl px-4">
           <div className="glass-card border-red-300 bg-red-50 px-4 py-3 text-center text-sm text-red-800">
@@ -307,8 +297,16 @@ export default async function HomePage({
         </div>
 
         {featuredProducts.length === 0 ? (
-          <div className="glass-panel mt-6 p-8 text-center text-sm text-[#475569]">
-            No products found yet. Run the seed script to populate sample products.
+          <div className="glass-panel mt-6 p-8 text-center">
+            <p className="text-sm text-[#475569]">
+              No products have been added to your store yet.
+            </p>
+            <Link
+              href="/admin/products/new"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#3B82F6]"
+            >
+              Add Products in Admin Panel &rarr;
+            </Link>
           </div>
         ) : (
           <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">

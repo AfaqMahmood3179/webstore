@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
-import { DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import { getLocalProductBySlug } from '@/lib/local-catalog';
 import type { ProductWithRelations } from '@/lib/supabase/types';
 import { ProductDetailClient } from '@/components/shop/ProductDetailClient';
 
@@ -17,9 +17,9 @@ export async function generateMetadata({
   const { slug } = await params;
 
   if (!isSupabaseConfigured()) {
-    const demoProd = DEMO_PRODUCTS.find((p) => p.slug === slug);
-    return demoProd
-      ? { title: demoProd.name, description: demoProd.description ?? undefined }
+    const localProd = await getLocalProductBySlug(slug);
+    return localProd
+      ? { title: localProd.name, description: localProd.description ?? undefined }
       : { title: 'Product Not Found' };
   }
 
@@ -51,7 +51,7 @@ export default async function ProductPage({
   let product: ProductWithRelations | null = null;
 
   if (!isSupabaseConfigured()) {
-    product = DEMO_PRODUCTS.find((p) => p.slug === slug) ?? null;
+    product = await getLocalProductBySlug(slug);
   } else {
     const supabase = await createClient();
 

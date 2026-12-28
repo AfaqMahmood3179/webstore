@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
-import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import {
+  getLocalCategories,
+  getLocalProducts,
+} from '@/lib/local-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
 
@@ -81,17 +84,15 @@ export default async function ShopPage({
     products = (productsData ?? []) as ProductWithRelations[];
     categories = (categoriesData ?? []) as Category[];
   } else {
-    categories = DEMO_CATEGORIES;
-    products = DEMO_PRODUCTS.filter((p) => {
-      if (minPrice !== null && Number.isFinite(minPrice) && p.base_price < minPrice) return false;
-      if (maxPrice !== null && Number.isFinite(maxPrice) && p.base_price > maxPrice) return false;
-      if (productType && p.product_type !== productType) return false;
-      return true;
-    }).sort((a, b) => {
-      if (sort === 'price_asc') return a.base_price - b.base_price;
-      if (sort === 'price_desc') return b.base_price - a.base_price;
-      return 0;
-    });
+    [categories, products] = await Promise.all([
+      getLocalCategories(),
+      getLocalProducts({
+        minPrice,
+        maxPrice,
+        productType,
+        sort,
+      }),
+    ]);
   }
 
   return (

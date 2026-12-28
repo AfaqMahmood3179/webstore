@@ -29,6 +29,24 @@ export async function requireAdmin() {
   return { supabase, user, profile };
 }
 
+export async function requireProductAdmin() {
+  if (!isSupabaseConfigured()) {
+    return {
+      supabase: null,
+      user: null,
+      profile: {
+        id: 'local-admin',
+        full_name: 'Store Admin',
+        role: 'admin' as const,
+      },
+      isLocal: true as const,
+    };
+  }
+
+  const res = await requireAdmin();
+  return { ...res, isLocal: false as const };
+}
+
 /**
  * Non-redirecting admin assertion for Server Actions.
  */
@@ -53,4 +71,14 @@ export async function assertAdminAction() {
   }
 
   return { supabase, user };
+}
+
+export async function assertProductAdminAction() {
+  if (!isSupabaseConfigured()) {
+    return { supabase: null, user: null, isLocal: true as const };
+  }
+
+  const res = await assertAdminAction();
+  if ('error' in res) return res;
+  return { ...res, isLocal: false as const };
 }

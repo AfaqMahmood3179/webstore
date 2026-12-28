@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
-import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import {
+  getLocalCategories,
+  getLocalProducts,
+} from '@/lib/local-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductCard } from '@/components/ProductCard';
 
@@ -17,9 +20,10 @@ export async function generateMetadata({
   const { slug } = await params;
 
   if (!isSupabaseConfigured()) {
-    const demoCat = DEMO_CATEGORIES.find((c) => c.slug === slug);
-    return demoCat
-      ? { title: demoCat.name, description: `Shop ${demoCat.name}.` }
+    const localCats = await getLocalCategories();
+    const localCat = localCats.find((c) => c.slug === slug);
+    return localCat
+      ? { title: localCat.name, description: `Shop ${localCat.name}.` }
       : { title: 'Category Not Found' };
   }
 
@@ -58,17 +62,14 @@ export default async function CategoryPage({
   let products: ProductWithRelations[] = [];
 
   if (!isSupabaseConfigured()) {
-    category = DEMO_CATEGORIES.find((c) => c.slug === slug) ?? null;
+    const localCats = await getLocalCategories();
+    category = localCats.find((c) => c.slug === slug) ?? null;
     if (!category) notFound();
-    products = DEMO_PRODUCTS.filter((p) => {
-      if (p.category?.slug !== slug) return false;
-      if (minPrice !== null && Number.isFinite(minPrice) && p.base_price < minPrice) return false;
-      if (maxPrice !== null && Number.isFinite(maxPrice) && p.base_price > maxPrice) return false;
-      return true;
-    }).sort((a, b) => {
-      if (sort === 'price_asc') return a.base_price - b.base_price;
-      if (sort === 'price_desc') return b.base_price - a.base_price;
-      return 0;
+    products = await getLocalProducts({
+      categorySlug: slug,
+      minPrice,
+      maxPrice,
+      sort,
     });
   } else {
     const supabase = await createClient();

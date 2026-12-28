@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { requireAdmin } from '@/lib/auth/admin';
+import { requireProductAdmin } from '@/lib/auth/admin';
+import { getLocalCategories, getLocalProductById } from '@/lib/local-catalog';
 import type { Category, ProductWithRelations } from '@/lib/supabase/types';
 import { ProductForm } from '@/components/admin/ProductForm';
 import { ImageManager } from '@/components/admin/ImageManager';
@@ -19,27 +20,36 @@ export default async function AdminEditProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const { supabase } = await requireAdmin();
+  const { supabase, isLocal } = await requireProductAdmin();
 
-  const [{ data: productData }, { data: categoriesData }] = await Promise.all([
-    supabase
-      .from('products')
-      .select('*, images:product_images(*), variants:product_variants(*)')
-      .eq('id', id)
-      .single(),
-    supabase
-      .from('categories')
-      .select('*')
-      .order('sort_order', { ascending: true })
-      .order('name', { ascending: true }),
-  ]);
+  let product: ProductWithRelations | null = null;
+  let categories: Category[] = [];
 
-  const product = productData as ProductWithRelations | null;
+  if (isLocal || !supabase) {
+    [product, categories] = await Promise.all([
+      getLocalProductById(id),
+      getLocalCategories(),
+    ]);
+  } else {
+    const [{ data: productData }, { data: categoriesData }] = await Promise.all([
+      supabase
+        .from('products')
+        .select('*, images:product_images(*), variants:product_variants(*)')
+        .eq('id', id)
+        .single(),
+      supabase
+        .from('categories')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('name', { ascending: true }),
+    ]);
+    product = productData as ProductWithRelations | null;
+    categories = (categoriesData ?? []) as Category[];
+  }
+
   if (!product) {
     notFound();
   }
-
-  const categories = (categoriesData ?? []) as Category[];
 
   return (
     <div className="space-y-6">

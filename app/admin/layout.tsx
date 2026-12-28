@@ -17,7 +17,7 @@ import {
   Users,
   UserCheck,
 } from 'lucide-react';
-import { requireAdmin } from '@/lib/auth/admin';
+import { requireProductAdmin } from '@/lib/auth/admin';
 import { STORE_CONFIG } from '@/lib/config';
 import { logoutAction } from '@/app/(auth)/actions';
 
@@ -43,7 +43,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { profile } = await requireAdmin();
+  const { profile } = await requireProductAdmin();
 
   return (
     <div className="min-h-screen bg-neutral-50 text-neutral-900">

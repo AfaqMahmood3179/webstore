@@ -87,12 +87,12 @@ export function ImageManager({
             multiple
             required
             accept="image/jpeg,image/png,image/webp,image/svg+xml"
-            className="text-sm text-neutral-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-sand file:px-3 file:py-2 file:text-xs file:font-semibold file:text-brand-espresso"
+            className="text-sm text-neutral-600 file:mr-3 file:rounded-lg file:border-0 file:bg-[#DBEAFE] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-[#1D4ED8] hover:file:bg-[#BFDBFE]"
           />
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-brand-espresso px-4 py-2 text-xs font-semibold text-white hover:bg-brand-cognac disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#3B82F6] disabled:opacity-60"
           >
             <Upload className="h-3.5 w-3.5" />
             {pending ? 'Uploading...' : 'Upload Images'}

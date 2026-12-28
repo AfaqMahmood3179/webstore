@@ -17,6 +17,7 @@ export function RfqForm({
   defaultName?: string;
   defaultPhone?: string;
   defaultEmail?: string;
+  initialDesign?: Record<string, string>;
 }) {
   const [state, formAction, pending] = useActionState(
     submitRfqAction,

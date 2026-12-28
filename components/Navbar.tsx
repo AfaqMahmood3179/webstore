@@ -96,9 +96,9 @@ export async function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {isAdmin && (
+          {(isAdmin || !isSupabaseConfigured()) && (
             <Link
-              href="/admin"
+              href="/admin/products"
               className="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#3B82F6]"
             >
               <ShieldCheck className="h-3.5 w-3.5" />

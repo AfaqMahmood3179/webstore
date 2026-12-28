@@ -129,22 +129,22 @@ export default async function HomePage({
       <section className="mx-auto max-w-6xl px-4 pt-6 sm:pt-10">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
-            <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#E2C792]">
-              <Move3d className="h-3.5 w-3.5 text-[#E2C792]" />
+            <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
+              <Move3d className="h-3.5 w-3.5 text-[#CC9E4A]" />
               {heroCms?.subtitle || 'Architectural Leather Atelier & B2B Portal'}
             </span>
 
-            <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-tight text-[#F5F3EF] sm:text-6xl">
+            <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-tight text-[#F7EBE0] sm:text-6xl">
               {heroCms?.title || (
                 <>
                   Tailored in{' '}
-                  <span className="text-[#E2C792]">Full-Grain</span>{' '}
+                  <span className="text-[#CC9E4A]">Full-Grain</span>{' '}
                   Precision.
                 </>
               )}
             </h1>
 
-            <p className="max-w-xl text-sm leading-relaxed text-[#A19D96] sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-[#C7BCB0] sm:text-base">
               {heroCms?.body ||
                 'Explore studio-crafted moto, cafe racer, and bomber silhouettes in interactive 3D, preview garments on your photo, or launch custom OEM production.'}
             </p>
@@ -152,41 +152,41 @@ export default async function HomePage({
             <div className="flex flex-wrap gap-3">
               <Link
                 href={heroData.primaryCtaHref || '/shop'}
-                className="inline-flex items-center gap-2 rounded-full bg-[#C9A46C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#E2C792]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#CC9E4A]"
               >
                 {heroData.primaryCtaLabel || 'Explore Collection'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href={heroData.secondaryCtaHref || '/inquiry'}
-                className="glass-pill inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#F5F3EF] transition hover:border-[#C9A46C]/30 hover:bg-white/[0.1]"
+                className="glass-pill inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#F7EBE0] transition hover:border-[#CC9E4A]/30 hover:bg-white/[0.1]"
               >
-                <Sparkles className="h-4 w-4 text-[#E2C792]" />
+                <Sparkles className="h-4 w-4 text-[#CC9E4A]" />
                 {heroData.secondaryCtaLabel || 'Request B2B Quote'}
               </Link>
             </div>
 
             <div className="grid grid-cols-3 gap-3 pt-2">
               <div className="glass-card p-3.5">
-                <Truck className="h-4 w-4 text-[#E2C792]" />
-                <p className="mt-2 text-xs font-semibold text-[#F5F3EF]">
+                <Truck className="h-4 w-4 text-[#CC9E4A]" />
+                <p className="mt-2 text-xs font-semibold text-[#F7EBE0]">
                   COD Ready
                 </p>
-                <p className="text-[11px] text-[#A19D96]">Nationwide dispatch</p>
+                <p className="text-[11px] text-[#C7BCB0]">Nationwide dispatch</p>
               </div>
               <div className="glass-card p-3.5">
-                <Move3d className="h-4 w-4 text-[#E2C792]" />
-                <p className="mt-2 text-xs font-semibold text-[#F5F3EF]">
+                <Move3d className="h-4 w-4 text-[#CC9E4A]" />
+                <p className="mt-2 text-xs font-semibold text-[#F7EBE0]">
                   3D &amp; Arc View
                 </p>
-                <p className="text-[11px] text-[#A19D96]">Interactive stage</p>
+                <p className="text-[11px] text-[#C7BCB0]">Interactive stage</p>
               </div>
               <div className="glass-card p-3.5">
-                <Shield className="h-4 w-4 text-[#E2C792]" />
-                <p className="mt-2 text-xs font-semibold text-[#F5F3EF]">
+                <Shield className="h-4 w-4 text-[#CC9E4A]" />
+                <p className="mt-2 text-xs font-semibold text-[#F7EBE0]">
                   OEM Studio
                 </p>
-                <p className="text-[11px] text-[#A19D96]">Private label gear</p>
+                <p className="text-[11px] text-[#C7BCB0]">Private label gear</p>
               </div>
             </div>
           </div>
@@ -204,17 +204,17 @@ export default async function HomePage({
         <div className="glass-panel relative overflow-hidden p-6 sm:p-8">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#C9A46C]/15 opacity-80 blur-3xl"
+            className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#CC9E4A]/15 opacity-80 blur-3xl"
           />
           <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-md space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C792]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
                 B2B Wholesale &amp; OEM Portal
               </p>
-              <h2 className="font-serif text-2xl font-bold text-[#F5F3EF] sm:text-3xl">
+              <h2 className="font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
                 Direct Tannery Production Metrics
               </h2>
-              <p className="text-sm text-[#A19D96]">
+              <p className="text-sm text-[#C7BCB0]">
                 Transparent minimums, rapid sampling, and export-grade hides for global retail partners.
               </p>
             </div>
@@ -222,45 +222,45 @@ export default async function HomePage({
             <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="glass-card p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A19D96]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
                     MOQ
                   </span>
-                  <PackageCheck className="h-4 w-4 text-[#E2C792]" />
+                  <PackageCheck className="h-4 w-4 text-[#CC9E4A]" />
                 </div>
-                <p className="mt-2 font-serif text-2xl font-bold text-[#F5F3EF]">
+                <p className="mt-2 font-serif text-2xl font-bold text-[#F7EBE0]">
                   25 Units
                 </p>
-                <p className="mt-0.5 text-xs text-[#A19D96]">
+                <p className="mt-0.5 text-xs text-[#C7BCB0]">
                   Per style &middot; mixed sizing
                 </p>
               </div>
 
               <div className="glass-card p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A19D96]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
                     Lead Time
                   </span>
-                  <Clock className="h-4 w-4 text-[#E2C792]" />
+                  <Clock className="h-4 w-4 text-[#CC9E4A]" />
                 </div>
-                <p className="mt-2 font-serif text-2xl font-bold text-[#F5F3EF]">
+                <p className="mt-2 font-serif text-2xl font-bold text-[#F7EBE0]">
                   14–21 Days
                 </p>
-                <p className="mt-0.5 text-xs text-[#A19D96]">
+                <p className="mt-0.5 text-xs text-[#C7BCB0]">
                   7-day proto sampling
                 </p>
               </div>
 
               <div className="glass-card p-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#A19D96]">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
                     Leather Grade
                   </span>
-                  <Award className="h-4 w-4 text-[#E2C792]" />
+                  <Award className="h-4 w-4 text-[#CC9E4A]" />
                 </div>
-                <p className="mt-2 font-serif text-2xl font-bold text-[#F5F3EF]">
+                <p className="mt-2 font-serif text-2xl font-bold text-[#F7EBE0]">
                   Grade A+
                 </p>
-                <p className="mt-0.5 text-xs text-[#A19D96]">
+                <p className="mt-0.5 text-xs text-[#C7BCB0]">
                   Full-grain &amp; aniline hides
                 </p>
               </div>
@@ -269,14 +269,14 @@ export default async function HomePage({
             <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-col">
               <Link
                 href="/rfq"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#C9A46C] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#E2C792]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#CC9E4A]"
               >
                 Submit RFQ
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/inquiry"
-                className="glass-pill inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-[#F5F3EF] transition hover:bg-white/[0.1]"
+                className="glass-pill inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-[#F7EBE0] transition hover:bg-white/[0.1]"
               >
                 Wholesale Inquiry
               </Link>
@@ -289,16 +289,16 @@ export default async function HomePage({
       <section className="mx-auto max-w-6xl px-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C792]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
               Studio Collection
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-[#F5F3EF] sm:text-3xl">
+            <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
               Curated Leather Pieces
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-semibold text-[#E2C792] hover:underline sm:text-sm"
+            className="text-xs font-semibold text-[#CC9E4A] hover:underline sm:text-sm"
           >
             Browse catalog &rarr;
           </Link>
@@ -306,12 +306,12 @@ export default async function HomePage({
 
         {featuredProducts.length === 0 ? (
           <div className="glass-panel mt-6 p-8 text-center">
-            <p className="text-sm text-[#A19D96]">
+            <p className="text-sm text-[#C7BCB0]">
               New studio leather pieces are being curated. Check back shortly or request a custom B2B run.
             </p>
             <Link
               href="/inquiry"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#C9A46C] px-5 py-2.5 text-xs font-semibold text-[#09090B] transition hover:bg-[#E2C792]"
+              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-semibold text-[#171721] transition hover:bg-[#CC9E4A]"
             >
               Request Custom Production &rarr;
             </Link>
@@ -329,16 +329,16 @@ export default async function HomePage({
       <section className="mx-auto max-w-6xl px-4">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C792]">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
               Collections
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-[#F5F3EF] sm:text-3xl">
+            <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
               Shop by Category
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-semibold text-[#E2C792] hover:underline sm:text-sm"
+            className="text-xs font-semibold text-[#CC9E4A] hover:underline sm:text-sm"
           >
             View all &rarr;
           </Link>
@@ -346,7 +346,7 @@ export default async function HomePage({
 
         {readyCategories.length > 0 && (
           <div className="mt-5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A19D96]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
               Ready Leather &amp; Essentials
             </p>
             <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -354,12 +354,12 @@ export default async function HomePage({
                 <Link
                   key={cat.id}
                   href={`/category/${cat.slug}`}
-                  className="glass-card group flex items-center justify-between px-4 py-3.5 hover:border-[#C9A46C]/30 hover:bg-white/[0.1]"
+                  className="glass-card group flex items-center justify-between px-4 py-3.5 hover:border-[#CC9E4A]/30 hover:bg-white/[0.1]"
                 >
-                  <span className="text-sm font-semibold text-[#F5F3EF] group-hover:text-[#E2C792]">
+                  <span className="text-sm font-semibold text-[#F7EBE0] group-hover:text-[#CC9E4A]">
                     {cat.name}
                   </span>
-                  <ArrowRight className="h-4 w-4 text-[#A19D96] transition group-hover:translate-x-0.5 group-hover:text-[#E2C792]" />
+                  <ArrowRight className="h-4 w-4 text-[#C7BCB0] transition group-hover:translate-x-0.5 group-hover:text-[#CC9E4A]" />
                 </Link>
               ))}
             </div>
@@ -368,7 +368,7 @@ export default async function HomePage({
 
         {customCategories.length > 0 && (
           <div className="mt-6">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A19D96]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
               Customizable OEM Apparel
             </p>
             <div className="mt-2.5 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
@@ -376,7 +376,7 @@ export default async function HomePage({
                 <Link
                   key={cat.id}
                   href={`/category/${cat.slug}`}
-                  className="glass-pill shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-xs font-semibold text-[#E2C792] transition hover:border-[#C9A46C] hover:bg-[#C9A46C] hover:text-white"
+                  className="glass-pill shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-xs font-semibold text-[#CC9E4A] transition hover:border-[#CC9E4A] hover:bg-[#CC9E4A] hover:text-white"
                 >
                   <span>{cat.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -392,18 +392,18 @@ export default async function HomePage({
         <div className="glass-panel relative overflow-hidden p-6 sm:p-10">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#C9A46C]/25 blur-3xl"
+            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#CC9E4A]/25 blur-3xl"
           />
           <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
-              <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#E2C792]">
-                <Sparkles className="h-3.5 w-3.5 text-[#E2C792]" />
+              <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
+                <Sparkles className="h-3.5 w-3.5 text-[#CC9E4A]" />
                 3D Virtual Fitting Room
               </span>
-              <h2 className="mt-3 font-serif text-2xl font-bold text-[#F5F3EF] sm:text-3xl">
+              <h2 className="mt-3 font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
                 Try Jackets, Hoodies &amp; Bags on Your Own Photo
               </h2>
-              <p className="mt-2 text-sm text-[#A19D96]">
+              <p className="mt-2 text-sm text-[#C7BCB0]">
                 Upload a photo, drag and resize any garment in real time, and
                 export a fitting snapshot before placing your order.
               </p>
@@ -411,13 +411,13 @@ export default async function HomePage({
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/try-on"
-                className="shrink-0 rounded-full bg-[#C9A46C] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#E2C792]"
+                className="shrink-0 rounded-full bg-[#CC9E4A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#CC9E4A]"
               >
                 Launch Try-On Studio &rarr;
               </Link>
               <Link
                 href="/rfq"
-                className="glass-pill shrink-0 px-6 py-3 text-sm font-semibold text-[#F5F3EF] hover:bg-white/[0.1]"
+                className="glass-pill shrink-0 px-6 py-3 text-sm font-semibold text-[#F7EBE0] hover:bg-white/[0.1]"
               >
                 Submit Custom RFQ
               </Link>
@@ -431,21 +431,21 @@ export default async function HomePage({
         <section className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-2">
           {testimonials.length > 0 && (
             <div className="glass-panel p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C792]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
                 {cms.testimonials?.subtitle || 'Client Feedback'}
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#F5F3EF]">
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0]">
                 {cms.testimonials?.title || 'What Buyers Say'}
               </h2>
               <div className="mt-4 space-y-3">
                 {testimonials.slice(0, 3).map((t, i) => (
                   <div key={i} className="glass-card p-4">
-                    <p className="text-sm italic text-[#F5F3EF]">
+                    <p className="text-sm italic text-[#F7EBE0]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
-                    <p className="mt-2 text-xs font-semibold text-[#E2C792]">
+                    <p className="mt-2 text-xs font-semibold text-[#CC9E4A]">
                       {t.author} &middot;{' '}
-                      <span className="font-normal text-[#A19D96]">{t.role}</span>
+                      <span className="font-normal text-[#C7BCB0]">{t.role}</span>
                     </p>
                   </div>
                 ))}
@@ -455,19 +455,19 @@ export default async function HomePage({
 
           {faqs.length > 0 && (
             <div className="glass-panel p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#E2C792]">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
                 {cms.faqs?.subtitle || 'FAQs'}
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#F5F3EF]">
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0]">
                 {cms.faqs?.title || 'Frequently Asked Questions'}
               </h2>
               <div className="mt-4 space-y-3">
                 {faqs.slice(0, 4).map((f, i) => (
                   <div key={i} className="glass-card p-4">
-                    <p className="text-sm font-semibold text-[#F5F3EF]">
+                    <p className="text-sm font-semibold text-[#F7EBE0]">
                       {f.question}
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#A19D96]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#C7BCB0]">
                       {f.answer}
                     </p>
                   </div>

@@ -12,7 +12,7 @@ export default function CartPage() {
       <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
         Bag
       </p>
-      <h1 className="mt-1 mb-6 font-serif text-3xl font-bold text-[#F5F3EF]">
+      <h1 className="mt-1 mb-6 font-serif text-3xl font-bold text-[#F7EBE0]">
         Shopping Cart
       </h1>
       <CartClient />

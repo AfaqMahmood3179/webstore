@@ -19,7 +19,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-[#A19D96]">
+        <label htmlFor="email" className="block text-sm font-medium text-[#C7BCB0]">
           Email
         </label>
         <input
@@ -34,7 +34,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-[#A19D96]">
+        <label htmlFor="password" className="block text-sm font-medium text-[#C7BCB0]">
           Password
         </label>
         <input

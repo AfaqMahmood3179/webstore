@@ -26,59 +26,59 @@ export async function Navbar() {
       <div className="glass-panel mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <Image
-            src="/images/logo.png"
+            src="/images/logo.jpg"
             alt={`${STORE_CONFIG.name} logo`}
-            width={34}
-            height={34}
+            width={44}
+            height={30}
             priority
-            className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+            className="h-8 w-12 rounded-lg border border-[#CC9E4A]/30 object-cover sm:h-9 sm:w-14"
           />
-          <span className="font-serif text-xl font-bold tracking-tight text-[#F5F3EF] sm:text-2xl">
+          <span className="font-serif text-xl font-bold tracking-tight text-[#F7EBE0] sm:text-2xl">
             {STORE_CONFIG.name}
           </span>
         </Link>
 
         {/* Architectural Pill Navigation */}
-        <nav className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-[#18181B]/75 p-1 text-xs font-medium text-[#A19D96] md:flex">
+        <nav className="hidden items-center gap-1 rounded-full border border-[#CC9E4A]/20 bg-[#0A1D4B]/60 p-1 text-xs font-medium text-[#C7BCB0] md:flex">
           <Link
             href="/shop"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
           >
             Shop
           </Link>
           <Link
             href="/category/leather-jackets"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
           >
             Jackets
           </Link>
           <Link
             href="/category/hand-bags"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
           >
             Bags
           </Link>
           <Link
             href="/inquiry"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
           >
             B2B Quote
           </Link>
           <Link
             href="/rfq"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
           >
             RFQ
           </Link>
           <Link
             href="/about"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
           >
             About
           </Link>
           <Link
             href="/try-on"
-            className="inline-flex items-center gap-1 rounded-full bg-[#C9A46C]/15 px-3 py-1.5 font-semibold text-[#E2C792] transition hover:bg-[#C9A46C] hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-[#9E0E18]/80 px-3 py-1.5 font-semibold text-[#F7EBE0] transition hover:bg-[#9E0E18]"
           >
             <Sparkles className="h-3 w-3" />
             Try On
@@ -92,15 +92,15 @@ export async function Navbar() {
             <div className="flex items-center gap-1.5">
               <Link
                 href="/account"
-                className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F5F3EF] transition hover:bg-white/[0.1]"
+                className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] transition hover:bg-white/[0.1]"
               >
-                <User className="h-3.5 w-3.5 text-[#E2C792]" />
+                <User className="h-3.5 w-3.5 text-[#CC9E4A]" />
                 <span className="hidden sm:inline">Account</span>
               </Link>
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#A19D96] transition hover:bg-[#18181B] hover:text-[#F5F3EF]"
+                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#C7BCB0] transition hover:bg-[#1D1D29] hover:text-[#F7EBE0]"
                 >
                   Logout
                 </button>
@@ -109,7 +109,7 @@ export async function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-[#C9A46C] px-4 py-2 text-xs font-semibold text-[#09090B] transition hover:bg-[#E2C792]"
+              className="rounded-full bg-[#CC9E4A] px-4 py-2 text-xs font-semibold text-[#171721] transition hover:bg-[#CC9E4A]"
             >
               Sign In
             </Link>

@@ -52,7 +52,7 @@ export function InquiryForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Your Name *
           </label>
           <input
@@ -64,7 +64,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Company Name *
           </label>
           <input
@@ -76,7 +76,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Business Email *
           </label>
           <input
@@ -88,7 +88,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Phone / WhatsApp *
           </label>
           <input
@@ -100,7 +100,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Country *
           </label>
           <input
@@ -112,7 +112,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Website (Optional)
           </label>
           <input
@@ -123,13 +123,13 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Product of Interest
           </label>
           <select
             name="product_id"
             defaultValue={preselectedProductId ?? ''}
-            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F5F3EF]"
+            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
           >
             <option value="">General / Custom Manufacturing</option>
             {products.map((p) => (
@@ -140,7 +140,7 @@ export function InquiryForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Custom Product Name (Optional)
           </label>
           <input
@@ -151,14 +151,14 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Inquiry Type *
           </label>
           <select
             name="inquiry_type"
             required
             defaultValue="Private Label / OEM"
-            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F5F3EF]"
+            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
           >
             <option value="Private Label / OEM">Private Label / OEM</option>
             <option value="Wholesale Order">Wholesale Order</option>
@@ -172,7 +172,7 @@ export function InquiryForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Estimated Quantity
           </label>
           <input
@@ -184,7 +184,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Target Market
           </label>
           <input
@@ -195,7 +195,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Reference Attachments (JPG, PNG, WebP, PDF, max 5MB each)
           </label>
           <input
@@ -203,14 +203,14 @@ export function InquiryForm({
             name="attachments"
             multiple
             accept="image/jpeg,image/png,image/webp,application/pdf"
-            className="mt-1 block w-full text-xs text-[#A19D96] file:mr-3 file:rounded-full file:border-0 file:bg-brand-cognac file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white"
+            className="mt-1 block w-full text-xs text-[#C7BCB0] file:mr-3 file:rounded-full file:border-0 file:bg-brand-cognac file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white"
           />
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Material Requirements
           </label>
           <textarea
@@ -221,7 +221,7 @@ export function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Customization Requirements
           </label>
           <textarea
@@ -234,7 +234,7 @@ export function InquiryForm({
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#A19D96]">
+        <label className="block text-xs font-medium text-[#C7BCB0]">
           Additional Message
         </label>
         <textarea

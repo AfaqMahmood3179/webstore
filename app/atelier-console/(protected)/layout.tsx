@@ -56,11 +56,11 @@ export default async function AdminLayout({
               className="flex items-center gap-2 font-serif text-lg font-bold"
             >
               <Image
-                src="/images/logo.png"
+                src="/images/logo.jpg"
                 alt={`${STORE_CONFIG.name} logo`}
-                width={28}
-                height={28}
-                className="h-7 w-7 object-contain"
+                width={36}
+                height={24}
+                className="h-7 w-10 rounded object-cover"
               />
               <span>{STORE_CONFIG.name} Admin</span>
             </Link>

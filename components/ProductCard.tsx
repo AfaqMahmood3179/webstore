@@ -41,10 +41,10 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
 
   return (
     <Spatial3DCard>
-      <div className="glass-card group flex h-full flex-col overflow-hidden hover:border-[#C9A46C]/25">
+      <div className="glass-card group flex h-full flex-col overflow-hidden hover:border-[#CC9E4A]/25">
         <Link
           href={`/product/${product.slug}`}
-          className="relative aspect-square w-full overflow-hidden bg-[#18181B]"
+          className="relative aspect-square w-full overflow-hidden bg-[#1D1D29]"
         >
           <Image
             src={primaryImage}
@@ -56,13 +56,13 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
 
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {product.product_type === 'customizable' && (
-              <span className="glass-pill px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E2C792]">
+              <span className="rounded-full border border-[#CC9E4A]/35 bg-[#9E0E18]/85 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#F7EBE0]">
                 Custom OEM
               </span>
             )}
           </div>
 
-          <span className="glass-pill absolute right-3 top-3 flex h-7 w-7 items-center justify-center text-[#F5F3EF] opacity-0 transition group-hover:opacity-100">
+          <span className="glass-pill absolute right-3 top-3 flex h-7 w-7 items-center justify-center text-[#F7EBE0] opacity-0 transition group-hover:opacity-100">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </Link>
@@ -70,23 +70,23 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
         <div className="flex flex-1 flex-col justify-between p-4">
           <Link href={`/product/${product.slug}`}>
             {product.category?.name && (
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E2C792]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
                 {product.category.name}
               </p>
             )}
-            <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#F5F3EF] transition group-hover:text-[#E2C792] sm:text-base">
+            <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#F7EBE0] transition group-hover:text-[#CC9E4A] sm:text-base">
               {product.name}
             </h3>
           </Link>
 
           <div className="mt-3 flex items-center justify-between gap-2">
-            <p className="text-base font-bold text-[#F5F3EF]">
+            <p className="text-base font-bold text-[#F7EBE0]">
               {formatPrice(product.base_price)}
             </p>
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="inline-flex items-center gap-1 rounded-full bg-[#C9A46C] px-3 py-1.5 text-[11px] font-semibold text-[#09090B] transition hover:bg-[#E2C792]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#CC9E4A] px-3 py-1.5 text-[11px] font-semibold text-[#171721] transition hover:bg-[#CC9E4A]"
             >
               <Plus className="h-3 w-3" />
               Quick Add

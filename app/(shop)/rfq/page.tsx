@@ -65,10 +65,10 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
           <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
             Custom Manufacturing
           </span>
-          <h1 className="mt-2 font-serif text-3xl font-bold text-[#F5F3EF] sm:text-4xl">
+          <h1 className="mt-2 font-serif text-3xl font-bold text-[#F7EBE0] sm:text-4xl">
             Request for Quotation (RFQ)
           </h1>
-          <p className="mt-1 text-sm text-[#A19D96]">
+          <p className="mt-1 text-sm text-[#C7BCB0]">
             Provide material, sizing, branding, packaging, and destination
             details for an itemized quotation.
           </p>
@@ -76,7 +76,7 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
 
         <Link
           href="/inquiry"
-          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#18181B]/80"
+          className="glass-pill px-4 py-2 text-xs font-semibold text-brand-tan hover:bg-[#1D1D29]/80"
         >
           General B2B Inquiry &rarr;
         </Link>

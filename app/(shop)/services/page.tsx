@@ -23,10 +23,10 @@ export default async function ServicesPage() {
         <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
           {services.subtitle}
         </span>
-        <h1 className="mt-3 font-serif text-3xl font-bold text-[#F5F3EF] sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-bold text-[#F7EBE0] sm:text-4xl">
           {services.title}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#A19D96] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm text-[#C7BCB0] sm:text-base">
           {services.body}
         </p>
       </div>
@@ -37,10 +37,10 @@ export default async function ServicesPage() {
             <span className="text-xs font-bold text-brand-amber">
               0{idx + 1}
             </span>
-            <h2 className="mt-2 font-serif text-xl font-bold text-[#F5F3EF]">
+            <h2 className="mt-2 font-serif text-xl font-bold text-[#F7EBE0]">
               {item.title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#A19D96]">
+            <p className="mt-2 text-sm leading-relaxed text-[#C7BCB0]">
               {item.description}
             </p>
           </div>
@@ -49,10 +49,10 @@ export default async function ServicesPage() {
 
       <div className="glass-panel flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
         <div>
-          <h3 className="font-serif text-xl font-bold text-[#F5F3EF]">
+          <h3 className="font-serif text-xl font-bold text-[#F7EBE0]">
             Ready to start a custom production run?
           </h3>
-          <p className="mt-1 text-sm text-[#A19D96]">
+          <p className="mt-1 text-sm text-[#C7BCB0]">
             Send your specs or request a private-label quote directly.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default async function ServicesPage() {
           </Link>
           <Link
             href="/contact"
-            className="glass-pill px-5 py-2.5 text-sm font-semibold text-[#F5F3EF] hover:bg-[#18181B]/80"
+            className="glass-pill px-5 py-2.5 text-sm font-semibold text-[#F7EBE0] hover:bg-[#1D1D29]/80"
           >
             Contact Us
           </Link>

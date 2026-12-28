@@ -28,17 +28,17 @@ export default async function AboutPage() {
         <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
           {about.subtitle || 'About Us'}
         </span>
-        <h1 className="mt-3 font-serif text-3xl font-bold text-[#F5F3EF] sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-bold text-[#F7EBE0] sm:text-4xl">
           {about.title}
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#A19D96] sm:text-base">
+        <p className="mt-4 text-sm leading-relaxed text-[#C7BCB0] sm:text-base">
           {about.body}
         </p>
 
         {highlights.length > 0 && (
           <ul className="mt-6 space-y-2.5">
             {highlights.map((item, idx) => (
-              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#F5F3EF]">
+              <li key={idx} className="flex items-start gap-2.5 text-sm text-[#F7EBE0]">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-amber" />
                 <span>{item}</span>
               </li>
@@ -51,16 +51,16 @@ export default async function AboutPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
           {manufacturing.subtitle}
         </p>
-        <h2 className="mt-1 font-serif text-2xl font-bold text-[#F5F3EF]">
+        <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0]">
           {manufacturing.title}
         </h2>
-        <p className="mt-2 text-sm text-[#A19D96]">{manufacturing.body}</p>
+        <p className="mt-2 text-sm text-[#C7BCB0]">{manufacturing.body}</p>
 
         {metrics.length > 0 && (
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {metrics.map((m, idx) => (
               <div key={idx} className="glass-card p-4">
-                <p className="text-xs uppercase tracking-wider text-[#A19D96]">
+                <p className="text-xs uppercase tracking-wider text-[#C7BCB0]">
                   {m.label}
                 </p>
                 <p className="mt-1 text-base font-bold text-brand-amber">
@@ -80,7 +80,7 @@ export default async function AboutPage() {
           </Link>
           <Link
             href="/rfq"
-            className="glass-pill px-6 py-2.5 text-sm font-semibold text-[#F5F3EF] hover:bg-[#18181B]/80"
+            className="glass-pill px-6 py-2.5 text-sm font-semibold text-[#F7EBE0] hover:bg-[#1D1D29]/80"
           >
             Request for Quotation
           </Link>

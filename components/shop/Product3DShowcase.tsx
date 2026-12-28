@@ -97,11 +97,11 @@ export function Product3DShowcase({
       {/* Ice Blue & Sky Blue ambient orbs behind glass */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#C9A46C]/15 opacity-80 blur-3xl"
+        className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#CC9E4A]/15 opacity-80 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -right-12 h-60 w-60 rounded-full bg-[#C9A46C]/25 blur-3xl"
+        className="pointer-events-none absolute -bottom-20 -right-12 h-60 w-60 rounded-full bg-[#CC9E4A]/25 blur-3xl"
       />
 
       {/* Top Spatial Controls + View Mode Switcher */}
@@ -112,8 +112,8 @@ export function Product3DShowcase({
             onClick={() => setViewMode('hero-glass')}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
               viewMode === 'hero-glass'
-                ? 'bg-[#C9A46C] text-white'
-                : 'text-[#A19D96] hover:text-[#F5F3EF]'
+                ? 'bg-[#CC9E4A] text-white'
+                : 'text-[#C7BCB0] hover:text-[#F7EBE0]'
             }`}
           >
             <Move3d className="h-3.5 w-3.5" />
@@ -124,8 +124,8 @@ export function Product3DShowcase({
             onClick={() => setViewMode('3d-arc')}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold transition ${
               viewMode === '3d-arc'
-                ? 'bg-[#C9A46C] text-white'
-                : 'text-[#A19D96] hover:text-[#F5F3EF]'
+                ? 'bg-[#CC9E4A] text-white'
+                : 'text-[#C7BCB0] hover:text-[#F7EBE0]'
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
@@ -135,21 +135,21 @@ export function Product3DShowcase({
 
         {viewMode === 'hero-glass' ? (
           <div className="flex items-center gap-1.5">
-            <span className="glass-pill hidden px-2.5 py-1 text-[11px] font-semibold text-[#E2C792] sm:inline-flex">
+            <span className="glass-pill hidden px-2.5 py-1 text-[11px] font-semibold text-[#CC9E4A] sm:inline-flex">
               {normalizedAngle}&deg;
             </span>
             <button
               type="button"
               onClick={() => setAutoSpin((s) => !s)}
-              className="glass-pill inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#F5F3EF] hover:bg-white/[0.1]"
+              className="glass-pill inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#F7EBE0] hover:bg-white/[0.1]"
             >
               {autoSpin ? (
                 <>
-                  <Pause className="h-3 w-3 text-[#E2C792]" /> Pause
+                  <Pause className="h-3 w-3 text-[#CC9E4A]" /> Pause
                 </>
               ) : (
                 <>
-                  <Play className="h-3 w-3 text-[#E2C792]" /> 360&deg;
+                  <Play className="h-3 w-3 text-[#CC9E4A]" /> 360&deg;
                 </>
               )}
             </button>
@@ -160,13 +160,13 @@ export function Product3DShowcase({
                 setRot({ x: 4, y: -12 });
               }}
               aria-label="Reset 3D angle"
-              className="glass-pill p-1.5 text-[#F5F3EF] hover:bg-white/[0.1]"
+              className="glass-pill p-1.5 text-[#F7EBE0] hover:bg-white/[0.1]"
             >
               <RotateCcw className="h-3 w-3" />
             </button>
           </div>
         ) : (
-          <span className="glass-pill px-3 py-1 text-[11px] font-semibold text-[#E2C792]">
+          <span className="glass-pill px-3 py-1 text-[11px] font-semibold text-[#CC9E4A]">
             {activeIndex + 1} / {items.length} Silhouettes
           </span>
         )}
@@ -197,14 +197,14 @@ export function Product3DShowcase({
               style={{
                 transform: 'translateY(118px) rotateX(78deg) translateZ(-12px)',
               }}
-              className="pointer-events-none absolute h-52 w-52 rounded-full border border-[#C9A46C]/20 bg-[radial-gradient(circle,rgba(59,130,246,0.18),rgba(255,255,255,0)_70%)]"
+              className="pointer-events-none absolute h-52 w-52 rounded-full border border-[#CC9E4A]/20 bg-[radial-gradient(circle,rgba(59,130,246,0.18),rgba(255,255,255,0)_70%)]"
             />
 
             {/* Soft Ice Blue Halo */}
             <div
               aria-hidden="true"
               style={{ transform: 'translateZ(-28px)' }}
-              className="pointer-events-none absolute h-52 w-52 rounded-full bg-[#C9A46C]/15/70 blur-2xl"
+              className="pointer-events-none absolute h-52 w-52 rounded-full bg-[#CC9E4A]/15/70 blur-2xl"
             />
 
             {/* Centerpiece Studio Jacket */}
@@ -250,11 +250,11 @@ export function Product3DShowcase({
                   }}
                   className={`glass-card absolute flex h-64 w-52 flex-col items-center justify-between p-3.5 transition-all duration-500 sm:h-72 sm:w-56 ${
                     idx === activeIndex
-                      ? 'border-[#C9A46C]/35 ring-2 ring-[#3B82F6]/20'
-                      : 'hover:border-[#C9A46C]/25'
+                      ? 'border-[#CC9E4A]/35 ring-2 ring-[#3B82F6]/20'
+                      : 'hover:border-[#CC9E4A]/25'
                   }`}
                 >
-                  <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl bg-[#18181B]">
+                  <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl bg-[#1D1D29]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.imageUrl}
@@ -263,10 +263,10 @@ export function Product3DShowcase({
                     />
                   </div>
                   <div className="w-full text-left">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#E2C792]">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
                       {item.badge || 'Outerwear'}
                     </p>
-                    <p className="line-clamp-1 text-xs font-semibold text-[#F5F3EF]">
+                    <p className="line-clamp-1 text-xs font-semibold text-[#F7EBE0]">
                       {item.name}
                     </p>
                   </div>
@@ -283,21 +283,21 @@ export function Product3DShowcase({
           <div className="glass-card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
             <div>
               {currentItem.subtitle && (
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#E2C792]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
                   {currentItem.subtitle}
                 </p>
               )}
-              <p className="text-sm font-semibold text-[#F5F3EF]">
+              <p className="text-sm font-semibold text-[#F7EBE0]">
                 {currentItem.name}
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-sm font-bold text-[#F5F3EF]">
+              <span className="text-sm font-bold text-[#F7EBE0]">
                 {formatPrice(currentItem.price)}
               </span>
               <Link
                 href={`/product/${currentItem.slug}`}
-                className="rounded-full bg-[#C9A46C] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#E2C792]"
+                className="rounded-full bg-[#CC9E4A] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#CC9E4A]"
               >
                 Inspect
               </Link>
@@ -314,8 +314,8 @@ export function Product3DShowcase({
                 onClick={() => setActiveIndex(idx)}
                 className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${
                   idx === activeIndex
-                    ? 'bg-[#C9A46C] text-white'
-                    : 'glass-pill text-[#A19D96] hover:text-[#F5F3EF]'
+                    ? 'bg-[#CC9E4A] text-white'
+                    : 'glass-pill text-[#C7BCB0] hover:text-[#F7EBE0]'
                 }`}
               >
                 {item.badge || item.name.split(' ')[0]}
@@ -324,7 +324,7 @@ export function Product3DShowcase({
           </div>
         )}
 
-        <p className="text-center text-[11px] text-[#A19D96]">
+        <p className="text-center text-[11px] text-[#C7BCB0]">
           {viewMode === 'hero-glass'
             ? 'Drag anywhere on the stage to rotate in 3D space'
             : 'Click any silhouette in the 3D arc to bring it forward'}

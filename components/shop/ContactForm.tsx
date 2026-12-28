@@ -38,7 +38,7 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Your Name *
           </label>
           <input
@@ -50,7 +50,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Email *
           </label>
           <input
@@ -65,7 +65,7 @@ export function ContactForm() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Phone (Optional)
           </label>
           <input
@@ -76,7 +76,7 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Subject *
           </label>
           <input
@@ -90,7 +90,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#A19D96]">
+        <label className="block text-xs font-medium text-[#C7BCB0]">
           Message *
         </label>
         <textarea

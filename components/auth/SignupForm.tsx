@@ -25,7 +25,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
       )}
 
       <div>
-        <label htmlFor="fullName" className="block text-sm font-medium text-[#A19D96]">
+        <label htmlFor="fullName" className="block text-sm font-medium text-[#C7BCB0]">
           Full Name
         </label>
         <input
@@ -40,7 +40,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
       </div>
 
       <div>
-        <label htmlFor="phone" className="block text-sm font-medium text-[#A19D96]">
+        <label htmlFor="phone" className="block text-sm font-medium text-[#C7BCB0]">
           Phone Number
         </label>
         <input
@@ -54,7 +54,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-[#A19D96]">
+        <label htmlFor="email" className="block text-sm font-medium text-[#C7BCB0]">
           Email
         </label>
         <input
@@ -69,7 +69,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
       </div>
 
       <div>
-        <label htmlFor="password" className="block text-sm font-medium text-[#A19D96]">
+        <label htmlFor="password" className="block text-sm font-medium text-[#C7BCB0]">
           Password
         </label>
         <input

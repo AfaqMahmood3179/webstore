@@ -33,7 +33,7 @@ export function ProfileForm({
       )}
 
       <div>
-        <label className="block text-xs font-medium text-[#A19D96]">Email</label>
+        <label className="block text-xs font-medium text-[#C7BCB0]">Email</label>
         <input
           type="email"
           disabled
@@ -43,7 +43,7 @@ export function ProfileForm({
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#A19D96]">
+        <label className="block text-xs font-medium text-[#C7BCB0]">
           Full Name
         </label>
         <input
@@ -56,7 +56,7 @@ export function ProfileForm({
       </div>
 
       <div>
-        <label className="block text-xs font-medium text-[#A19D96]">Phone</label>
+        <label className="block text-xs font-medium text-[#C7BCB0]">Phone</label>
         <input
           type="tel"
           name="phone"

@@ -102,10 +102,10 @@ export default async function ShopPage({
           <p className="text-xs font-semibold uppercase tracking-widest text-brand-tan">
             Catalog
           </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-[#F5F3EF]">
+          <h1 className="mt-1 font-serif text-3xl font-bold text-[#F7EBE0]">
             All Products
           </h1>
-          <p className="mt-1 text-sm text-[#A19D96]">
+          <p className="mt-1 text-sm text-[#C7BCB0]">
             {products.length} {products.length === 1 ? 'product' : 'products'} available
           </p>
         </div>
@@ -123,7 +123,7 @@ export default async function ShopPage({
           <Link
             key={cat.id}
             href={`/category/${cat.slug}`}
-            className="glass-pill shrink-0 px-4 py-1.5 text-xs font-medium text-[#F5F3EF] transition hover:bg-[#18181B]/80 hover:text-[#E2C792]"
+            className="glass-pill shrink-0 px-4 py-1.5 text-xs font-medium text-[#F7EBE0] transition hover:bg-[#1D1D29]/80 hover:text-[#CC9E4A]"
           >
             {cat.name}
           </Link>
@@ -136,7 +136,7 @@ export default async function ShopPage({
         className="glass-panel mt-4 grid grid-cols-2 gap-3 p-4 sm:flex sm:flex-wrap sm:items-end"
       >
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Min Price (PKR)
           </label>
           <input
@@ -149,7 +149,7 @@ export default async function ShopPage({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">
+          <label className="block text-xs font-medium text-[#C7BCB0]">
             Max Price (PKR)
           </label>
           <input
@@ -162,11 +162,11 @@ export default async function ShopPage({
           />
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">Type</label>
+          <label className="block text-xs font-medium text-[#C7BCB0]">Type</label>
           <select
             name="type"
             defaultValue={params.type ?? ''}
-            className="glass-input mt-1 sm:w-40 [&>option]:bg-white [&>option]:text-[#F5F3EF]"
+            className="glass-input mt-1 sm:w-40 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
           >
             <option value="">All types</option>
             <option value="standard">Ready Products</option>
@@ -174,11 +174,11 @@ export default async function ShopPage({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-medium text-[#A19D96]">Sort</label>
+          <label className="block text-xs font-medium text-[#C7BCB0]">Sort</label>
           <select
             name="sort"
             defaultValue={sort}
-            className="glass-input mt-1 sm:w-44 [&>option]:bg-white [&>option]:text-[#F5F3EF]"
+            className="glass-input mt-1 sm:w-44 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
           >
             <option value="newest">Newest</option>
             <option value="price_asc">Price: Low to High</option>
@@ -194,7 +194,7 @@ export default async function ShopPage({
           </button>
           <Link
             href="/shop"
-            className="glass-pill px-4 py-2.5 text-xs font-medium text-[#F5F3EF] hover:bg-[#18181B]/80"
+            className="glass-pill px-4 py-2.5 text-xs font-medium text-[#F7EBE0] hover:bg-[#1D1D29]/80"
           >
             Reset
           </Link>
@@ -202,7 +202,7 @@ export default async function ShopPage({
       </form>
 
       {products.length === 0 ? (
-        <div className="glass-panel mt-8 p-10 text-center text-sm text-[#A19D96]">
+        <div className="glass-panel mt-8 p-10 text-center text-sm text-[#C7BCB0]">
           No products match these filters.
         </div>
       ) : (

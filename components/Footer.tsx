@@ -27,17 +27,17 @@ export async function Footer() {
           <div>
             <div className="flex items-center gap-2.5">
               <Image
-                src="/images/logo.png"
+                src="/images/logo.jpg"
                 alt={`${STORE_CONFIG.name} logo`}
-                width={38}
-                height={38}
-                className="h-9 w-9 object-contain"
+                width={52}
+                height={34}
+                className="h-9 w-14 rounded-lg border border-[#CC9E4A]/30 object-cover"
               />
-              <p className="font-serif text-2xl font-bold text-[#F5F3EF]">
+              <p className="font-serif text-2xl font-bold text-[#F7EBE0]">
                 {footerCms?.title || STORE_CONFIG.name}
               </p>
             </div>
-            <p className="mt-2 text-sm text-[#A19D96]">
+            <p className="mt-2 text-sm text-[#C7BCB0]">
               {footerCms?.body || STORE_CONFIG.tagline}
             </p>
             {socialLinks.length > 0 && (
@@ -48,7 +48,7 @@ export async function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="glass-pill px-2.5 py-1 text-[11px] font-semibold text-[#E2C792] hover:bg-[#C9A46C]/15"
+                    className="glass-pill px-2.5 py-1 text-[11px] font-semibold text-[#CC9E4A] hover:bg-[#CC9E4A]/15"
                   >
                     {s.label}
                   </a>
@@ -58,19 +58,19 @@ export async function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#E2C792]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
               Shop
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#A19D96]">
+            <ul className="mt-3 space-y-2 text-sm text-[#C7BCB0]">
               <li>
-                <Link href="/shop" className="transition hover:text-[#F5F3EF]">
+                <Link href="/shop" className="transition hover:text-[#F7EBE0]">
                   All Products
                 </Link>
               </li>
               <li>
                 <Link
                   href="/category/leather-jackets"
-                  className="transition hover:text-[#F5F3EF]"
+                  className="transition hover:text-[#F7EBE0]"
                 >
                   Leather Jackets
                 </Link>
@@ -78,13 +78,13 @@ export async function Footer() {
               <li>
                 <Link
                   href="/category/hand-bags"
-                  className="transition hover:text-[#F5F3EF]"
+                  className="transition hover:text-[#F7EBE0]"
                 >
                   Hand &amp; Women Bags
                 </Link>
               </li>
               <li>
-                <Link href="/try-on" className="transition hover:text-[#F5F3EF]">
+                <Link href="/try-on" className="transition hover:text-[#F7EBE0]">
                   Photo Try-On Studio
                 </Link>
               </li>
@@ -92,27 +92,27 @@ export async function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#E2C792]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
               B2B &amp; Trade
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#A19D96]">
+            <ul className="mt-3 space-y-2 text-sm text-[#C7BCB0]">
               <li>
-                <Link href="/inquiry" className="transition hover:text-[#F5F3EF]">
+                <Link href="/inquiry" className="transition hover:text-[#F7EBE0]">
                   Submit B2B Inquiry
                 </Link>
               </li>
               <li>
-                <Link href="/rfq" className="transition hover:text-[#F5F3EF]">
+                <Link href="/rfq" className="transition hover:text-[#F7EBE0]">
                   Request for Quotation (RFQ)
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="transition hover:text-[#F5F3EF]">
+                <Link href="/services" className="transition hover:text-[#F7EBE0]">
                   OEM &amp; Services
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition hover:text-[#F5F3EF]">
+                <Link href="/about" className="transition hover:text-[#F7EBE0]">
                   About &amp; Manufacturing
                 </Link>
               </li>
@@ -120,22 +120,22 @@ export async function Footer() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#E2C792]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
               Customer Care
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#A19D96]">
+            <ul className="mt-3 space-y-2 text-sm text-[#C7BCB0]">
               <li>
-                <Link href="/contact" className="transition hover:text-[#F5F3EF]">
+                <Link href="/contact" className="transition hover:text-[#F7EBE0]">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/account" className="transition hover:text-[#F5F3EF]">
+                <Link href="/account" className="transition hover:text-[#F7EBE0]">
                   My Orders
                 </Link>
               </li>
               <li>
-                <Link href="/cart" className="transition hover:text-[#F5F3EF]">
+                <Link href="/cart" className="transition hover:text-[#F7EBE0]">
                   Shopping Bag
                 </Link>
               </li>
@@ -143,7 +143,7 @@ export async function Footer() {
                 <li className="break-all text-xs">
                   <a
                     href={`mailto:${contactData.email}`}
-                    className="font-medium text-[#E2C792] transition hover:text-[#F5F3EF]"
+                    className="font-medium text-[#CC9E4A] transition hover:text-[#F7EBE0]"
                   >
                     {contactData.email}
                   </a>
@@ -153,7 +153,7 @@ export async function Footer() {
                 <li className="text-xs">
                   <a
                     href={`tel:${contactData.phone.replace(/[^\d+]/g, '')}`}
-                    className="text-[#A19D96] transition hover:text-[#F5F3EF]"
+                    className="text-[#C7BCB0] transition hover:text-[#F7EBE0]"
                   >
                     {contactData.phone}
                   </a>
@@ -163,7 +163,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/[0.08] py-4 text-center text-xs text-[#A19D96]">
+        <div className="border-t border-white/[0.08] py-4 text-center text-xs text-[#C7BCB0]">
           &copy; {new Date().getFullYear()} {copyright}
         </div>
       </div>

@@ -21,34 +21,40 @@ export async function Footer() {
   ].filter((s) => Boolean(s.href));
 
   return (
-    <footer className="mt-20 px-4 pb-24 md:pb-8">
-      <div className="glass-panel mx-auto max-w-6xl overflow-hidden">
-        <div className="grid gap-8 px-6 py-10 sm:grid-cols-4 sm:px-8">
-          <div>
-            <div className="flex items-center gap-2.5">
+    <footer className="mt-24 border-t border-[#CC9E4A]/20 bg-[#070709] px-4 pb-24 pt-14 md:pb-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-3">
               <Image
                 src="/images/logo.jpg"
                 alt={`${STORE_CONFIG.name} logo`}
-                width={52}
-                height={34}
-                className="h-9 w-14 rounded-lg border border-[#CC9E4A]/30 object-cover"
+                width={64}
+                height={42}
+                className="h-11 w-16 rounded-md border border-[#CC9E4A]/30 object-cover"
               />
-              <p className="font-serif text-2xl font-bold text-[#F7EBE0]">
-                {footerCms?.title || STORE_CONFIG.name}
-              </p>
+              <div>
+                <p className="font-serif text-2xl font-semibold tracking-wide text-[#F7EBE0]">
+                  {footerCms?.title || STORE_CONFIG.name}
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#CC9E4A]">
+                  Leather &middot; Fashion &middot; Lifestyle
+                </p>
+              </div>
             </div>
-            <p className="mt-2 text-sm text-[#C7BCB0]">
-              {footerCms?.body || STORE_CONFIG.tagline}
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#C7BCB0]">
+              {footerCms?.body ||
+                'Full-grain leather outerwear, artisanal small leather goods, and private-label apparel crafted for discerning wardrobes and global retail houses.'}
             </p>
             {socialLinks.length > 0 && (
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {socialLinks.map((s) => (
                   <a
                     key={s.label}
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="glass-pill px-2.5 py-1 text-[11px] font-semibold text-[#CC9E4A] hover:bg-[#CC9E4A]/15"
+                    className="rounded-full border border-[#CC9E4A]/25 bg-[#0A1D4B]/50 px-3 py-1 text-[11px] font-medium text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
                   >
                     {s.label}
                   </a>
@@ -57,14 +63,14 @@ export async function Footer() {
             )}
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
-              Shop
+          <div className="md:col-span-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
+              Collections
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#C7BCB0]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#C7BCB0]">
               <li>
                 <Link href="/shop" className="transition hover:text-[#F7EBE0]">
-                  All Products
+                  All Pieces
                 </Link>
               </li>
               <li>
@@ -80,53 +86,61 @@ export async function Footer() {
                   href="/category/hand-bags"
                   className="transition hover:text-[#F7EBE0]"
                 >
-                  Hand &amp; Women Bags
+                  Bags &amp; Totes
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/category/wallets"
+                  className="transition hover:text-[#F7EBE0]"
+                >
+                  Wallets &amp; Belts
                 </Link>
               </li>
               <li>
                 <Link href="/try-on" className="transition hover:text-[#F7EBE0]">
-                  Photo Try-On Studio
+                  Virtual Try-On
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
-              B2B &amp; Trade
+          <div className="md:col-span-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
+              Bespoke &amp; Trade
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#C7BCB0]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#C7BCB0]">
               <li>
                 <Link href="/inquiry" className="transition hover:text-[#F7EBE0]">
-                  Submit B2B Inquiry
+                  Wholesale &amp; B2B Inquiry
                 </Link>
               </li>
               <li>
                 <Link href="/rfq" className="transition hover:text-[#F7EBE0]">
-                  Request for Quotation (RFQ)
+                  Request for Quotation
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="transition hover:text-[#F7EBE0]">
-                  OEM &amp; Services
+                  Private Label &amp; OEM
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="transition hover:text-[#F7EBE0]">
-                  About &amp; Manufacturing
+                  Our Tannery &amp; Craft
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
-              Customer Care
+          <div className="md:col-span-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
+              Client Care
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#C7BCB0]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#C7BCB0]">
               <li>
                 <Link href="/contact" className="transition hover:text-[#F7EBE0]">
-                  Contact Us
+                  Contact Concierge
                 </Link>
               </li>
               <li>
@@ -140,7 +154,7 @@ export async function Footer() {
                 </Link>
               </li>
               {contactData.email && (
-                <li className="break-all text-xs">
+                <li className="break-all pt-1 text-xs">
                   <a
                     href={`mailto:${contactData.email}`}
                     className="font-medium text-[#CC9E4A] transition hover:text-[#F7EBE0]"
@@ -163,8 +177,13 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/[0.08] py-4 text-center text-xs text-[#C7BCB0]">
-          &copy; {new Date().getFullYear()} {copyright}
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-[11px] uppercase tracking-[0.16em] text-[#C7BCB0]/70 sm:flex-row">
+          <span>
+            &copy; {new Date().getFullYear()} {copyright}
+          </span>
+          <span className="text-[#CC9E4A]/80">
+            Handcrafted Full-Grain Leather &middot; Worldwide Dispatch
+          </span>
         </div>
       </div>
     </footer>

@@ -41,28 +41,30 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
 
   return (
     <Spatial3DCard>
-      <div className="glass-card group flex h-full flex-col overflow-hidden hover:border-[#CC9E4A]/25">
+      <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#CC9E4A]/15 bg-[#121215] transition duration-300 hover:border-[#CC9E4A]/45">
         <Link
           href={`/product/${product.slug}`}
-          className="relative aspect-square w-full overflow-hidden bg-[#18181C]"
+          className="relative aspect-[4/5] w-full overflow-hidden bg-[#18181C]"
         >
           <Image
             src={primaryImage}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="object-contain p-4 transition duration-500 group-hover:scale-105"
+            className="object-cover object-center transition duration-700 group-hover:scale-105"
           />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/65 via-transparent to-transparent opacity-60" />
 
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {product.product_type === 'customizable' && (
-              <span className="rounded-full border border-[#CC9E4A]/40 bg-[#0A1D4B]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
+              <span className="rounded-full border border-[#CC9E4A]/40 bg-[#0A1D4B]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#CC9E4A]">
                 Custom OEM
               </span>
             )}
           </div>
 
-          <span className="glass-pill absolute right-3 top-3 flex h-7 w-7 items-center justify-center text-[#F7EBE0] opacity-0 transition group-hover:opacity-100">
+          <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0B0B0D]/80 text-[#F7EBE0] opacity-0 backdrop-blur-md transition group-hover:opacity-100">
             <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </Link>
@@ -70,26 +72,26 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
         <div className="flex flex-1 flex-col justify-between p-4">
           <Link href={`/product/${product.slug}`}>
             {product.category?.name && (
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
                 {product.category.name}
               </p>
             )}
-            <h3 className="mt-1 line-clamp-2 text-sm font-semibold text-[#F7EBE0] transition group-hover:text-[#CC9E4A] sm:text-base">
+            <h3 className="mt-1 line-clamp-2 font-serif text-lg font-semibold leading-snug text-[#F7EBE0] transition group-hover:text-[#CC9E4A]">
               {product.name}
             </h3>
           </Link>
 
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <p className="text-base font-bold text-[#F7EBE0]">
+          <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
+            <p className="text-sm font-bold tracking-wide text-[#F7EBE0]">
               {formatPrice(product.base_price)}
             </p>
             <button
               type="button"
               onClick={handleQuickAdd}
-              className="inline-flex items-center gap-1 rounded-full bg-[#CC9E4A] px-3 py-1.5 text-[11px] font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A]"
+              className="inline-flex items-center gap-1 rounded-full bg-[#CC9E4A] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0B0B0D] transition hover:bg-[#DFB66A]"
             >
               <Plus className="h-3 w-3" />
-              Quick Add
+              Add
             </button>
           </div>
         </div>

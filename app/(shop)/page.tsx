@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -5,7 +6,7 @@ import {
   Clock,
   Move3d,
   PackageCheck,
-  Shield,
+  ShieldCheck,
   Sparkles,
   Truck,
 } from 'lucide-react';
@@ -24,6 +25,33 @@ import {
 } from '@/components/shop/Product3DShowcase';
 
 export const dynamic = 'force-dynamic';
+
+const SIGNATURE_LOOKBOOK: ShowcaseItem[] = [
+  {
+    id: 'lookbook-moto',
+    name: 'Heritage Moto Jacket',
+    slug: '/category/leather-jackets',
+    subtitle: 'Full-Grain Cowhide · Atelier Signature',
+    imageUrl: '/images/products/moto-jacket.jpg',
+    badge: 'Moto',
+  },
+  {
+    id: 'lookbook-cafe',
+    name: 'Atelier Cafe Racer',
+    slug: '/category/leather-jackets',
+    subtitle: 'Supple Calfskin · Mandarin Collar',
+    imageUrl: '/images/products/cafe-racer-jacket.jpg',
+    badge: 'Cafe Racer',
+  },
+  {
+    id: 'lookbook-bomber',
+    name: 'Shearling Flight Bomber',
+    slug: '/category/leather-jackets',
+    subtitle: 'Full-Grain Lambskin · Gunmetal Zip',
+    imageUrl: '/images/products/bomber-jacket.jpg',
+    badge: 'Bomber',
+  },
+];
 
 export default async function HomePage({
   searchParams,
@@ -94,289 +122,232 @@ export default async function HomePage({
   const readyCategories = categories.filter((c) => !c.slug.startsWith('custom-'));
   const customCategories = categories.filter((c) => c.slug.startsWith('custom-'));
 
-  const showcaseItems: ShowcaseItem[] = featuredProducts.slice(0, 3).map((p) => {
-    const sorted = [...(p.images ?? [])].sort(
-      (a, b) => a.sort_order - b.sort_order
-    );
-    return {
-      id: p.id,
-      name: p.name,
-      slug: p.slug,
-      subtitle: p.category?.name ?? 'Studio Outerwear',
-      price: Number(p.base_price),
-      imageUrl: sorted[0]?.url || '/images/products/moto-jacket.jpg',
-      badge: p.name.includes('Moto')
-        ? 'Moto'
-        : p.name.includes('Cafe')
-          ? 'Cafe Racer'
-          : p.name.includes('Bomber')
-            ? 'Bomber'
-            : p.category?.name?.split(' ')[0] ?? 'Featured',
-    };
-  });
+  const showcaseItems: ShowcaseItem[] =
+    featuredProducts.length > 0
+      ? featuredProducts.slice(0, 3).map((p) => {
+          const sorted = [...(p.images ?? [])].sort(
+            (a, b) => a.sort_order - b.sort_order
+          );
+          return {
+            id: p.id,
+            name: p.name,
+            slug: p.slug,
+            subtitle: p.category?.name ?? 'Studio Outerwear',
+            price: Number(p.base_price),
+            imageUrl: sorted[0]?.url || '/images/products/moto-jacket.jpg',
+            badge: p.name.includes('Moto')
+              ? 'Moto'
+              : p.name.includes('Cafe')
+                ? 'Cafe Racer'
+                : p.name.includes('Bomber')
+                  ? 'Bomber'
+                  : p.category?.name?.split(' ')[0] ?? 'Featured',
+          };
+        })
+      : SIGNATURE_LOOKBOOK;
 
   return (
-    <div className="space-y-14 pb-8">
+    <div className="space-y-20 pb-12">
       {params.error === 'unauthorized' && (
-        <div className="mx-auto mt-4 max-w-6xl px-4">
-          <div className="glass-card border-red-300 bg-red-50 px-4 py-3 text-center text-sm text-red-800">
-            You do not have permission to access the admin panel.
+        <div className="mx-auto mt-4 max-w-7xl px-4 sm:px-6">
+          <div className="rounded-2xl border border-red-400/30 bg-red-500/15 px-4 py-3 text-center text-sm text-red-200">
+            You do not have permission to access that area.
           </div>
         </div>
       )}
 
-      {/* Editorial Split Hero + Interactive 3D Glass Showcase */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 sm:pt-10">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
-            <span className="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#CC9E4A]">
-              <Move3d className="h-3.5 w-3.5 text-[#CC9E4A]" />
-              {heroCms?.subtitle || 'Architectural Leather Atelier & B2B Portal'}
-            </span>
+      {/* Editorial Luxury Hero */}
+      <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-12">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-7 lg:col-span-6">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#CC9E4A]/30 bg-[#0A1D4B]/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#CC9E4A]">
+              <Move3d className="h-3.5 w-3.5" />
+              {heroCms?.subtitle || 'Hide & Wear Atelier'}
+            </div>
 
-            <h1 className="font-serif text-4xl font-bold leading-[1.06] tracking-tight text-[#F7EBE0] sm:text-6xl">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-[#F7EBE0] sm:text-6xl">
               {heroCms?.title || (
                 <>
-                  Tailored in{' '}
-                  <span className="text-[#CC9E4A]">Full-Grain</span>{' '}
-                  Precision.
+                  Timeless Leather,{' '}
+                  <span className="italic text-[#CC9E4A]">Tailored</span> Without
+                  Compromise.
                 </>
               )}
             </h1>
 
             <p className="max-w-xl text-sm leading-relaxed text-[#C7BCB0] sm:text-base">
               {heroCms?.body ||
-                'Explore studio-crafted moto, cafe racer, and bomber silhouettes in interactive 3D, preview garments on your photo, or launch custom OEM production.'}
+                'Handcrafted full-grain leather jackets, wallets, belts, and structured bags—alongside bespoke private-label apparel manufacturing for global brands.'}
             </p>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-3.5">
               <Link
                 href={heroData.primaryCtaHref || '/shop'}
-                className="inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#CC9E4A]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#0B0B0D] transition hover:bg-[#DFB66A]"
               >
                 {heroData.primaryCtaLabel || 'Explore Collection'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href={heroData.secondaryCtaHref || '/inquiry'}
-                className="glass-pill inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#F7EBE0] transition hover:border-[#CC9E4A]/30 hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#CC9E4A]/35 bg-[#0A1D4B]/70 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7EBE0] transition hover:border-[#CC9E4A] hover:bg-[#0A1D4B]"
               >
-                <Sparkles className="h-4 w-4 text-[#CC9E4A]" />
-                {heroData.secondaryCtaLabel || 'Request B2B Quote'}
+                <Sparkles className="h-3.5 w-3.5 text-[#CC9E4A]" />
+                {heroData.secondaryCtaLabel || 'Bespoke & B2B'}
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-2">
-              <div className="glass-card p-3.5">
-                <Truck className="h-4 w-4 text-[#CC9E4A]" />
-                <p className="mt-2 text-xs font-semibold text-[#F7EBE0]">
-                  COD Ready
+            <div className="grid grid-cols-3 gap-4 border-t border-white/[0.08] pt-6">
+              <div>
+                <div className="flex items-center gap-1.5 text-[#CC9E4A]">
+                  <Award className="h-4 w-4" />
+                  <span className="text-[11px] font-semibold uppercase tracking-wider">
+                    Full-Grain
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[#C7BCB0]">
+                  Grade A+ cowhide &amp; lambskin
                 </p>
-                <p className="text-[11px] text-[#C7BCB0]">Nationwide dispatch</p>
               </div>
-              <div className="glass-card p-3.5">
-                <Move3d className="h-4 w-4 text-[#CC9E4A]" />
-                <p className="mt-2 text-xs font-semibold text-[#F7EBE0]">
-                  3D &amp; Arc View
+              <div>
+                <div className="flex items-center gap-1.5 text-[#CC9E4A]">
+                  <Truck className="h-4 w-4" />
+                  <span className="text-[11px] font-semibold uppercase tracking-wider">
+                    COD &amp; Export
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[#C7BCB0]">
+                  Nationwide &amp; global dispatch
                 </p>
-                <p className="text-[11px] text-[#C7BCB0]">Interactive stage</p>
               </div>
-              <div className="glass-card p-3.5">
-                <Shield className="h-4 w-4 text-[#CC9E4A]" />
-                <p className="mt-2 text-xs font-semibold text-[#F7EBE0]">
-                  OEM Studio
+              <div>
+                <div className="flex items-center gap-1.5 text-[#CC9E4A]">
+                  <ShieldCheck className="h-4 w-4" />
+                  <span className="text-[11px] font-semibold uppercase tracking-wider">
+                    OEM Studio
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-[#C7BCB0]">
+                  Private-label craftsmanship
                 </p>
-                <p className="text-[11px] text-[#C7BCB0]">Private label gear</p>
               </div>
             </div>
           </div>
 
           <div className="lg:col-span-6">
-            {showcaseItems.length > 0 && (
-              <Product3DShowcase items={showcaseItems} />
-            )}
+            <Product3DShowcase items={showcaseItems} />
           </div>
         </div>
       </section>
 
-      {/* B2B Wholesale KPI Panel */}
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="glass-panel relative overflow-hidden p-6 sm:p-8">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#CC9E4A]/15 opacity-80 blur-3xl"
-          />
-          <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-md space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
-                B2B Wholesale &amp; OEM Portal
-              </p>
-              <h2 className="font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
-                Direct Tannery Production Metrics
-              </h2>
-              <p className="text-sm text-[#C7BCB0]">
-                Transparent minimums, rapid sampling, and export-grade hides for global retail partners.
-              </p>
-            </div>
-
-            <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="glass-card p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
-                    MOQ
-                  </span>
-                  <PackageCheck className="h-4 w-4 text-[#CC9E4A]" />
-                </div>
-                <p className="mt-2 font-serif text-2xl font-bold text-[#F7EBE0]">
-                  25 Units
-                </p>
-                <p className="mt-0.5 text-xs text-[#C7BCB0]">
-                  Per style &middot; mixed sizing
-                </p>
-              </div>
-
-              <div className="glass-card p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
-                    Lead Time
-                  </span>
-                  <Clock className="h-4 w-4 text-[#CC9E4A]" />
-                </div>
-                <p className="mt-2 font-serif text-2xl font-bold text-[#F7EBE0]">
-                  14–21 Days
-                </p>
-                <p className="mt-0.5 text-xs text-[#C7BCB0]">
-                  7-day proto sampling
-                </p>
-              </div>
-
-              <div className="glass-card p-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
-                    Leather Grade
-                  </span>
-                  <Award className="h-4 w-4 text-[#CC9E4A]" />
-                </div>
-                <p className="mt-2 font-serif text-2xl font-bold text-[#F7EBE0]">
-                  Grade A+
-                </p>
-                <p className="mt-0.5 text-xs text-[#C7BCB0]">
-                  Full-grain &amp; aniline hides
-                </p>
-              </div>
-            </div>
-
-            <div className="flex shrink-0 flex-wrap gap-2.5 lg:flex-col">
-              <Link
-                href="/rfq"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-[#CC9E4A]"
-              >
-                Submit RFQ
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <Link
-                href="/inquiry"
-                className="glass-pill inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold text-[#F7EBE0] transition hover:bg-white/[0.1]"
-              >
-                Wholesale Inquiry
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured 4-Column Product Grid */}
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="flex items-end justify-between gap-4">
+      {/* Curated Collection or Signature Lookbook */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
-              Studio Collection
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#CC9E4A]">
+              {featuredProducts.length > 0 ? 'Latest Releases' : 'Atelier Lookbook'}
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
-              Curated Leather Pieces
+            <h2 className="mt-1.5 font-serif text-3xl font-semibold text-[#F7EBE0] sm:text-4xl">
+              {featuredProducts.length > 0
+                ? 'Curated Leather Pieces'
+                : 'Signature Outerwear Silhouettes'}
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-semibold text-[#CC9E4A] hover:underline sm:text-sm"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#CC9E4A] transition hover:text-[#DFB66A]"
           >
-            Browse catalog &rarr;
+            View full catalog &rarr;
           </Link>
         </div>
 
-        {featuredProducts.length === 0 ? (
-          <div className="glass-panel mt-6 p-8 text-center">
-            <p className="text-sm text-[#C7BCB0]">
-              New studio leather pieces are being curated. Check back shortly or request a custom B2B run.
-            </p>
-            <Link
-              href="/inquiry"
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A]"
-            >
-              Request Custom Production &rarr;
-            </Link>
-          </div>
-        ) : (
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        {featuredProducts.length > 0 ? (
+          <div className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {SIGNATURE_LOOKBOOK.map((item) => (
+              <Link
+                key={item.id}
+                href={item.slug}
+                className="group overflow-hidden rounded-2xl border border-[#CC9E4A]/20 bg-[#121215] transition hover:border-[#CC9E4A]/60"
+              >
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#ECEEF2] p-6">
+                  <Image
+                    src={item.imageUrl}
+                    alt={item.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-contain p-4 transition duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-5">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#CC9E4A]">
+                    {item.subtitle}
+                  </p>
+                  <div className="mt-1.5 flex items-center justify-between">
+                    <h3 className="font-serif text-xl font-semibold text-[#F7EBE0] group-hover:text-[#CC9E4A]">
+                      {item.name}
+                    </h3>
+                    <ArrowRight className="h-4 w-4 text-[#CC9E4A] transition group-hover:translate-x-1" />
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         )}
       </section>
 
-      {/* Spatial Category Dock */}
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="flex items-end justify-between gap-4">
+      {/* Collections by Category */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
-              Collections
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#CC9E4A]">
+              Departments
             </p>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
-              Shop by Category
+            <h2 className="mt-1.5 font-serif text-3xl font-semibold text-[#F7EBE0] sm:text-4xl">
+              Leather Goods &amp; Custom Apparel
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-xs font-semibold text-[#CC9E4A] hover:underline sm:text-sm"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#CC9E4A] transition hover:text-[#DFB66A]"
           >
-            View all &rarr;
+            Browse all &rarr;
           </Link>
         </div>
 
         {readyCategories.length > 0 && (
-          <div className="mt-5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
-              Ready Leather &amp; Essentials
-            </p>
-            <div className="mt-2.5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {readyCategories.map((cat) => (
-                <Link
-                  key={cat.id}
-                  href={`/category/${cat.slug}`}
-                  className="glass-card group flex items-center justify-between px-4 py-3.5 hover:border-[#CC9E4A]/30 hover:bg-white/[0.1]"
-                >
-                  <span className="text-sm font-semibold text-[#F7EBE0] group-hover:text-[#CC9E4A]">
-                    {cat.name}
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-[#C7BCB0] transition group-hover:translate-x-0.5 group-hover:text-[#CC9E4A]" />
-                </Link>
-              ))}
-            </div>
+          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+            {readyCategories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/category/${cat.slug}`}
+                className="group flex items-center justify-between rounded-2xl border border-[#CC9E4A]/15 bg-[#121215] px-5 py-4 transition hover:border-[#CC9E4A]/50 hover:bg-[#18181C]"
+              >
+                <span className="font-serif text-lg font-medium text-[#F7EBE0] group-hover:text-[#CC9E4A]">
+                  {cat.name}
+                </span>
+                <ArrowRight className="h-4 w-4 text-[#C7BCB0] transition group-hover:translate-x-1 group-hover:text-[#CC9E4A]" />
+              </Link>
+            ))}
           </div>
         )}
 
         {customCategories.length > 0 && (
-          <div className="mt-6">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C7BCB0]">
-              Customizable OEM Apparel
+          <div className="mt-8">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C7BCB0]">
+              Bespoke &amp; Private Label Lines
             </p>
-            <div className="mt-2.5 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
+            <div className="mt-3 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
               {customCategories.map((cat) => (
                 <Link
                   key={cat.id}
                   href={`/category/${cat.slug}`}
-                  className="glass-pill shrink-0 flex items-center justify-between gap-2 px-4 py-2.5 text-xs font-semibold text-[#CC9E4A] transition hover:border-[#CC9E4A] hover:bg-[#CC9E4A] hover:text-white"
+                  className="flex shrink-0 items-center justify-between gap-2 rounded-full border border-[#CC9E4A]/30 bg-[#0A1D4B]/65 px-4 py-2.5 text-xs font-semibold text-[#F7EBE0] transition hover:border-[#CC9E4A] hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
                 >
                   <span>{cat.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -387,59 +358,122 @@ export default async function HomePage({
         )}
       </section>
 
-      {/* Virtual Try-On Feature Banner */}
-      <section className="mx-auto max-w-6xl px-4">
-        <div className="glass-panel relative overflow-hidden p-6 sm:p-10">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#CC9E4A]/25 blur-3xl"
-          />
-          <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-xl">
-              <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#CC9E4A]" />
-                3D Virtual Fitting Room
-              </span>
-              <h2 className="mt-3 font-serif text-2xl font-bold text-[#F7EBE0] sm:text-3xl">
-                Try Jackets, Hoodies &amp; Bags on Your Own Photo
-              </h2>
-              <p className="mt-2 text-sm text-[#C7BCB0]">
-                Upload a photo, drag and resize any garment in real time, and
-                export a fitting snapshot before placing your order.
+      {/* B2B Wholesale & Tannery Standards */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative overflow-hidden rounded-3xl border border-[#CC9E4A]/25 bg-gradient-to-br from-[#0A1D4B]/55 via-[#121215] to-[#0B0B0D] p-7 sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#CC9E4A]">
+                Trade &amp; Private Label
               </p>
+              <h2 className="font-serif text-3xl font-semibold text-[#F7EBE0] sm:text-4xl">
+                Built for Luxury Houses &amp; Global Retailers
+              </h2>
+              <p className="text-sm leading-relaxed text-[#C7BCB0]">
+                Direct tannery sourcing, custom hardware engraving, and multi-stage AQL inspection with transparent production timelines.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/rfq"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] transition hover:bg-[#DFB66A]"
+                >
+                  Request Quotation
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/inquiry"
+                  className="rounded-full border border-[#CC9E4A]/35 bg-[#0B0B0D]/60 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F7EBE0] transition hover:border-[#CC9E4A]"
+                >
+                  Wholesale Desk
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/try-on"
-                className="shrink-0 rounded-full bg-[#CC9E4A] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#CC9E4A]"
-              >
-                Launch Try-On Studio &rarr;
-              </Link>
-              <Link
-                href="/rfq"
-                className="glass-pill shrink-0 px-6 py-3 text-sm font-semibold text-[#F7EBE0] hover:bg-white/[0.1]"
-              >
-                Submit Custom RFQ
-              </Link>
+
+            <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+              <div className="rounded-2xl border border-[#CC9E4A]/20 bg-[#0B0B0D]/75 p-5">
+                <PackageCheck className="h-5 w-5 text-[#CC9E4A]" />
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C7BCB0]">
+                  Minimum Order
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#F7EBE0]">
+                  25 Pieces
+                </p>
+                <p className="mt-1 text-xs text-[#C7BCB0]">
+                  Mixed sizing per silhouette
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#CC9E4A]/20 bg-[#0B0B0D]/75 p-5">
+                <Clock className="h-5 w-5 text-[#CC9E4A]" />
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C7BCB0]">
+                  Lead Time
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#F7EBE0]">
+                  14–21 Days
+                </p>
+                <p className="mt-1 text-xs text-[#C7BCB0]">
+                  7-day prototype sampling
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#CC9E4A]/20 bg-[#0B0B0D]/75 p-5">
+                <Award className="h-5 w-5 text-[#CC9E4A]" />
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C7BCB0]">
+                  Leather Grade
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#F7EBE0]">
+                  Grade A+
+                </p>
+                <p className="mt-1 text-xs text-[#C7BCB0]">
+                  Aniline &amp; full-grain hides
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Virtual Fitting Room Banner */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#CC9E4A]/20 bg-[#121215] p-7 sm:p-10 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CC9E4A]/35 bg-[#0A1D4B]/70 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
+              <Sparkles className="h-3 w-3" />
+              Virtual Fitting Room
+            </span>
+            <h2 className="mt-3 font-serif text-2xl font-semibold text-[#F7EBE0] sm:text-3xl">
+              Preview Outerwear &amp; Bags on Your Own Photo
+            </h2>
+            <p className="mt-2 text-sm text-[#C7BCB0]">
+              Upload a portrait, position any piece in real time, and export a studio fitting snapshot before ordering.
+            </p>
+          </div>
+          <Link
+            href="/try-on"
+            className="shrink-0 rounded-full bg-[#CC9E4A] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] transition hover:bg-[#DFB66A]"
+          >
+            Open Try-On Studio &rarr;
+          </Link>
+        </div>
+      </section>
+
       {/* CMS Testimonials & FAQs */}
       {(testimonials.length > 0 || faqs.length > 0) && (
-        <section className="mx-auto grid max-w-6xl gap-6 px-4 lg:grid-cols-2">
+        <section className="mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-2">
           {testimonials.length > 0 && (
-            <div className="glass-panel p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
+            <div className="rounded-3xl border border-[#CC9E4A]/20 bg-[#121215] p-6 sm:p-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
                 {cms.testimonials?.subtitle || 'Client Feedback'}
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0]">
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#F7EBE0]">
                 {cms.testimonials?.title || 'What Buyers Say'}
               </h2>
               <div className="mt-4 space-y-3">
                 {testimonials.slice(0, 3).map((t, i) => (
-                  <div key={i} className="glass-card p-4">
+                  <div
+                    key={i}
+                    className="rounded-2xl border border-white/[0.08] bg-[#18181C] p-4"
+                  >
                     <p className="text-sm italic text-[#F7EBE0]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
@@ -454,16 +488,19 @@ export default async function HomePage({
           )}
 
           {faqs.length > 0 && (
-            <div className="glass-panel p-6 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#CC9E4A]">
+            <div className="rounded-3xl border border-[#CC9E4A]/20 bg-[#121215] p-6 sm:p-8">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
                 {cms.faqs?.subtitle || 'FAQs'}
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-[#F7EBE0]">
+              <h2 className="mt-1 font-serif text-2xl font-semibold text-[#F7EBE0]">
                 {cms.faqs?.title || 'Frequently Asked Questions'}
               </h2>
               <div className="mt-4 space-y-3">
                 {faqs.slice(0, 4).map((f, i) => (
-                  <div key={i} className="glass-card p-4">
+                  <div
+                    key={i}
+                    className="rounded-2xl border border-white/[0.08] bg-[#18181C] p-4"
+                  >
                     <p className="text-sm font-semibold text-[#F7EBE0]">
                       {f.question}
                     </p>

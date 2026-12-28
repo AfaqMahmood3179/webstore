@@ -22,77 +22,70 @@ export async function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
-      <div className="glass-panel mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-2.5 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+    <header className="sticky top-0 z-40 border-b border-[#CC9E4A]/15 bg-[#0B0B0D]/90 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <Link href="/" className="group flex items-center gap-3">
           <Image
             src="/images/logo.jpg"
             alt={`${STORE_CONFIG.name} logo`}
-            width={44}
-            height={30}
+            width={52}
+            height={34}
             priority
-            className="h-8 w-12 rounded-lg border border-[#CC9E4A]/30 object-cover sm:h-9 sm:w-14"
+            className="h-9 w-14 rounded-md border border-[#CC9E4A]/30 object-cover transition group-hover:border-[#CC9E4A]"
           />
-          <span className="font-serif text-xl font-bold tracking-tight text-[#F7EBE0] sm:text-2xl">
-            {STORE_CONFIG.name}
-          </span>
+          <div className="leading-none">
+            <span className="block font-serif text-xl font-semibold tracking-wide text-[#F7EBE0] sm:text-2xl">
+              {STORE_CONFIG.name}
+            </span>
+            <span className="mt-0.5 hidden text-[9px] font-medium uppercase tracking-[0.26em] text-[#CC9E4A] sm:block">
+              Leather &middot; Fashion &middot; Lifestyle
+            </span>
+          </div>
         </Link>
 
-        {/* Architectural Pill Navigation */}
-        <nav className="hidden items-center gap-1 rounded-full border border-[#CC9E4A]/20 bg-[#0A1D4B]/60 p-1 text-xs font-medium text-[#C7BCB0] md:flex">
-          <Link
-            href="/shop"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
-          >
-            Shop
+        <nav className="hidden items-center gap-6 text-xs font-medium uppercase tracking-[0.16em] text-[#C7BCB0] lg:flex">
+          <Link href="/shop" className="transition hover:text-[#CC9E4A]">
+            Shop All
           </Link>
           <Link
             href="/category/leather-jackets"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
+            className="transition hover:text-[#CC9E4A]"
           >
             Jackets
           </Link>
           <Link
             href="/category/hand-bags"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
+            className="transition hover:text-[#CC9E4A]"
           >
-            Bags
+            Bags &amp; Goods
           </Link>
-          <Link
-            href="/inquiry"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
-          >
-            B2B Quote
+          <Link href="/services" className="transition hover:text-[#CC9E4A]">
+            Bespoke &amp; OEM
           </Link>
-          <Link
-            href="/rfq"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
-          >
-            RFQ
+          <Link href="/inquiry" className="transition hover:text-[#CC9E4A]">
+            Wholesale
           </Link>
-          <Link
-            href="/about"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F7EBE0]"
-          >
-            About
+          <Link href="/about" className="transition hover:text-[#CC9E4A]">
+            Atelier
           </Link>
+        </nav>
+
+        <div className="flex items-center gap-2.5">
           <Link
             href="/try-on"
-            className="inline-flex items-center gap-1 rounded-full border border-[#CC9E4A]/40 bg-[#0A1D4B] px-3 py-1.5 font-semibold text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
+            className="hidden items-center gap-1.5 rounded-full border border-[#CC9E4A]/35 bg-[#0A1D4B]/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D] sm:inline-flex"
           >
             <Sparkles className="h-3 w-3" />
             Try On
           </Link>
-        </nav>
 
-        <div className="flex items-center gap-2">
           <CartBadge />
 
           {user ? (
             <div className="flex items-center gap-1.5">
               <Link
                 href="/account"
-                className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] transition hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#121215] px-3.5 py-2 text-xs font-semibold text-[#F7EBE0] transition hover:border-[#CC9E4A]/40"
               >
                 <User className="h-3.5 w-3.5 text-[#CC9E4A]" />
                 <span className="hidden sm:inline">Account</span>
@@ -100,7 +93,7 @@ export async function Navbar() {
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#C7BCB0] transition hover:bg-[#18181C] hover:text-[#F7EBE0]"
+                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#C7BCB0] transition hover:text-[#F7EBE0]"
                 >
                   Logout
                 </button>
@@ -109,7 +102,7 @@ export async function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-[#CC9E4A] px-4 py-2 text-xs font-semibold text-[#0B0B0D] transition hover:bg-[#CC9E4A]"
+              className="rounded-full bg-[#CC9E4A] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#0B0B0D] transition hover:bg-[#DFB66A]"
             >
               Sign In
             </Link>

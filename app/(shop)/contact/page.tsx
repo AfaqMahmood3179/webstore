@@ -27,10 +27,10 @@ export default async function ContactPage() {
         <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
           {contact.subtitle || 'Support & Trade Desk'}
         </span>
-        <h1 className="mt-2 font-serif text-3xl font-bold text-[#0F172A] sm:text-4xl">
+        <h1 className="mt-2 font-serif text-3xl font-bold text-[#F5F3EF] sm:text-4xl">
           {contact.title || 'Get in Touch'}
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#475569]">{contact.body}</p>
+        <p className="mt-2 max-w-2xl text-sm text-[#A19D96]">{contact.body}</p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
@@ -40,12 +40,12 @@ export default async function ContactPage() {
               <div className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 text-brand-amber" />
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[#475569]">
+                  <p className="text-xs font-semibold uppercase text-[#A19D96]">
                     Email
                   </p>
                   <a
                     href={`mailto:${info.email}`}
-                    className="text-[#0F172A] transition hover:text-[#1D4ED8]"
+                    className="text-[#F5F3EF] transition hover:text-[#E2C792]"
                   >
                     {info.email}
                   </a>
@@ -56,12 +56,12 @@ export default async function ContactPage() {
               <div className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 text-brand-amber" />
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[#475569]">
+                  <p className="text-xs font-semibold uppercase text-[#A19D96]">
                     Phone / WhatsApp
                   </p>
                   <a
                     href={`tel:${info.phone.replace(/[^\d+]/g, '')}`}
-                    className="text-[#0F172A] transition hover:text-[#1D4ED8]"
+                    className="text-[#F5F3EF] transition hover:text-[#E2C792]"
                   >
                     {info.phone}
                   </a>
@@ -72,10 +72,10 @@ export default async function ContactPage() {
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 text-brand-amber" />
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[#475569]">
+                  <p className="text-xs font-semibold uppercase text-[#A19D96]">
                     Address
                   </p>
-                  <p className="text-[#0F172A]">{info.address}</p>
+                  <p className="text-[#F5F3EF]">{info.address}</p>
                 </div>
               </div>
             )}
@@ -83,10 +83,10 @@ export default async function ContactPage() {
               <div className="flex items-start gap-3">
                 <Clock className="mt-0.5 h-4 w-4 text-brand-amber" />
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[#475569]">
+                  <p className="text-xs font-semibold uppercase text-[#A19D96]">
                     Working Hours
                   </p>
-                  <p className="text-[#0F172A]">{info.hours}</p>
+                  <p className="text-[#F5F3EF]">{info.hours}</p>
                 </div>
               </div>
             )}

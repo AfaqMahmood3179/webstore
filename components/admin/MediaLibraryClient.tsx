@@ -6,7 +6,7 @@ import {
   deleteMediaAssetAction,
   uploadMediaAssetAction,
   type MediaActionState,
-} from '@/app/admin/media/actions';
+} from '@/app/atelier-console/(protected)/media/actions';
 import type { MediaAsset } from '@/lib/supabase/types';
 
 const initialState: MediaActionState = {};

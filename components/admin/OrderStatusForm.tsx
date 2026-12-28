@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 import {
   updateOrderStatusAction,
   type OrderStatusState,
-} from '@/app/admin/orders/actions';
+} from '@/app/atelier-console/(protected)/orders/actions';
 import type { OrderStatus } from '@/lib/supabase/types';
 
 const STATUSES: OrderStatus[] = [

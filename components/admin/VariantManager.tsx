@@ -6,7 +6,7 @@ import {
   deleteVariantAction,
   updateVariantAction,
   type ProductActionState,
-} from '@/app/admin/products/actions';
+} from '@/app/atelier-console/(protected)/products/actions';
 import type { ProductVariant } from '@/lib/supabase/types';
 
 const initialState: ProductActionState = {};

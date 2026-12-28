@@ -41,7 +41,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Protect admin routes: require authenticated user with role = 'admin'
-  if (pathname.startsWith('/admin')) {
+  if (pathname.startsWith('/atelier-console')) {
     if (!user) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = '/login';

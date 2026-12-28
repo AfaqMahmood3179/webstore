@@ -5,7 +5,7 @@ import {
   updateCmsSectionAction,
   updateProductDescriptionAction,
   type CmsActionState,
-} from '@/app/admin/cms/actions';
+} from '@/app/atelier-console/(protected)/cms/actions';
 import type { WebsiteContent } from '@/lib/supabase/types';
 
 const initialState: CmsActionState = {};

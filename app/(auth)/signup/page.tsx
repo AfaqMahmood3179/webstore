@@ -20,10 +20,10 @@ export default async function SignupPage({
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="glass-panel p-6 sm:p-8">
-        <h1 className="font-serif text-2xl font-bold text-[#0F172A]">
+        <h1 className="font-serif text-2xl font-bold text-[#F5F3EF]">
           Create Account
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
+        <p className="mt-1 text-sm text-[#A19D96]">
           Sign up to place Cash on Delivery orders and track deliveries.
         </p>
 
@@ -37,7 +37,7 @@ export default async function SignupPage({
 
         <SignupForm redirectTo={redirectTo} />
 
-        <p className="mt-6 text-center text-sm text-[#475569]">
+        <p className="mt-6 text-center text-sm text-[#A19D96]">
           Already have an account?{' '}
           <Link
             href={`/login${redirectTo ? `?redirect=${encodeURIComponent(redirectTo)}` : ''}`}

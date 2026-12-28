@@ -86,7 +86,7 @@ export default async function ThankYouPage({
           </Link>
           <Link
             href="/shop"
-            className="glass-pill px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/[0.15]"
+            className="glass-pill px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/[0.1]/[0.15]"
           >
             Continue Shopping
           </Link>

@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
-import { createQuotationAction } from '@/app/admin/quotations/actions';
+import { createQuotationAction } from '@/app/atelier-console/(protected)/quotations/actions';
 
 interface LineItemDraft {
   product_id: string;
@@ -90,7 +90,7 @@ export function QuotationBuilder({
     }
 
     if (res.quotationId) {
-      router.push(`/admin/quotations/${res.quotationId}`);
+      router.push(`/atelier-console/quotations/${res.quotationId}`);
     }
   }
 

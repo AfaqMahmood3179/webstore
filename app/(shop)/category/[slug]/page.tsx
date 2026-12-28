@@ -191,7 +191,7 @@ export default async function CategoryPage({
           </button>
           <Link
             href={`/category/${slug}`}
-            className="glass-pill px-4 py-2.5 text-xs font-medium text-slate-200 hover:bg-white/[0.14]"
+            className="glass-pill px-4 py-2.5 text-xs font-medium text-slate-200 hover:bg-white/[0.1]/[0.14]"
           >
             Reset
           </Link>

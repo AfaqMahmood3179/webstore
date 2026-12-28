@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShieldCheck, Sparkles, User } from 'lucide-react';
+import { Sparkles, User } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { STORE_CONFIG, isSupabaseConfigured } from '@/lib/config';
 import { CartBadge } from '@/components/CartBadge';
@@ -8,7 +8,6 @@ import { logoutAction } from '@/app/(auth)/actions';
 
 export async function Navbar() {
   let user: { id: string } | null = null;
-  let isAdmin = false;
 
   if (isSupabaseConfigured()) {
     try {
@@ -17,15 +16,6 @@ export async function Navbar() {
         data: { user: authUser },
       } = await supabase.auth.getUser();
       user = authUser;
-
-      if (user) {
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('role')
-          .eq('id', user.id)
-          .single();
-        isAdmin = profile?.role === 'admin';
-      }
     } catch {
       // Allow rendering navigation cleanly
     }
@@ -43,52 +33,52 @@ export async function Navbar() {
             priority
             className="h-8 w-8 object-contain sm:h-9 sm:w-9"
           />
-          <span className="font-serif text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+          <span className="font-serif text-xl font-bold tracking-tight text-[#F5F3EF] sm:text-2xl">
             {STORE_CONFIG.name}
           </span>
         </Link>
 
         {/* Architectural Pill Navigation */}
-        <nav className="hidden items-center gap-1 rounded-full border border-[#0F172A]/[0.06] bg-[#F1F5F9]/75 p-1 text-xs font-medium text-[#475569] md:flex">
+        <nav className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-[#18181B]/75 p-1 text-xs font-medium text-[#A19D96] md:flex">
           <Link
             href="/shop"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-[#0F172A]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
           >
             Shop
           </Link>
           <Link
             href="/category/leather-jackets"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-[#0F172A]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
           >
             Jackets
           </Link>
           <Link
             href="/category/hand-bags"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-[#0F172A]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
           >
             Bags
           </Link>
           <Link
             href="/inquiry"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-[#0F172A]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
           >
             B2B Quote
           </Link>
           <Link
             href="/rfq"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-[#0F172A]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
           >
             RFQ
           </Link>
           <Link
             href="/about"
-            className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-[#0F172A]"
+            className="rounded-full px-3 py-1.5 transition hover:bg-white/[0.1] hover:text-[#F5F3EF]"
           >
             About
           </Link>
           <Link
             href="/try-on"
-            className="inline-flex items-center gap-1 rounded-full bg-[#DBEAFE] px-3 py-1.5 font-semibold text-[#1D4ED8] transition hover:bg-[#1D4ED8] hover:text-white"
+            className="inline-flex items-center gap-1 rounded-full bg-[#C9A46C]/15 px-3 py-1.5 font-semibold text-[#E2C792] transition hover:bg-[#C9A46C] hover:text-white"
           >
             <Sparkles className="h-3 w-3" />
             Try On
@@ -96,31 +86,21 @@ export async function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {(isAdmin || !isSupabaseConfigured()) && (
-            <Link
-              href="/admin/products"
-              className="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#3B82F6]"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Admin</span>
-            </Link>
-          )}
-
           <CartBadge />
 
           {user ? (
             <div className="flex items-center gap-1.5">
               <Link
                 href="/account"
-                className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition hover:bg-white"
+                className="glass-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F5F3EF] transition hover:bg-white/[0.1]"
               >
-                <User className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <User className="h-3.5 w-3.5 text-[#E2C792]" />
                 <span className="hidden sm:inline">Account</span>
               </Link>
               <form action={logoutAction}>
                 <button
                   type="submit"
-                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#475569] transition hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                  className="rounded-full px-2.5 py-2 text-xs font-medium text-[#A19D96] transition hover:bg-[#18181B] hover:text-[#F5F3EF]"
                 >
                   Logout
                 </button>
@@ -129,7 +109,7 @@ export async function Navbar() {
           ) : (
             <Link
               href="/login"
-              className="rounded-full bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#3B82F6]"
+              className="rounded-full bg-[#C9A46C] px-4 py-2 text-xs font-semibold text-[#09090B] transition hover:bg-[#E2C792]"
             >
               Sign In
             </Link>

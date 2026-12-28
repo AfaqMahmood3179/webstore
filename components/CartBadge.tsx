@@ -20,12 +20,12 @@ export function CartBadge() {
       type="button"
       onClick={openDrawer}
       aria-label="Open shopping bag"
-      className="glass-pill relative inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#1D4ED8]/30 hover:bg-white"
+      className="glass-pill relative inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#F5F3EF] transition hover:border-[#C9A46C]/30 hover:bg-white/[0.1]"
     >
-      <ShoppingBag className="h-4 w-4 text-[#1D4ED8]" />
+      <ShoppingBag className="h-4 w-4 text-[#E2C792]" />
       <span className="hidden sm:inline">Bag</span>
       {count > 0 && (
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#1D4ED8] px-1.5 text-[11px] font-bold text-white">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#C9A46C] px-1.5 text-[11px] font-bold text-white">
           {count}
         </span>
       )}

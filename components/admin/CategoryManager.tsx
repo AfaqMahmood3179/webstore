@@ -7,7 +7,7 @@ import {
   toggleCategoryActiveAction,
   updateCategoryAction,
   type AdminActionState,
-} from '@/app/admin/categories/actions';
+} from '@/app/atelier-console/(protected)/categories/actions';
 import type { Category } from '@/lib/supabase/types';
 
 const initialState: AdminActionState = {};

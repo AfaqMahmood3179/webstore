@@ -28,7 +28,7 @@ export function B2BAtelierSection() {
             <Link href="/inquiry" className="group inline-flex items-center gap-2 rounded-full bg-[#c8a77d] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#17130f] transition hover:bg-[#e0c49f]">
               Discuss your project <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-            <Link href="/rfq" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#f4eee5] transition hover:border-[#c8a77d] hover:bg-white/5">
+            <Link href="/rfq" className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-[#f4eee5] transition hover:border-[#c8a77d] hover:bg-white/[0.1]/5">
               Request a quotation
             </Link>
           </div>
@@ -38,7 +38,7 @@ export function B2BAtelierSection() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {capabilities.map(({ icon: Icon, title, detail }, index) => (
-            <article key={title} className="group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c8a77d]/45 hover:bg-white/[.06]">
+            <article key={title} className="group rounded-2xl border border-white/10 bg-white/[.035] p-5 transition duration-300 hover:-translate-y-1 hover:border-[#c8a77d]/45 hover:bg-white/[0.1]/[.06]">
               <div className="flex items-center justify-between">
                 <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#c8a77d]/30 bg-[#c8a77d]/10 text-[#d7b58b]"><Icon className="h-4 w-4" /></span>
                 <span className="font-serif text-sm text-[#9d8a73]">0{index + 1}</span>

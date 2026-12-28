@@ -40,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
-      <body className="min-h-screen font-sans spatial-canvas-bg text-[#0F172A]">
+      <body className="min-h-screen font-sans spatial-canvas-bg text-[#F5F3EF]">
         {children}
       </body>
     </html>

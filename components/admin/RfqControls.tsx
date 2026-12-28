@@ -1,7 +1,7 @@
 'use client';
 
 import { useActionState } from 'react';
-import { updateRfqAction, type RfqAdminState } from '@/app/admin/rfqs/actions';
+import { updateRfqAction, type RfqAdminState } from '@/app/atelier-console/(protected)/rfqs/actions';
 import { RFQ_STATUSES } from '@/lib/validators/b2b';
 import type { RfqStatus } from '@/lib/supabase/types';
 

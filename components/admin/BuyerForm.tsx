@@ -5,7 +5,7 @@ import {
   createBuyerAction,
   updateBuyerAction,
   type BuyerAdminState,
-} from '@/app/admin/buyers/actions';
+} from '@/app/atelier-console/(protected)/buyers/actions';
 import { BUYER_STATUSES } from '@/lib/validators/b2b';
 import type { Buyer } from '@/lib/supabase/types';
 

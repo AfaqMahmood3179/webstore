@@ -6,7 +6,7 @@ import {
   sendQuotationEmailAction,
   updateQuotationStatusAction,
   type QuotationActionResult,
-} from '@/app/admin/quotations/actions';
+} from '@/app/atelier-console/(protected)/quotations/actions';
 import { QUOTATION_STATUSES } from '@/lib/validators/b2b';
 import type { QuotationStatus } from '@/lib/supabase/types';
 

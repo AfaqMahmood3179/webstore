@@ -6,7 +6,7 @@ import {
   assignInquiryAction,
   updateInquiryStatusAction,
   type InquiryAdminState,
-} from '@/app/admin/inquiries/actions';
+} from '@/app/atelier-console/(protected)/inquiries/actions';
 import { INQUIRY_STATUSES } from '@/lib/validators/b2b';
 import type { InquiryStatus } from '@/lib/supabase/types';
 

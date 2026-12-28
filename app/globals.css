@@ -4,46 +4,45 @@
 
 @layer base {
   body {
-    @apply bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-[#1D4ED8] selection:text-white;
+    @apply bg-[#09090B] text-[#F5F3EF] antialiased selection:bg-[#C9A46C] selection:text-[#09090B];
   }
 }
 
 @layer components {
-  /* Architectural Frosted Light Glass Surfaces */
+  /* Matte Black Atelier Surfaces */
   .glass-panel {
-    @apply rounded-3xl border border-[#0F172A]/[0.08] bg-white/[0.72];
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    @apply rounded-3xl border border-white/[0.08] bg-[#121214]/90;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 12px 32px -16px rgba(15, 23, 42, 0.08);
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 20px 48px -18px rgba(0, 0, 0, 0.8);
   }
 
   .glass-card {
-    @apply rounded-2xl border border-[#0F172A]/[0.08] bg-white/[0.72] transition-all duration-300;
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    @apply rounded-2xl border border-white/[0.08] bg-[#18181B]/90 transition-all duration-300;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 8px 24px -14px rgba(15, 23, 42, 0.06);
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 12px 30px -14px rgba(0, 0, 0, 0.65);
   }
 
   .glass-pill {
-    @apply rounded-full border border-[#0F172A]/[0.08] bg-white/[0.78] backdrop-blur-xl;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    @apply rounded-full border border-white/[0.1] bg-[#1A1A1E]/90 backdrop-blur-md;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   }
 
   .glass-input {
-    @apply w-full rounded-xl border border-[#0F172A]/[0.12] bg-white/[0.85] px-3.5 py-2.5 text-sm text-[#0F172A] placeholder:text-[#475569]/75 backdrop-blur-md focus:border-[#1D4ED8] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#1D4ED8];
+    @apply w-full rounded-xl border border-white/[0.12] bg-[#121214]/95 px-3.5 py-2.5 text-sm text-[#F5F3EF] placeholder:text-[#A19D96]/70 backdrop-blur-md focus:border-[#C9A46C] focus:bg-[#18181B] focus:outline-none focus:ring-1 focus:ring-[#C9A46C];
   }
 
   .spatial-canvas-bg {
-    background-color: #f8fafc;
+    background-color: #09090b;
     background-image:
-      radial-gradient(circle at 14% 10%, rgba(219, 234, 254, 0.85), transparent 44%),
-      radial-gradient(circle at 86% 14%, rgba(96, 165, 250, 0.16), transparent 40%),
-      radial-gradient(circle at 50% 88%, rgba(219, 234, 254, 0.55), transparent 48%),
-      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      radial-gradient(circle at 18% 12%, rgba(201, 164, 108, 0.08), transparent 42%),
+      radial-gradient(circle at 82% 16%, rgba(226, 199, 146, 0.05), transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(255, 255, 255, 0.03), transparent 50%);
   }
 }
 

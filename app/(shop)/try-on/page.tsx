@@ -86,10 +86,10 @@ export default async function TryOnPage({
         <span className="glass-pill inline-block px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-tan">
           Spatial Try-On Studio
         </span>
-        <h1 className="mt-2 font-serif text-3xl font-bold text-[#0F172A]">
+        <h1 className="mt-2 font-serif text-3xl font-bold text-[#F5F3EF]">
           Try On With Your Photo
         </h1>
-        <p className="mt-1 text-sm text-[#475569]">
+        <p className="mt-1 text-sm text-[#A19D96]">
           Upload your photo, pick a jacket, apparel item, or bag, and drag or
           resize it directly on top.
         </p>

@@ -46,8 +46,8 @@ export function MobileDock() {
               href={item.href}
               className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition ${
                 active
-                  ? 'bg-[#1D4ED8] text-white'
-                  : 'text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]'
+                  ? 'bg-[#C9A46C] text-white'
+                  : 'text-[#A19D96] hover:bg-[#18181B] hover:text-[#F5F3EF]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -60,11 +60,11 @@ export function MobileDock() {
           type="button"
           onClick={openDrawer}
           aria-label="Open bag"
-          className="relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-[#475569] transition hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+          className="relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-[#A19D96] transition hover:bg-[#18181B] hover:text-[#F5F3EF]"
         >
-          <ShoppingBag className="h-4 w-4 text-[#1D4ED8]" />
+          <ShoppingBag className="h-4 w-4 text-[#E2C792]" />
           {cartCount > 0 && (
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1D4ED8] px-1 text-[10px] font-bold text-white">
+            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C9A46C] px-1 text-[10px] font-bold text-white">
               {cartCount}
             </span>
           )}

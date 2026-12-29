@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { STORE_CONTACT } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Shipping Policy',
@@ -27,8 +28,8 @@ export default function ShippingPage() {
         <p>
           <strong className="text-[#F7EBE0]">International &amp; B2B Export:</strong>{' '}
           Bulk wholesale orders ship via DHL, FedEx, or air/sea freight with full commercial invoicing and tracking. Contact{' '}
-          <a href="mailto:hello@hideandwear.com" className="text-[#E0B866] hover:underline">
-            hello@hideandwear.com
+          <a href={`mailto:${STORE_CONTACT.email}`} className="text-[#E0B866] hover:underline">
+            {STORE_CONTACT.email}
           </a>{' '}
           for freight quotes.
         </p>

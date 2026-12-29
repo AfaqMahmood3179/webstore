@@ -3,8 +3,28 @@ export interface GarmentCalibration {
   scaleMultiplier: number; // Multiplier relative to tracked shoulder width
   yOffsetRatio: number; // Vertical offset ratio relative to garment height
   zLayer: number; // Draw order
-  silhouette: 'moto' | 'cafe-racer' | 'bomber' | 'bag' | 'apparel';
+  silhouette: 'moto' | 'cafe-racer' | 'bomber' | 'cap' | 'shirt' | 'hoodie' | 'apparel';
   leatherGrade: string;
+}
+
+const ALLOWED_TRYON_KEYWORDS = ['jacket', 'cap', 'shirt', 'hoodie'];
+
+export function isTryOnAllowedProduct(product: {
+  name?: string | null;
+  slug?: string | null;
+  category?: { name?: string | null; slug?: string | null } | null;
+}): boolean {
+  const haystack = [
+    product.category?.slug,
+    product.category?.name,
+    product.slug,
+    product.name,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  return ALLOWED_TRYON_KEYWORDS.some((kw) => haystack.includes(kw));
 }
 
 const DEFAULT_CALIBRATION: GarmentCalibration = {
@@ -53,14 +73,34 @@ export function getGarmentCalibration(
       leatherGrade: 'Full-Grain Lambskin',
     };
   }
-  if (c.includes('bag') || s.includes('bag')) {
+  if (c.includes('cap') || s.includes('cap')) {
     return {
-      shoulderAnchorRatio: 0.25,
-      scaleMultiplier: 1.5,
-      yOffsetRatio: 0.22,
-      zLayer: 15,
-      silhouette: 'bag',
-      leatherGrade: 'Pebbled Full-Grain',
+      shoulderAnchorRatio: 0.72,
+      scaleMultiplier: 1.05,
+      yOffsetRatio: -0.35,
+      zLayer: 16,
+      silhouette: 'cap',
+      leatherGrade: 'Structured Twill / Leather',
+    };
+  }
+  if (c.includes('hoodie') || s.includes('hoodie')) {
+    return {
+      shoulderAnchorRatio: 0.16,
+      scaleMultiplier: 2.45,
+      yOffsetRatio: 0.0,
+      zLayer: 12,
+      silhouette: 'hoodie',
+      leatherGrade: 'Heavyweight Cotton Fleece',
+    };
+  }
+  if (c.includes('shirt') || s.includes('shirt')) {
+    return {
+      shoulderAnchorRatio: 0.14,
+      scaleMultiplier: 2.25,
+      yOffsetRatio: 0.0,
+      zLayer: 12,
+      silhouette: 'shirt',
+      leatherGrade: 'Tailored Apparel',
     };
   }
 

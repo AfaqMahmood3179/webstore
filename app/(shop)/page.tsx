@@ -29,28 +29,25 @@ export const dynamic = 'force-dynamic';
 const SIGNATURE_LOOKBOOK: ShowcaseItem[] = [
   {
     id: 'lookbook-moto',
-    name: 'Classic Moto Leather Jacket',
-    slug: 'classic-moto-leather-jacket',
-    subtitle: 'Full-Grain Cowhide · Atelier Signature',
-    price: 28500,
+    name: 'Moto Leather Silhouette',
+    slug: '/category/leather-jackets',
+    subtitle: 'Full-Grain Cowhide · Bespoke Available',
     imageUrl: '/images/products/moto-jacket.jpg',
     badge: 'Moto',
   },
   {
     id: 'lookbook-cafe',
-    name: 'Atelier Cafe Racer Jacket',
-    slug: 'atelier-cafe-racer-jacket',
+    name: 'Cafe Racer Silhouette',
+    slug: '/category/leather-jackets',
     subtitle: 'Supple Calfskin · Mandarin Collar',
-    price: 29800,
     imageUrl: '/images/products/cafe-racer-jacket.jpg',
     badge: 'Cafe Racer',
   },
   {
     id: 'lookbook-bomber',
-    name: 'Nordic Shearling Bomber Jacket',
-    slug: 'nordic-shearling-bomber-jacket',
+    name: 'Flight Bomber Silhouette',
+    slug: '/category/leather-jackets',
     subtitle: 'Full-Grain Lambskin · Gunmetal Zip',
-    price: 32500,
     imageUrl: '/images/products/bomber-jacket.jpg',
     badge: 'Bomber',
   },
@@ -445,10 +442,10 @@ export default async function HomePage({
               Virtual Fitting Room
             </span>
             <h2 className="mt-3 font-serif text-2xl font-semibold text-[#F7EBE0] sm:text-3xl">
-              Preview Outerwear &amp; Bags on Your Own Photo
+              Preview Jackets, Caps, Shirts &amp; Hoodies Live
             </h2>
             <p className="mt-2 text-sm text-[#C7BCB0]">
-              Upload a portrait, position any piece in real time, and export a studio fitting snapshot before ordering.
+              Try on jackets, caps, shirts, and hoodies with your live camera or an uploaded photo before placing your order.
             </p>
           </div>
           <Link

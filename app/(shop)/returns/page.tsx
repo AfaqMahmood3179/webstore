@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { STORE_CONTACT } from '@/lib/config';
 
 export const metadata: Metadata = {
   title: 'Returns & Exchanges',
@@ -27,8 +28,8 @@ export default function ReturnsPage() {
         <p>
           <strong className="text-[#F7EBE0]">How to Start an Exchange:</strong>{' '}
           Email your order number and preferred size to{' '}
-          <a href="mailto:hello@hideandwear.com" className="text-[#E0B866] hover:underline">
-            hello@hideandwear.com
+          <a href={`mailto:${STORE_CONTACT.email}`} className="text-[#E0B866] hover:underline">
+            {STORE_CONTACT.email}
           </a>{' '}
           and our concierge team will arrange pickup or instructions.
         </p>

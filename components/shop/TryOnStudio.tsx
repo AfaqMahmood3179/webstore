@@ -21,6 +21,7 @@ import {
   getColorSwatchHex,
   getGarmentCalibration,
   getTryOnOverlayUrl,
+  isTryOnAllowedProduct,
 } from '@/lib/tryon-calibration';
 
 type TryOnMode = 'camera' | 'photo';
@@ -65,13 +66,15 @@ export function TryOnStudio({
   initialSavedPhotos?: SavedTryonPhotoView[];
   canSaveToAccount?: boolean;
 }) {
-  // Prefer jackets first in the lens carousel
+  // Only jackets, caps, shirts, and hoodies are allowed in Try-On
   const orderedProducts = useMemo(() => {
-    return [...products].sort((a, b) => {
-      const aJkt = a.category?.slug === 'leather-jackets' ? 0 : 1;
-      const bJkt = b.category?.slug === 'leather-jackets' ? 0 : 1;
-      return aJkt - bJkt;
-    });
+    return products
+      .filter(isTryOnAllowedProduct)
+      .sort((a, b) => {
+        const aJkt = a.category?.slug === 'leather-jackets' ? 0 : 1;
+        const bJkt = b.category?.slug === 'leather-jackets' ? 0 : 1;
+        return aJkt - bJkt;
+      });
   }, [products]);
 
   const initialIndex = useMemo(() => {
@@ -138,7 +141,8 @@ export function TryOnStudio({
   }, [selectedIndex, colorOptions]);
 
   const rawOverlayUrl = useMemo(() => {
-    const primary = selectedProduct?.images?.[0]?.url || '/images/products/moto-jacket.jpg';
+    const primary = selectedProduct?.images?.[0]?.url || '';
+    if (!primary) return '';
     return getTryOnOverlayUrl(primary, selectedProduct?.slug ?? '');
   }, [selectedProduct]);
 
@@ -181,6 +185,10 @@ export function TryOnStudio({
 
   // Load current garment image into ref
   useEffect(() => {
+    if (!activeOverlaySrc) {
+      garmentImgRef.current = null;
+      return;
+    }
     const img = new window.Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
@@ -779,6 +787,23 @@ export function TryOnStudio({
 
       {/* Snapchat-Style Bottom Lens Carousel */}
       <div className="rounded-3xl border border-[#CC9E4A]/20 bg-[#121215] p-4 sm:p-5">
+        {orderedProducts.length === 0 ? (
+          <div className="py-6 text-center">
+            <p className="font-serif text-lg font-semibold text-[#F7EBE0]">
+              No try-on garments available yet
+            </p>
+            <p className="mt-1 text-xs text-[#D6CFC5]">
+              Only jackets, caps, shirts, and hoodies appear in the Try-On lens once added to the store catalog.
+            </p>
+            <Link
+              href="/shop"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#CC9E4A] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] transition hover:bg-[#DFB66A]"
+            >
+              Browse Catalog
+            </Link>
+          </div>
+        ) : (
+        <>
         <div className="no-scrollbar flex items-center gap-4 overflow-x-auto pb-3">
           {orderedProducts.map((product, idx) => {
             const active = idx === selectedIndex;
@@ -895,6 +920,8 @@ export function TryOnStudio({
               </Link>
             </div>
           </div>
+        )}
+        </>
         )}
       </div>
     </div>

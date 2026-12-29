@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DEMO_CATEGORIES, DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import { DEMO_CATEGORIES } from '@/lib/demo-catalog';
 import type {
   Category,
   ProductImage,
@@ -37,10 +37,7 @@ function parseCatalog(raw: string): LocalCatalogData {
       Array.isArray(parsed.categories) && parsed.categories.length > 0
         ? parsed.categories
         : DEMO_CATEGORIES,
-    products:
-      Array.isArray(parsed.products) && parsed.products.length > 0
-        ? parsed.products
-        : DEMO_PRODUCTS,
+    products: Array.isArray(parsed.products) ? parsed.products : [],
   };
 }
 
@@ -50,13 +47,13 @@ async function ensureCatalog(): Promise<LocalCatalogData> {
       const raw = await fs.readFile(file, 'utf8');
       return parseCatalog(raw);
     } catch {
-      // Try next location or return curated studio catalog without writing on read
+      // Try next location or return empty catalog without writing on read
     }
   }
 
   return {
     categories: DEMO_CATEGORIES,
-    products: DEMO_PRODUCTS,
+    products: [],
   };
 }
 

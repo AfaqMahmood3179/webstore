@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { isSupabaseConfigured } from '@/lib/config';
-import { DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import { getLocalProducts } from '@/lib/local-catalog';
 import { InquiryForm } from '@/components/shop/InquiryForm';
 
 export const dynamic = 'force-dynamic';
@@ -30,7 +30,8 @@ export default async function InquiryPage({
       .order('name', { ascending: true });
     products = (data ?? []) as Array<{ id: string; name: string }>;
   } else {
-    products = DEMO_PRODUCTS.map((p) => ({ id: p.id, name: p.name }));
+    const localProds = await getLocalProducts();
+    products = localProds.map((p) => ({ id: p.id, name: p.name }));
   }
 
   return (

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Banknote, MapPin, ShieldCheck, Truck } from 'lucide-react';
-import { STORE_CONFIG } from '@/lib/config';
+import { STORE_CONFIG, STORE_CONTACT } from '@/lib/config';
 import { getWebsiteContentMap } from '@/lib/cms';
 
 export async function Footer() {
@@ -13,7 +13,7 @@ export async function Footer() {
     typeof footerCms?.data?.copyright === 'string' && footerCms.data.copyright
       ? footerCms.data.copyright
       : `${STORE_CONFIG.name}. All rights reserved.`;
-  const displayEmail = contactData.email || 'hello@hideandwear.com';
+  const displayEmail = contactData.email || STORE_CONTACT.email;
   const locationText =
     contactData.address || 'Leather & Apparel Industrial Zone, Sialkot, Pakistan';
 
@@ -190,14 +190,6 @@ export async function Footer() {
                   className="font-semibold text-[#E0B866] transition hover:text-[#F7EBE0]"
                 >
                   {displayEmail}
-                </a>
-              </li>
-              <li className="text-xs">
-                <a
-                  href="mailto:hello@hideandwear.com"
-                  className="text-[#D6CFC5] transition hover:text-[#F7EBE0]"
-                >
-                  hello@hideandwear.com
                 </a>
               </li>
               {contactData.phone && (

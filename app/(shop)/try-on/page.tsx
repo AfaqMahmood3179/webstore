@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { STORE_CONFIG, isSupabaseConfigured } from '@/lib/config';
-import { DEMO_PRODUCTS } from '@/lib/demo-catalog';
+import { getLocalProducts } from '@/lib/local-catalog';
+import { isTryOnAllowedProduct } from '@/lib/tryon-calibration';
 import type { ProductWithRelations } from '@/lib/supabase/types';
 import { TryOnStudio } from '@/components/shop/TryOnStudio';
 import type { SavedTryonPhotoView } from '@/app/(shop)/try-on/actions';
@@ -79,15 +80,14 @@ export default async function TryOnPage({
         }
       }
     } catch {
-      products = DEMO_PRODUCTS;
+      products = await getLocalProducts();
     }
   } else {
-    products = DEMO_PRODUCTS;
+    products = await getLocalProducts();
   }
 
-  if (products.length === 0) {
-    products = DEMO_PRODUCTS;
-  }
+  // Only jackets, caps, shirts, and hoodies are allowed in Try-On
+  products = products.filter(isTryOnAllowedProduct);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
@@ -96,11 +96,10 @@ export default async function TryOnPage({
           Spatial Try-On Studio
         </span>
         <h1 className="mt-2 font-serif text-3xl font-bold text-[#F7EBE0]">
-          Try On With Your Photo
+          Live Apparel &amp; Jacket Try-On
         </h1>
         <p className="mt-1 text-sm text-[#C7BCB0]">
-          Upload your photo, pick a jacket, apparel item, or bag, and drag or
-          resize it directly on top.
+          Try on jackets, caps, shirts, and hoodies using your live camera or an uploaded photo.
         </p>
       </div>
 

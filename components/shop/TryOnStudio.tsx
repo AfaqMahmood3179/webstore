@@ -93,8 +93,10 @@ export function TryOnStudio({
   const [yAdjust, setYAdjust] = useState(0);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>(
-    'Starting live camera lens...'
+    'Tap Enable Camera to start the live lens, or upload a photo.'
   );
+  const [cameraError, setCameraError] = useState<string | null>(null);
+  const [cameraBusy, setCameraBusy] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
   const [poseReady, setPoseReady] = useState(false);
   const [validatedSrcMap, setValidatedSrcMap] = useState<Record<string, string>>({});
@@ -271,72 +273,110 @@ export function TryOnStudio({
     }
   }, []);
 
-  // Start camera stream when in camera mode
-  useEffect(() => {
-    if (mode !== 'camera') {
+  // Explicit user-gesture camera launcher (required by iOS Safari & Android in-app browsers)
+  const startCamera = useCallback(
+    async (targetFacing: 'user' | 'environment') => {
       stopCamera();
-      return;
-    }
+      setCameraError(null);
+      setCameraBusy(true);
 
-    let cancelled = false;
-    async function start() {
+      if (typeof window !== 'undefined' && !window.isSecureContext) {
+        setCameraBusy(false);
+        setCameraError('HTTPS is required for mobile camera access.');
+        setStatusMessage(
+          'Open this site over HTTPS for live camera access, or use Photo Mode.'
+        );
+        return;
+      }
+
       if (
         typeof navigator === 'undefined' ||
         !navigator.mediaDevices ||
         !navigator.mediaDevices.getUserMedia
       ) {
-        if (!cancelled) {
-          setMode('photo');
-          setStatusMessage(
-            'Camera not supported in this browser — switched to Studio Photo Mode with manual shoulder pins.'
-          );
-        }
+        setCameraBusy(false);
+        setCameraError('Camera API unavailable in this browser.');
+        setStatusMessage(
+          'Camera is not supported here. If opened inside WhatsApp/Instagram, open in Safari or Chrome — or use Photo Mode.'
+        );
         return;
       }
 
       try {
-        setStatusMessage('Requesting camera access...');
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode,
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
-          },
-          audio: false,
-        });
-
-        if (cancelled) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
+        setStatusMessage('Requesting camera permission...');
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: targetFacing } },
+            audio: false,
+          });
+        } catch (constraintErr) {
+          const name = (constraintErr as { name?: string })?.name;
+          if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+            throw constraintErr;
+          }
+          // Fallback to unconstrained video for older phones / unusual cameras
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false,
+          });
         }
 
         streamRef.current = stream;
         if (videoRef.current) {
           videoRef.current.srcObject = stream;
+          videoRef.current.setAttribute('playsinline', 'true');
+          videoRef.current.setAttribute('webkit-playsinline', 'true');
           await videoRef.current.play().catch(() => {});
         }
         setCameraActive(true);
+        setMode('camera');
         setStatusMessage(
           'Live lens active — stand so both shoulders are visible, or drag pins in Photo Mode.'
         );
         void loadPoseTracker();
-      } catch {
-        if (!cancelled) {
-          setCameraActive(false);
-          setMode('photo');
-          setStatusMessage(
-            'Camera permission denied or unavailable — fell back to Studio Photo Mode with draggable shoulder pins.'
+      } catch (err) {
+        const name = (err as { name?: string })?.name ?? '';
+        const isInApp =
+          typeof navigator !== 'undefined' &&
+          /FBAN|FBAV|Instagram|WhatsApp|Line|MicroMessenger/i.test(
+            navigator.userAgent
           );
-        }
-      }
-    }
 
-    void start();
+        let message =
+          'Camera permission denied. Allow camera access in your browser settings, then tap Retry Camera.';
+        if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+          message = 'No camera was found on this device. Use Photo Mode instead.';
+        } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+          message =
+            'Camera is currently in use by another app. Close it and tap Retry Camera.';
+        } else if (isInApp) {
+          message =
+            'In-app browsers often block camera access. Open this page in Safari or Chrome, or upload a photo.';
+        }
+
+        setCameraActive(false);
+        setCameraError(message);
+        setStatusMessage(message);
+      } finally {
+        setCameraBusy(false);
+      }
+    },
+    [loadPoseTracker, stopCamera]
+  );
+
+  // Stop camera tracks when leaving camera mode or unmounting
+  useEffect(() => {
+    if (mode !== 'camera') {
+      stopCamera();
+    }
+  }, [mode, stopCamera]);
+
+  useEffect(() => {
     return () => {
-      cancelled = true;
       stopCamera();
     };
-  }, [mode, facingMode, loadPoseTracker, stopCamera]);
+  }, [stopCamera]);
 
   // Dispose pose landmarker on unmount
   useEffect(() => {
@@ -647,15 +687,24 @@ export function TryOnStudio({
 
   return (
     <div className="space-y-4">
-      {/* Hidden video feed used for MediaPipe tracking & canvas rendering */}
-      <video ref={videoRef} playsInline muted className="hidden" />
+      {/* Visually hidden (NOT display:none) so iOS Safari decodes video frames reliably */}
+      <video
+        ref={videoRef}
+        autoPlay
+        playsInline
+        muted
+        className="pointer-events-none fixed left-0 top-0 h-px w-px opacity-0"
+      />
 
       {/* Top Mode & Lens Controls */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="inline-flex rounded-full border border-[#CC9E4A]/25 bg-[#121215] p-1">
           <button
             type="button"
-            onClick={() => setMode('camera')}
+            onClick={() => {
+              setMode('camera');
+              void startCamera(facingMode);
+            }}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
               mode === 'camera'
                 ? 'bg-[#CC9E4A] text-[#0B0B0D]'
@@ -707,9 +756,13 @@ export function TryOnStudio({
           {mode === 'camera' && (
             <button
               type="button"
-              onClick={() =>
-                setFacingMode((f) => (f === 'user' ? 'environment' : 'user'))
-              }
+              onClick={() => {
+                const next = facingMode === 'user' ? 'environment' : 'user';
+                setFacingMode(next);
+                if (cameraActive) {
+                  void startCamera(next);
+                }
+              }}
               aria-label="Flip camera"
               className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#121215] px-3 py-1.5 text-xs font-medium text-[#F7EBE0] hover:border-[#CC9E4A]/40"
             >
@@ -743,6 +796,32 @@ export function TryOnStudio({
           ref={canvasRef}
           className="h-full w-full touch-none select-none"
         />
+
+        {/* Dedicated non-overlapping Enable/Retry Camera Bar on Stage */}
+        {mode === 'camera' && !cameraActive && (
+          <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              disabled={cameraBusy}
+              onClick={() => void startCamera(facingMode)}
+              className="inline-flex items-center gap-2 rounded-full bg-[#CC9E4A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] shadow-lg transition hover:bg-[#DFB66A] disabled:opacity-60"
+            >
+              <Camera className="h-4 w-4" />
+              {cameraBusy
+                ? 'Starting...'
+                : cameraError
+                  ? 'Retry Camera'
+                  : 'Enable Camera'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('photo')}
+              className="rounded-full border border-white/25 bg-[#0B0B0D]/90 px-4 py-2.5 text-xs font-semibold text-[#F7EBE0] backdrop-blur-md transition hover:border-[#CC9E4A]"
+            >
+              Use Photo Mode
+            </button>
+          </div>
+        )}
 
         {/* Snap Photo Floating Action */}
         <div className="absolute right-4 top-4 flex items-center gap-2">

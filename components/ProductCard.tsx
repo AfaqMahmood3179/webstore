@@ -58,7 +58,7 @@ export function ProductCard({ product }: { product: ProductWithRelations }) {
 
           <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
             {product.product_type === 'customizable' && (
-              <span className="rounded-full border border-[#CC9E4A]/40 bg-[#0A1D4B]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#CC9E4A]">
+              <span className="rounded-full border border-[#CC9E4A]/40 bg-[#0B0B0D]/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#CC9E4A]">
                 Custom OEM
               </span>
             )}

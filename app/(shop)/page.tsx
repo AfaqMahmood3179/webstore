@@ -160,7 +160,7 @@ export default async function HomePage({
       <section className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-12">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="space-y-7 lg:col-span-6">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#CC9E4A]/30 bg-[#0A1D4B]/70 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#CC9E4A]">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#CC9E4A]/30 bg-[#18181C]/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#CC9E4A]">
               <Move3d className="h-3.5 w-3.5" />
               {heroCms?.subtitle || 'Hide & Wear Atelier'}
             </div>
@@ -190,7 +190,7 @@ export default async function HomePage({
               </Link>
               <Link
                 href={heroData.secondaryCtaHref || '/inquiry'}
-                className="inline-flex items-center gap-2 rounded-full border border-[#CC9E4A]/35 bg-[#0A1D4B]/70 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7EBE0] transition hover:border-[#CC9E4A] hover:bg-[#0A1D4B]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#CC9E4A]/35 bg-[#18181C]/90 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7EBE0] transition hover:border-[#CC9E4A] hover:bg-[#1F1F24]"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#CC9E4A]" />
                 {heroData.secondaryCtaLabel || 'Bespoke & B2B'}
@@ -347,7 +347,7 @@ export default async function HomePage({
                 <Link
                   key={cat.id}
                   href={`/category/${cat.slug}`}
-                  className="flex shrink-0 items-center justify-between gap-2 rounded-full border border-[#CC9E4A]/30 bg-[#0A1D4B]/65 px-4 py-2.5 text-xs font-semibold text-[#F7EBE0] transition hover:border-[#CC9E4A] hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
+                  className="flex shrink-0 items-center justify-between gap-2 rounded-full border border-[#CC9E4A]/30 bg-[#18181C]/90 px-4 py-2.5 text-xs font-semibold text-[#F7EBE0] transition hover:border-[#CC9E4A] hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
                 >
                   <span>{cat.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -360,7 +360,7 @@ export default async function HomePage({
 
       {/* B2B Wholesale & Tannery Standards */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl border border-[#CC9E4A]/25 bg-gradient-to-br from-[#0A1D4B]/55 via-[#121215] to-[#0B0B0D] p-7 sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#CC9E4A]/25 bg-gradient-to-br from-[#18181C] via-[#121215] to-[#0B0B0D] p-7 sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#CC9E4A]">
@@ -437,7 +437,7 @@ export default async function HomePage({
       <section className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-[#CC9E4A]/20 bg-[#121215] p-7 sm:p-10 md:flex-row md:items-center">
           <div className="max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CC9E4A]/35 bg-[#0A1D4B]/70 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CC9E4A]/35 bg-[#18181C]/90 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CC9E4A]">
               <Sparkles className="h-3 w-3" />
               Virtual Fitting Room
             </span>

@@ -73,7 +73,7 @@ export async function Navbar() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/try-on"
-            className="hidden items-center gap-1.5 rounded-full border border-[#CC9E4A]/35 bg-[#0A1D4B]/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D] sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-[#CC9E4A]/35 bg-[#18181C]/90 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D] sm:inline-flex"
           >
             <Sparkles className="h-3 w-3" />
             Try On

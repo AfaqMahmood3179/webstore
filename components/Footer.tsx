@@ -54,7 +54,7 @@ export async function Footer() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full border border-[#CC9E4A]/25 bg-[#0A1D4B]/50 px-3 py-1 text-[11px] font-medium text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
+                    className="rounded-full border border-[#CC9E4A]/25 bg-[#18181C]/90 px-3 py-1 text-[11px] font-medium text-[#CC9E4A] transition hover:bg-[#CC9E4A] hover:text-[#0B0B0D]"
                   >
                     {s.label}
                   </a>

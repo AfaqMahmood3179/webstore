@@ -97,7 +97,7 @@ export function Product3DShowcase({
       {/* Subtle Navy & Gold Atelier Lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-[#0A1D4B]/55 blur-3xl"
+        className="pointer-events-none absolute -left-20 -top-20 h-60 w-60 rounded-full bg-[#CC9E4A]/[0.06] blur-3xl"
       />
       <div
         aria-hidden="true"
@@ -106,7 +106,7 @@ export function Product3DShowcase({
 
       {/* Top Controls */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1 rounded-full border border-[#CC9E4A]/25 bg-[#0A1D4B]/60 p-1">
+        <div className="inline-flex items-center gap-1 rounded-full border border-[#CC9E4A]/25 bg-[#18181C]/90 p-1">
           <button
             type="button"
             onClick={() => setViewMode('hero-glass')}
@@ -166,7 +166,7 @@ export function Product3DShowcase({
             </button>
           </div>
         ) : (
-          <span className="rounded-full border border-[#CC9E4A]/25 bg-[#0A1D4B]/60 px-3 py-1 text-[11px] font-semibold text-[#CC9E4A]">
+          <span className="rounded-full border border-[#CC9E4A]/25 bg-[#18181C]/90 px-3 py-1 text-[11px] font-semibold text-[#CC9E4A]">
             {activeIndex + 1} / {items.length}
           </span>
         )}

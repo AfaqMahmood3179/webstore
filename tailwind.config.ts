@@ -11,7 +11,6 @@ const config: Config = {
       colors: {
         brand: {
           obsidian: '#0B0B0D',
-          navy: '#0A1D4B',
           gold: '#CC9E4A',
           ivory: '#F7EBE0',
           surface: '#121215',

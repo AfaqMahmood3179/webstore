@@ -29,7 +29,7 @@
   }
 
   .glass-pill {
-    @apply rounded-full border border-[#CC9E4A]/25 bg-[#0A1D4B]/70 backdrop-blur-md;
+    @apply rounded-full border border-[#CC9E4A]/25 bg-[#18181C]/90 backdrop-blur-md;
     box-shadow: inset 0 1px 0 rgba(247, 235, 224, 0.08);
   }
 
@@ -40,9 +40,9 @@
   .spatial-canvas-bg {
     background-color: #0b0b0d;
     background-image:
-      radial-gradient(circle at 16% 10%, rgba(10, 29, 75, 0.36), transparent 44%),
-      radial-gradient(circle at 86% 14%, rgba(204, 158, 74, 0.08), transparent 40%),
-      radial-gradient(circle at 50% 90%, rgba(10, 29, 75, 0.22), transparent 50%);
+      radial-gradient(circle at 18% 10%, rgba(204, 158, 74, 0.06), transparent 44%),
+      radial-gradient(circle at 84% 16%, rgba(255, 255, 255, 0.025), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(204, 158, 74, 0.03), transparent 50%);
   }
 }
 

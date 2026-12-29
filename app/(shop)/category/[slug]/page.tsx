@@ -27,21 +27,34 @@ export async function generateMetadata({
       : { title: 'Category Not Found' };
   }
 
-  const supabase = await createClient();
-  const { data: category } = await supabase
-    .from('categories')
-    .select('name')
-    .eq('slug', slug)
-    .eq('is_active', true)
-    .single();
+  try {
+    const supabase = await createClient();
+    const { data: category } = await supabase
+      .from('categories')
+      .select('name')
+      .eq('slug', slug)
+      .eq('is_active', true)
+      .single();
 
-  if (!category) {
+    if (category) {
+      return {
+        title: category.name,
+        description: `Shop ${category.name} crafted with quality materials and Cash on Delivery.`,
+      };
+    }
+  } catch {
+    // Fall through to local catalog
+  }
+
+  const localCats = await getLocalCategories();
+  const localCat = localCats.find((c) => c.slug === slug);
+  if (!localCat) {
     return { title: 'Category Not Found' };
   }
 
   return {
-    title: category.name,
-    description: `Shop ${category.name} crafted with quality materials and Cash on Delivery.`,
+    title: localCat.name,
+    description: `Shop ${localCat.name} crafted with quality materials and Cash on Delivery.`,
   };
 }
 
@@ -72,49 +85,69 @@ export default async function CategoryPage({
       sort,
     });
   } else {
-    const supabase = await createClient();
+    try {
+      const supabase = await createClient();
 
-    const { data: categoryData } = await supabase
-      .from('categories')
-      .select('*')
-      .eq('slug', slug)
-      .eq('is_active', true)
-      .single();
+      const { data: categoryData } = await supabase
+        .from('categories')
+        .select('*')
+        .eq('slug', slug)
+        .eq('is_active', true)
+        .single();
 
-    category = categoryData as Category | null;
+      category = (categoryData as Category | null) ?? null;
+
+      if (category) {
+        let query = supabase
+          .from('products')
+          .select(
+            `
+            *,
+            category:categories(*),
+            images:product_images(*),
+            variants:product_variants(*)
+          `
+          )
+          .eq('category_id', category.id)
+          .eq('is_active', true);
+
+        if (minPrice !== null && Number.isFinite(minPrice)) {
+          query = query.gte('base_price', minPrice);
+        }
+        if (maxPrice !== null && Number.isFinite(maxPrice)) {
+          query = query.lte('base_price', maxPrice);
+        }
+
+        if (sort === 'price_asc') {
+          query = query.order('base_price', { ascending: true });
+        } else if (sort === 'price_desc') {
+          query = query.order('base_price', { ascending: false });
+        } else {
+          query = query.order('created_at', { ascending: false });
+        }
+
+        const { data: productsData } = await query;
+        products = (productsData ?? []) as ProductWithRelations[];
+      }
+    } catch {
+      category = null;
+      products = [];
+    }
+
     if (!category) {
-      notFound();
+      const localCats = await getLocalCategories();
+      category = localCats.find((c) => c.slug === slug) ?? null;
+      if (!category) notFound();
     }
 
-    let query = supabase
-      .from('products')
-      .select(
-        `
-        *,
-        category:categories(*),
-        images:product_images(*)
-      `
-      )
-      .eq('category_id', category.id)
-      .eq('is_active', true);
-
-    if (minPrice !== null && Number.isFinite(minPrice)) {
-      query = query.gte('base_price', minPrice);
+    if (products.length === 0) {
+      products = await getLocalProducts({
+        categorySlug: slug,
+        minPrice,
+        maxPrice,
+        sort,
+      });
     }
-    if (maxPrice !== null && Number.isFinite(maxPrice)) {
-      query = query.lte('base_price', maxPrice);
-    }
-
-    if (sort === 'price_asc') {
-      query = query.order('base_price', { ascending: true });
-    } else if (sort === 'price_desc') {
-      query = query.order('base_price', { ascending: false });
-    } else {
-      query = query.order('created_at', { ascending: false });
-    }
-
-    const { data: productsData } = await query;
-    products = (productsData ?? []) as ProductWithRelations[];
   }
 
   return (

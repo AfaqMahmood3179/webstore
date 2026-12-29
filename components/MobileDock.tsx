@@ -21,17 +21,17 @@ export function MobileDock() {
     : 0;
 
   const navItems = [
-    { href: '/', label: 'Home', icon: Home },
-    { href: '/shop', label: 'Shop', icon: Store },
-    { href: '/try-on', label: 'Try On', icon: Sparkles },
-    { href: '/account', label: 'Account', icon: User },
+    { href: '/', label: 'Home', ariaLabel: 'Home page', icon: Home },
+    { href: '/shop', label: 'Shop', ariaLabel: 'Browse shop catalog', icon: Store },
+    { href: '/try-on', label: 'Try On', ariaLabel: 'Open live jacket try-on', icon: Sparkles },
+    { href: '/account', label: 'Account', ariaLabel: 'My account and orders', icon: User },
   ];
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 md:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-3 z-40 flex justify-center px-3 md:hidden">
       <nav
         aria-label="Mobile navigation dock"
-        className="glass-panel pointer-events-auto flex items-center gap-1 rounded-full px-2 py-1.5"
+        className="pointer-events-auto flex w-full max-w-sm items-center justify-around gap-1 rounded-2xl border border-[#CC9E4A]/25 bg-[#0B0B0D]/95 px-2 py-2 shadow-2xl backdrop-blur-xl"
       >
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -44,14 +44,15 @@ export function MobileDock() {
             <Link
               key={item.href}
               href={item.href}
-              className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition ${
+              aria-label={item.ariaLabel}
+              className={`flex flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[10px] font-semibold transition ${
                 active
-                  ? 'bg-[#CC9E4A] text-white'
-                  : 'text-[#C7BCB0] hover:bg-[#18181C] hover:text-[#F7EBE0]'
+                  ? 'bg-[#CC9E4A] text-[#0B0B0D]'
+                  : 'text-[#D6CFC5] hover:bg-[#18181C] hover:text-[#F7EBE0]'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {active && <span>{item.label}</span>}
+              <Icon className="h-4 w-4" aria-hidden="true" />
+              <span>{item.label}</span>
             </Link>
           );
         })}
@@ -59,15 +60,18 @@ export function MobileDock() {
         <button
           type="button"
           onClick={openDrawer}
-          aria-label="Open bag"
-          className="relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold text-[#C7BCB0] transition hover:bg-[#18181C] hover:text-[#F7EBE0]"
+          aria-label={`Open shopping bag (${cartCount} items)`}
+          className="relative flex flex-1 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[10px] font-semibold text-[#D6CFC5] transition hover:bg-[#18181C] hover:text-[#F7EBE0]"
         >
-          <ShoppingBag className="h-4 w-4 text-[#CC9E4A]" />
-          {cartCount > 0 && (
-            <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#CC9E4A] px-1 text-[10px] font-bold text-white">
-              {cartCount}
-            </span>
-          )}
+          <span className="relative">
+            <ShoppingBag className="h-4 w-4 text-[#E0B866]" aria-hidden="true" />
+            {cartCount > 0 && (
+              <span className="absolute -right-2.5 -top-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#CC9E4A] px-1 text-[9px] font-bold text-[#0B0B0D]">
+                {cartCount}
+              </span>
+            )}
+          </span>
+          <span>Bag</span>
         </button>
       </nav>
     </div>

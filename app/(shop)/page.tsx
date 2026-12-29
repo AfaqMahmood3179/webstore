@@ -29,25 +29,28 @@ export const dynamic = 'force-dynamic';
 const SIGNATURE_LOOKBOOK: ShowcaseItem[] = [
   {
     id: 'lookbook-moto',
-    name: 'Heritage Moto Jacket',
-    slug: '/category/leather-jackets',
+    name: 'Classic Moto Leather Jacket',
+    slug: 'classic-moto-leather-jacket',
     subtitle: 'Full-Grain Cowhide · Atelier Signature',
+    price: 28500,
     imageUrl: '/images/products/moto-jacket.jpg',
     badge: 'Moto',
   },
   {
     id: 'lookbook-cafe',
-    name: 'Atelier Cafe Racer',
-    slug: '/category/leather-jackets',
+    name: 'Atelier Cafe Racer Jacket',
+    slug: 'atelier-cafe-racer-jacket',
     subtitle: 'Supple Calfskin · Mandarin Collar',
+    price: 29800,
     imageUrl: '/images/products/cafe-racer-jacket.jpg',
     badge: 'Cafe Racer',
   },
   {
     id: 'lookbook-bomber',
-    name: 'Shearling Flight Bomber',
-    slug: '/category/leather-jackets',
+    name: 'Nordic Shearling Bomber Jacket',
+    slug: 'nordic-shearling-bomber-jacket',
     subtitle: 'Full-Grain Lambskin · Gunmetal Zip',
+    price: 32500,
     imageUrl: '/images/products/bomber-jacket.jpg',
     badge: 'Bomber',
   },
@@ -342,7 +345,7 @@ export default async function HomePage({
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C7BCB0]">
               Bespoke &amp; Private Label Lines
             </p>
-            <div className="mt-3 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
+            <div className="no-scrollbar mt-3 flex gap-2.5 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible">
               {customCategories.map((cat) => (
                 <Link
                   key={cat.id}

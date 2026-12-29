@@ -41,48 +41,63 @@ export default async function ShopPage({
   let categories: Category[] = [];
 
   if (configured) {
-    const supabase = await createClient();
+    try {
+      const supabase = await createClient();
 
-    let query = supabase
-      .from('products')
-      .select(
+      let query = supabase
+        .from('products')
+        .select(
+          `
+          *,
+          category:categories(*),
+          images:product_images(*),
+          variants:product_variants(*)
         `
-        *,
-        category:categories(*),
-        images:product_images(*)
-      `
-      )
-      .eq('is_active', true);
+        )
+        .eq('is_active', true);
 
-    if (minPrice !== null && Number.isFinite(minPrice)) {
-      query = query.gte('base_price', minPrice);
-    }
-    if (maxPrice !== null && Number.isFinite(maxPrice)) {
-      query = query.lte('base_price', maxPrice);
-    }
-    if (productType) {
-      query = query.eq('product_type', productType);
+      if (minPrice !== null && Number.isFinite(minPrice)) {
+        query = query.gte('base_price', minPrice);
+      }
+      if (maxPrice !== null && Number.isFinite(maxPrice)) {
+        query = query.lte('base_price', maxPrice);
+      }
+      if (productType) {
+        query = query.eq('product_type', productType);
+      }
+
+      if (sort === 'price_asc') {
+        query = query.order('base_price', { ascending: true });
+      } else if (sort === 'price_desc') {
+        query = query.order('base_price', { ascending: false });
+      } else {
+        query = query.order('created_at', { ascending: false });
+      }
+
+      const [{ data: productsData }, { data: categoriesData }] = await Promise.all([
+        query,
+        supabase
+          .from('categories')
+          .select('*')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true }),
+      ]);
+
+      products = (productsData ?? []) as ProductWithRelations[];
+      categories = (categoriesData ?? []) as Category[];
+    } catch {
+      [categories, products] = await Promise.all([
+        getLocalCategories(),
+        getLocalProducts({ minPrice, maxPrice, productType, sort }),
+      ]);
     }
 
-    if (sort === 'price_asc') {
-      query = query.order('base_price', { ascending: true });
-    } else if (sort === 'price_desc') {
-      query = query.order('base_price', { ascending: false });
-    } else {
-      query = query.order('created_at', { ascending: false });
+    if (products.length === 0) {
+      [categories, products] = await Promise.all([
+        categories.length > 0 ? Promise.resolve(categories) : getLocalCategories(),
+        getLocalProducts({ minPrice, maxPrice, productType, sort }),
+      ]);
     }
-
-    const [{ data: productsData }, { data: categoriesData }] = await Promise.all([
-      query,
-      supabase
-        .from('categories')
-        .select('*')
-        .eq('is_active', true)
-        .order('sort_order', { ascending: true }),
-    ]);
-
-    products = (productsData ?? []) as ProductWithRelations[];
-    categories = (categoriesData ?? []) as Category[];
   } else {
     [categories, products] = await Promise.all([
       getLocalCategories(),
@@ -112,7 +127,7 @@ export default async function ShopPage({
       </div>
 
       {/* Category pills */}
-      <div className="mt-5 flex gap-2 overflow-x-auto pb-2">
+      <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto pb-2">
         <Link
           href="/shop"
           className="shrink-0 rounded-full bg-brand-cognac px-4 py-1.5 text-xs font-semibold text-white"

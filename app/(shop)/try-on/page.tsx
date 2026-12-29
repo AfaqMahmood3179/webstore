@@ -27,56 +27,65 @@ export default async function TryOnPage({
   let canSaveToAccount = false;
 
   if (configured) {
-    const supabase = await createClient();
-    const [
-      { data: productsData },
-      {
-        data: { user },
-      },
-    ] = await Promise.all([
-      supabase
-        .from('products')
-        .select(
+    try {
+      const supabase = await createClient();
+      const [
+        { data: productsData },
+        {
+          data: { user },
+        },
+      ] = await Promise.all([
+        supabase
+          .from('products')
+          .select(
+            `
+            *,
+            category:categories(*),
+            images:product_images(*),
+            variants:product_variants(*)
           `
-          *,
-          category:categories(*),
-          images:product_images(*)
-        `
-        )
-        .eq('is_active', true)
-        .order('created_at', { ascending: false }),
-      supabase.auth.getUser(),
-    ]);
+          )
+          .eq('is_active', true)
+          .order('created_at', { ascending: false }),
+        supabase.auth.getUser(),
+      ]);
 
-    products = (productsData ?? []) as ProductWithRelations[];
+      products = (productsData ?? []) as ProductWithRelations[];
 
-    if (user) {
-      canSaveToAccount = true;
-      const { data: photoRows } = await supabase
-        .from('tryon_photos')
-        .select('id, file_path, created_at')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .limit(8);
+      if (user) {
+        canSaveToAccount = true;
+        const { data: photoRows } = await supabase
+          .from('tryon_photos')
+          .select('id, file_path, created_at')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(8);
 
-      if (photoRows && photoRows.length > 0) {
-        const withUrls = await Promise.all(
-          photoRows.map(async (row) => {
-            const { data: signed } = await supabase.storage
-              .from(STORE_CONFIG.userUploadsBucket)
-              .createSignedUrl(row.file_path, 3600);
-            return {
-              id: row.id,
-              file_path: row.file_path,
-              signedUrl: signed?.signedUrl ?? '',
-              created_at: row.created_at,
-            };
-          })
-        );
-        savedPhotos = withUrls.filter((p) => p.signedUrl);
+        if (photoRows && photoRows.length > 0) {
+          const withUrls = await Promise.all(
+            photoRows.map(async (row) => {
+              const { data: signed } = await supabase.storage
+                .from(STORE_CONFIG.userUploadsBucket)
+                .createSignedUrl(row.file_path, 3600);
+              return {
+                id: row.id,
+                file_path: row.file_path,
+                signedUrl: signed?.signedUrl ?? '',
+                created_at: row.created_at,
+              };
+            })
+          );
+          savedPhotos = withUrls.filter((p) => p.signedUrl);
+        }
       }
+    } catch {
+      products = DEMO_PRODUCTS;
     }
   } else {
+    products = DEMO_PRODUCTS;
+  }
+
+  if (products.length === 0) {
     products = DEMO_PRODUCTS;
   }
 

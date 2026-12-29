@@ -23,22 +23,35 @@ export async function generateMetadata({
       : { title: 'Product Not Found' };
   }
 
-  const supabase = await createClient();
-  const { data: product } = await supabase
-    .from('products')
-    .select('name, description')
-    .eq('slug', slug)
-    .eq('is_active', true)
-    .single();
+  try {
+    const supabase = await createClient();
+    const { data: product } = await supabase
+      .from('products')
+      .select('name, description')
+      .eq('slug', slug)
+      .eq('is_active', true)
+      .single();
 
-  if (!product) {
+    if (product) {
+      return {
+        title: product.name,
+        description:
+          product.description || `Order ${product.name} with Cash on Delivery.`,
+      };
+    }
+  } catch {
+    // Fall through to local catalog
+  }
+
+  const localProd = await getLocalProductBySlug(slug);
+  if (!localProd) {
     return { title: 'Product Not Found' };
   }
 
   return {
-    title: product.name,
+    title: localProd.name,
     description:
-      product.description || `Order ${product.name} with Cash on Delivery.`,
+      localProd.description || `Order ${localProd.name} with Cash on Delivery.`,
   };
 }
 
@@ -53,23 +66,31 @@ export default async function ProductPage({
   if (!isSupabaseConfigured()) {
     product = await getLocalProductBySlug(slug);
   } else {
-    const supabase = await createClient();
+    try {
+      const supabase = await createClient();
 
-    const { data } = await supabase
-      .from('products')
-      .select(
+      const { data } = await supabase
+        .from('products')
+        .select(
+          `
+          *,
+          category:categories(*),
+          images:product_images(*),
+          variants:product_variants(*)
         `
-        *,
-        category:categories(*),
-        images:product_images(*),
-        variants:product_variants(*)
-      `
-      )
-      .eq('slug', slug)
-      .eq('is_active', true)
-      .single();
+        )
+        .eq('slug', slug)
+        .eq('is_active', true)
+        .single();
 
-    product = data as ProductWithRelations | null;
+      product = (data as ProductWithRelations | null) ?? null;
+    } catch {
+      product = null;
+    }
+
+    if (!product) {
+      product = await getLocalProductBySlug(slug);
+    }
   }
 
   if (!product) {

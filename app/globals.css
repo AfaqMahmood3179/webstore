@@ -34,7 +34,7 @@
   }
 
   .glass-input {
-    @apply w-full rounded-xl border border-white/[0.12] bg-[#121215]/95 px-3.5 py-2.5 text-sm text-[#F7EBE0] placeholder:text-[#C7BCB0]/70 backdrop-blur-md focus:border-[#CC9E4A] focus:bg-[#18181C] focus:outline-none focus:ring-1 focus:ring-[#CC9E4A];
+    @apply w-full rounded-xl border border-white/[0.14] bg-[#121215]/95 px-3.5 py-2.5 text-sm text-[#F7EBE0] placeholder:text-[#C7BCB0] backdrop-blur-md focus:border-[#E0B866] focus:bg-[#18181C] focus:outline-none focus:ring-1 focus:ring-[#E0B866];
   }
 
   .spatial-canvas-bg {
@@ -48,4 +48,12 @@
 
 .preserve-3d {
   transform-style: preserve-3d;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

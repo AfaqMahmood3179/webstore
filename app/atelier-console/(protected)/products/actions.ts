@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { assertProductAdminAction } from '@/lib/auth/admin';
 import { STORE_CONFIG } from '@/lib/config';
 import {
+  addLocalProductImageUrl,
   addLocalVariant,
   createLocalProduct,
   deleteLocalProduct,
@@ -15,6 +16,7 @@ import {
   updateLocalProduct,
   updateLocalVariant,
 } from '@/lib/local-catalog';
+import { ALLOWED_SAMPLE_URLS } from '@/lib/sample-media';
 import { createClient } from '@/lib/supabase/server';
 import { productSchema, toSlug, variantSchema } from '@/lib/validators/catalog';
 
@@ -112,6 +114,9 @@ export async function createProductAction(
   const imageFiles = formData
     .getAll('images')
     .filter((f): f is File => f instanceof File && f.size > 0);
+  const sampleUrl = String(formData.get('sample_image_url') ?? '').trim();
+  const validSampleUrl =
+    sampleUrl && ALLOWED_SAMPLE_URLS.has(sampleUrl) ? sampleUrl : null;
 
   let createdProductId: string;
 
@@ -130,8 +135,13 @@ export async function createProductAction(
     }
     createdProductId = res.id;
 
+    let nextOrder = 0;
+    if (validSampleUrl) {
+      await addLocalProductImageUrl(createdProductId, validSampleUrl, nextOrder++);
+    }
+
     if (imageFiles.length > 0) {
-      const imgErr = await saveLocalProductImages(createdProductId, imageFiles, 0);
+      const imgErr = await saveLocalProductImages(createdProductId, imageFiles, nextOrder);
       if (imgErr) {
         return { error: `Product created, but image upload failed: ${imgErr}` };
       }
@@ -156,12 +166,21 @@ export async function createProductAction(
     }
     createdProductId = product.id;
 
+    let nextOrder = 0;
+    if (validSampleUrl) {
+      await auth.supabase.from('product_images').insert({
+        product_id: createdProductId,
+        url: validSampleUrl,
+        sort_order: nextOrder++,
+      });
+    }
+
     if (imageFiles.length > 0) {
       const imgErr = await uploadProductImages(
         auth.supabase,
         createdProductId,
         imageFiles,
-        0
+        nextOrder
       );
       if (imgErr) {
         return { error: `Product created, but image upload failed: ${imgErr}` };
@@ -318,6 +337,33 @@ export async function uploadImagesAction(
   revalidatePath('/');
   revalidatePath('/shop');
   return { success: `Uploaded ${files.length} image(s).` };
+}
+
+export async function attachSampleImageAction(formData: FormData) {
+  const auth = await assertProductAdminAction();
+  if ('error' in auth) return;
+
+  const productId = String(formData.get('productId') ?? '');
+  const sampleUrl = String(formData.get('sampleUrl') ?? '').trim();
+  const currentCount = Number(formData.get('currentCount') ?? 0);
+
+  if (!productId || !ALLOWED_SAMPLE_URLS.has(sampleUrl)) return;
+
+  const sortOrder = Number.isFinite(currentCount) ? currentCount : 0;
+
+  if (!auth.supabase) {
+    await addLocalProductImageUrl(productId, sampleUrl, sortOrder);
+  } else {
+    await auth.supabase.from('product_images').insert({
+      product_id: productId,
+      url: sampleUrl,
+      sort_order: sortOrder,
+    });
+  }
+
+  revalidatePath(`/atelier-console/products/${productId}`);
+  revalidatePath('/');
+  revalidatePath('/shop');
 }
 
 export async function deleteProductImageAction(formData: FormData) {

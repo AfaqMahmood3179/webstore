@@ -299,6 +299,32 @@ export async function saveLocalProductImages(
   return null;
 }
 
+export async function addLocalProductImageUrl(
+  productId: string,
+  url: string,
+  startingSortOrder: number
+): Promise<string | null> {
+  const data = await ensureCatalog();
+  const product = data.products.find((p) => p.id === productId);
+  if (!product) return 'Product not found.';
+
+  const images = [...(product.images ?? [])];
+  if (images.some((img) => img.url === url)) {
+    return null;
+  }
+
+  images.push({
+    id: `img-${randomUUID()}`,
+    product_id: productId,
+    url,
+    sort_order: startingSortOrder,
+  });
+
+  product.images = images;
+  await writeCatalog(data);
+  return null;
+}
+
 export async function deleteLocalProductImage(
   productId: string,
   imageId: string

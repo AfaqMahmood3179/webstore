@@ -231,8 +231,8 @@ export const RACK_COLLECTIONS: RackCollectionItem[] = [
       'Branded presentation boxes',
     ],
     colorNote: 'Tonal and pull-up leather finishes available.',
-    imageUrl: '/images/rack/leather-wallet.svg',
-    imageAlt: 'Dark cognac brown full-grain leather bifold wallet',
+    imageUrl: '/images/rack/leather-wallet.png',
+    imageAlt: 'Espresso brown full-grain leather bifold wallet',
     hangerStyle: 'display',
     hangDropPx: 54,
     widthFactor: 0.72,
@@ -261,12 +261,12 @@ export const RACK_COLLECTIONS: RackCollectionItem[] = [
       'Retail hangcards & gift boxes',
     ],
     colorNote: 'Finished to match outerwear, bags, or footwear lines.',
-    imageUrl: '/images/rack/leather-belt.png',
-    imageAlt: 'Dark brown full-grain leather belt with brushed brass buckle',
+    imageUrl: '/images/rack/leather-belt-hanging.png',
+    imageAlt: 'Dark brown full-grain leather belt with brushed brass buckle hanging vertically',
     hangerStyle: 'accessory',
-    hangDropPx: 14,
-    widthFactor: 0.56,
-    heightFactor: 1.08,
+    hangDropPx: -6,
+    widthFactor: 0.42,
+    heightFactor: 1.15,
     tryOnEligible: false,
     finishOptions: [
       { label: 'Dark Chestnut', hex: '#4A2E1A' },
@@ -307,10 +307,10 @@ export const RACK_COLLECTIONS: RackCollectionItem[] = [
 /** Extra curated jacket silhouettes used inside the Hero preview & Lookbook */
 export const HERO_RACK_JACKETS = [
   {
-    id: 'hero-cafe-racer',
-    name: 'Cafe Racer',
-    imageUrl: '/images/rack/cafe-racer-jacket.png',
-    alt: 'Espresso-black cafe racer leather jacket cutout',
+    id: 'hero-suede-racer',
+    name: 'Suede & Leather Racer',
+    imageUrl: '/images/rack/suede-racer-jacket.png',
+    alt: 'Brown suede and black leather cafe racer jacket cutout',
     categorySlug: 'leather-jackets',
   },
   {
@@ -321,10 +321,10 @@ export const HERO_RACK_JACKETS = [
     categorySlug: 'leather-jackets',
   },
   {
-    id: 'hero-bomber',
+    id: 'hero-croc-bomber',
     name: 'Shearling Bomber',
-    imageUrl: '/images/rack/bomber-jacket.png',
-    alt: 'Slate-black leather bomber jacket cutout',
+    imageUrl: '/images/rack/shearling-croc-bomber.png',
+    alt: 'Oxblood croc-embossed shearling leather bomber jacket cutout',
     categorySlug: 'leather-jackets',
   },
 ];

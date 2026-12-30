@@ -403,22 +403,22 @@ export default async function HomePage({
           </div>
 
           <div className="grid grid-cols-2 gap-5 lg:col-span-6">
-            <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-sm border border-[#141210]/10 bg-[#EAE1D4] p-6">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[#141210]/15 bg-[#11100E]">
               <Image
-                src="/images/rack/cafe-racer-jacket.png"
-                alt="Espresso-black calfskin cafe racer leather jacket craftsmanship"
+                src="/images/samples/brown-leather-jacket-dark.jpg"
+                alt="Dark brown full-grain leather jacket studio craftsmanship detail"
                 fill
                 sizes="(max-width: 1024px) 45vw, 25vw"
-                className="object-contain p-5 drop-shadow-[0_24px_30px_rgba(20,18,16,0.28)]"
+                className="object-cover"
               />
             </div>
-            <div className="relative mt-8 flex aspect-[4/5] items-center justify-center overflow-hidden rounded-sm border border-[#141210]/10 bg-[#EAE1D4] p-6">
+            <div className="relative mt-8 aspect-[4/5] overflow-hidden rounded-sm border border-[#141210]/15 bg-[#11100E]">
               <Image
-                src="/images/rack/womens-handbag.png"
-                alt="Structured pebbled leather handbag craftsmanship"
+                src="/images/samples/paneled-moto-jacket-dark.jpg"
+                alt="Brown and black paneled leather moto jacket craftsmanship detail"
                 fill
                 sizes="(max-width: 1024px) 45vw, 25vw"
-                className="object-contain p-5 drop-shadow-[0_24px_30px_rgba(20,18,16,0.24)]"
+                className="object-cover"
               />
             </div>
           </div>

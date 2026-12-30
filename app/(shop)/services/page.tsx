@@ -59,7 +59,7 @@ export default async function ServicesPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/rfq"
-            className="rounded-full bg-brand-cognac px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-amber"
+            className="rounded-sm bg-[#CC9E4A] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] hover:bg-[#DFB66A]"
           >
             Submit RFQ
           </Link>

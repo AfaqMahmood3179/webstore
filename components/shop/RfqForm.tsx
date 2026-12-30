@@ -12,11 +12,13 @@ export function RfqForm({
   defaultName,
   defaultPhone,
   defaultEmail,
+  defaultCategoryId,
 }: {
   categories: Array<{ id: string; name: string }>;
   defaultName?: string;
   defaultPhone?: string;
   defaultEmail?: string;
+  defaultCategoryId?: string;
   initialDesign?: Record<string, string>;
 }) {
   const [state, formAction, pending] = useActionState(
@@ -111,8 +113,8 @@ export function RfqForm({
           <select
             name="category_id"
             required
-            defaultValue={categories[0]?.id ?? ''}
-            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
+            defaultValue={defaultCategoryId || categories[0]?.id || ''}
+            className="glass-input mt-1 [&>option]:bg-[#18181C] [&>option]:text-[#F7EBE0]"
           >
             {categories.map((cat) => (
               <option key={cat.id} value={cat.id}>
@@ -230,7 +232,7 @@ export function RfqForm({
             name="reference_images"
             multiple
             accept="image/jpeg,image/png,image/webp,application/pdf"
-            className="mt-1 block w-full text-xs text-[#C7BCB0] file:mr-3 file:rounded-full file:border-0 file:bg-brand-cognac file:px-3.5 file:py-2 file:text-xs file:font-semibold file:text-white"
+            className="mt-1 block w-full text-xs text-[#C7BCB0] file:mr-3 file:rounded-sm file:border-0 file:bg-[#CC9E4A] file:px-3.5 file:py-2 file:text-xs file:font-bold file:uppercase file:tracking-wider file:text-[#0B0B0D]"
           />
         </div>
         <div>
@@ -249,7 +251,7 @@ export function RfqForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center gap-2 rounded-full bg-brand-cognac px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.35)] transition hover:bg-brand-amber disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-sm bg-[#CC9E4A] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0B0B0D] transition hover:bg-[#DFB66A] disabled:opacity-60"
       >
         <FileText className="h-4 w-4" />
         {pending ? 'Submitting RFQ...' : 'Submit RFQ'}

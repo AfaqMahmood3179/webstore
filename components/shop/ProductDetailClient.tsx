@@ -219,7 +219,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
                     }}
                     className={`rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                       active
-                        ? 'border-brand-cognac bg-brand-cognac text-white shadow-[0_8px_20px_rgba(217,119,54,0.35)]'
+                        ? 'border-[#CC9E4A] bg-[#CC9E4A] text-[#0B0B0D]'
                         : 'border-white/[0.08] bg-[#18181C]/80 text-[#F7EBE0] hover:border-white/35'
                     }`}
                   >
@@ -316,7 +316,7 @@ export function ProductDetailClient({ product }: { product: ProductWithRelations
             type="button"
             onClick={handleAddToCart}
             disabled={!isInStock || (hasVariants && !selectedVariant)}
-            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-brand-cognac px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.4)] transition hover:bg-brand-amber disabled:cursor-not-allowed disabled:opacity-45"
+            className="flex flex-1 items-center justify-center gap-2 rounded-sm bg-[#CC9E4A] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0B0B0D] transition hover:bg-[#DFB66A] disabled:cursor-not-allowed disabled:opacity-45"
           >
             {addedFeedback ? (
               <>

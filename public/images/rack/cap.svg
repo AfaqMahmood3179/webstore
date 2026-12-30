@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" fill="none" role="img" aria-label="Structured 6-panel twill cap silhouette">
+  <defs>
+    <linearGradient id="crown" x1="160" y1="70" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#35343A"/>
+      <stop offset="52%" stop-color="#1A1A1E"/>
+      <stop offset="100%" stop-color="#0D0D10"/>
+    </linearGradient>
+    <linearGradient id="brim" x1="110" y1="260" x2="555" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28282E"/>
+      <stop offset="55%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#0A0A0D"/>
+    </linearGradient>
+    <linearGradient id="goldBtn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7CA8E"/>
+      <stop offset="100%" stop-color="#8C672A"/>
+    </linearGradient>
+    <filter id="capDrop" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g filter="url(#capDrop)">
+    <!-- Crown body -->
+    <path d="M128 278C128 164 208 82 320 82C432 82 512 164 512 278H128Z" fill="url(#crown)" stroke="#4C4A4F" stroke-opacity="0.55" stroke-width="2"/>
+    <!-- Panel seams -->
+    <path d="M320 86C282 146 254 210 242 276" stroke="#08080A" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M320 86C358 146 386 210 398 276" stroke="#08080A" stroke-opacity="0.7" stroke-width="3"/>
+    <path d="M320 86C288 146 260 210 248 276" stroke="#D8C29E" stroke-opacity="0.16" stroke-width="1"/>
+    <path d="M320 86C352 146 380 210 392 276" stroke="#D8C29E" stroke-opacity="0.16" stroke-width="1"/>
+    <!-- Top brass button -->
+    <ellipse cx="320" cy="84" rx="14" ry="8" fill="url(#goldBtn)"/>
+    <!-- Embroidered eyelets -->
+    <circle cx="212" cy="176" r="4.5" fill="#0B0B0D" stroke="#CC9E4A" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="288" cy="144" r="4.5" fill="#0B0B0D" stroke="#CC9E4A" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="352" cy="144" r="4.5" fill="#0B0B0D" stroke="#CC9E4A" stroke-opacity="0.35" stroke-width="1.2"/>
+    <circle cx="428" cy="176" r="4.5" fill="#0B0B0D" stroke="#CC9E4A" stroke-opacity="0.35" stroke-width="1.2"/>
+    <!-- Visor / Brim -->
+    <path d="M126 276C198 256 442 256 514 276C542 284 560 302 558 318C554 344 434 360 320 352C206 344 96 324 100 300C102 288 112 280 126 276Z" fill="url(#brim)" stroke="#554B3E" stroke-opacity="0.5" stroke-width="2"/>
+    <!-- Multi-row visor stitching -->
+    <path d="M132 292C228 274 416 276 530 298" stroke="#CC9E4A" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <path d="M124 306C222 292 418 294 538 312" stroke="#CC9E4A" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <!-- Subtle crown highlight -->
+    <path d="M168 230C188 152 246 106 318 96C260 120 218 168 196 238L168 230Z" fill="#FFFFFF" fill-opacity="0.06"/>
+  </g>
+</svg>

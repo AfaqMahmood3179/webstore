@@ -105,7 +105,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center gap-2 rounded-full bg-brand-cognac px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.35)] transition hover:bg-brand-amber disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-sm bg-[#CC9E4A] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0B0B0D] transition hover:bg-[#DFB66A] disabled:opacity-60"
       >
         <Mail className="h-4 w-4" />
         {pending ? 'Sending...' : 'Send Message'}

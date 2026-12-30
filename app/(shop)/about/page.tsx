@@ -74,7 +74,7 @@ export default async function AboutPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
             href="/inquiry"
-            className="rounded-full bg-brand-cognac px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-amber"
+            className="rounded-sm bg-[#CC9E4A] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] hover:bg-[#DFB66A]"
           >
             Submit B2B Inquiry
           </Link>

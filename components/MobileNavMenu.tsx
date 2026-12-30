@@ -5,11 +5,13 @@ import { useState } from 'react';
 import { Menu, Sparkles, X } from 'lucide-react';
 
 const LINKS = [
-  { href: '/shop', label: 'Shop All' },
+  { href: '/#interactive-rack', label: '3D Showroom Rack' },
+  { href: '/shop', label: 'Collections' },
   { href: '/category/leather-jackets', label: 'Leather Jackets' },
-  { href: '/category/hand-bags', label: 'Bags & Goods' },
-  { href: '/services', label: 'Bespoke & OEM' },
-  { href: '/inquiry', label: 'Wholesale' },
+  { href: '/customize', label: 'Design Studio' },
+  { href: '/services', label: 'OEM & Services' },
+  { href: '/inquiry', label: 'B2B Inquiry' },
+  { href: '/rfq', label: 'Request a Quote (RFQ)' },
   { href: '/about', label: 'Atelier' },
   { href: '/contact', label: 'Contact' },
 ];

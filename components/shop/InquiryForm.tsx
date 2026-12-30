@@ -129,7 +129,7 @@ export function InquiryForm({
           <select
             name="product_id"
             defaultValue={preselectedProductId ?? ''}
-            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
+            className="glass-input mt-1 [&>option]:bg-[#18181C] [&>option]:text-[#F7EBE0]"
           >
             <option value="">General / Custom Manufacturing</option>
             {products.map((p) => (
@@ -158,7 +158,7 @@ export function InquiryForm({
             name="inquiry_type"
             required
             defaultValue="Private Label / OEM"
-            className="glass-input mt-1 [&>option]:bg-white [&>option]:text-[#F7EBE0]"
+            className="glass-input mt-1 [&>option]:bg-[#18181C] [&>option]:text-[#F7EBE0]"
           >
             <option value="Private Label / OEM">Private Label / OEM</option>
             <option value="Wholesale Order">Wholesale Order</option>
@@ -248,7 +248,7 @@ export function InquiryForm({
       <button
         type="submit"
         disabled={pending}
-        className="inline-flex items-center gap-2 rounded-full bg-brand-cognac px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.35)] transition hover:bg-brand-amber disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-sm bg-[#CC9E4A] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#0B0B0D] transition hover:bg-[#DFB66A] disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
         {pending ? 'Submitting Inquiry...' : 'Submit B2B Inquiry'}

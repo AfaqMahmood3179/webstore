@@ -112,8 +112,11 @@ export async function Navbar() {
           aria-label="Primary navigation"
           className="hidden items-center gap-5 whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#D6CFC5] xl:flex"
         >
+          <Link href="/#interactive-rack" className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]">
+            Showroom
+          </Link>
           <Link href="/shop" className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]">
-            Shop All
+            Collections
           </Link>
           <Link
             href="/category/leather-jackets"
@@ -121,20 +124,14 @@ export async function Navbar() {
           >
             Jackets
           </Link>
-          <Link
-            href="/category/hand-bags"
-            className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]"
-          >
-            Bags &amp; Goods
+          <Link href="/customize" className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]">
+            Studio
           </Link>
           <Link href="/services" className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]">
-            Bespoke
+            OEM
           </Link>
           <Link href="/inquiry" className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]">
-            Wholesale
-          </Link>
-          <Link href="/about" className="shrink-0 whitespace-nowrap transition hover:text-[#E0B866]">
-            Atelier
+            B2B Quote
           </Link>
         </nav>
 

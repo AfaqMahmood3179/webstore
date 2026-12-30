@@ -51,7 +51,7 @@ export function LoginForm({ redirectTo }: { redirectTo: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-brand-cognac px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.35)] transition hover:bg-brand-amber disabled:opacity-60"
+        className="w-full rounded-sm bg-[#CC9E4A] px-4 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0B0B0D] transition hover:bg-[#DFB66A] disabled:opacity-60"
       >
         {pending ? 'Signing in...' : 'Sign In'}
       </button>

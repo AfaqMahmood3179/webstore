@@ -250,7 +250,7 @@ export function CheckoutClient({
         <button
           type="submit"
           disabled={submitting}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand-cognac px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(217,119,54,0.4)] transition hover:bg-brand-amber disabled:opacity-60"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-sm bg-[#CC9E4A] px-5 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#0B0B0D] transition hover:bg-[#DFB66A] disabled:opacity-60"
         >
           <Lock className="h-4 w-4" />
           {submitting ? 'Placing Order...' : 'Place COD Order'}

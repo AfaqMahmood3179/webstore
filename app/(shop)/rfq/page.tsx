@@ -13,7 +13,11 @@ export const metadata: Metadata = {
     'Submit technical specifications, materials, quantities, and branding requirements for custom leather and apparel manufacturing.',
 };
 
-export default async function RfqPage({ searchParams }: { searchParams: Promise<{ design?: string }> }) {
+export default async function RfqPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ design?: string; category?: string }>;
+}) {
   const params = await searchParams;
   let initialDesign: Record<string, string> | undefined;
   if (params.design) {
@@ -26,7 +30,7 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
       initialDesign = undefined;
     }
   }
-  let categories: Array<{ id: string; name: string }> = [];
+  let categories: Array<{ id: string; name: string; slug?: string }> = [];
   let defaultName = '';
   let defaultPhone = '';
   let defaultEmail = '';
@@ -36,13 +40,13 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
     const [{ data: catData }, { data: authData }] = await Promise.all([
       supabase
         .from('categories')
-        .select('id, name')
+        .select('id, name, slug')
         .eq('is_active', true)
         .order('sort_order', { ascending: true }),
       supabase.auth.getUser(),
     ]);
 
-    categories = (catData ?? []) as Array<{ id: string; name: string }>;
+    categories = (catData ?? []) as Array<{ id: string; name: string; slug?: string }>;
 
     if (authData.user) {
       defaultEmail = authData.user.email ?? '';
@@ -55,8 +59,12 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
       defaultPhone = prof?.phone ?? '';
     }
   } else {
-    categories = DEMO_CATEGORIES.map((c) => ({ id: c.id, name: c.name }));
+    categories = DEMO_CATEGORIES.map((c) => ({ id: c.id, name: c.name, slug: c.slug }));
   }
+
+  const matchedCategory = params.category
+    ? categories.find((c) => c.slug === params.category)
+    : undefined;
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
@@ -87,6 +95,7 @@ export default async function RfqPage({ searchParams }: { searchParams: Promise<
         defaultName={defaultName}
         defaultPhone={defaultPhone}
         defaultEmail={defaultEmail}
+        defaultCategoryId={matchedCategory?.id}
         initialDesign={initialDesign}
       />
     </div>

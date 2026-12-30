@@ -7,9 +7,9 @@ import { ArrowRight, Palette, Ruler, Scissors, Shirt } from 'lucide-react';
 
 type Garment = 'Leather Jacket' | 'Hoodie' | 'Sports Uniform';
 const options: Record<Garment, { image: string; materials: string[]; details: string[] }> = {
-  'Leather Jacket': { image: '/images/products/jacket.svg', materials: ['Full-grain cowhide', 'Lambskin', 'Sheepskin', 'PU leather'], details: ['Moto collar', 'Shirt collar', 'Stand collar', 'Hooded'] },
-  Hoodie: { image: '/images/products/custom-apparel.svg', materials: ['Cotton fleece', 'French terry', 'Cotton-poly blend', 'Organic cotton'], details: ['Pullover', 'Full zip', 'Half zip', 'Oversized'] },
-  'Sports Uniform': { image: '/images/products/custom-apparel.svg', materials: ['Polyester interlock', 'Polyester mesh', 'Performance knit', 'Recycled polyester'], details: ['Crew neck', 'V-neck', 'Polo collar', 'Quarter zip'] },
+  'Leather Jacket': { image: '/images/rack/moto-jacket.png', materials: ['Full-grain cowhide', 'Lambskin', 'Sheepskin', 'PU leather'], details: ['Moto collar', 'Shirt collar', 'Stand collar', 'Hooded'] },
+  Hoodie: { image: '/images/rack/hoodie.png', materials: ['Cotton fleece', 'French terry', 'Cotton-poly blend', 'Organic cotton'], details: ['Pullover', 'Full zip', 'Half zip', 'Oversized'] },
+  'Sports Uniform': { image: '/images/rack/sports-uniform.png', materials: ['Polyester interlock', 'Polyester mesh', 'Performance knit', 'Recycled polyester'], details: ['Crew neck', 'V-neck', 'Polo collar', 'Quarter zip'] },
 };
 const colors = [{name:'Jet Black',hex:'#171717'},{name:'Navy',hex:'#182a45'},{name:'Cognac',hex:'#9a5b35'},{name:'Forest',hex:'#254638'},{name:'Burgundy',hex:'#642d3b'},{name:'Stone',hex:'#b8aa98'},{name:'White',hex:'#f0eee9'},{name:'Custom Pantone',hex:'conic-gradient(#e66,#edc,#6a9,#69c,#a7c,#e66)'}];
 
@@ -60,7 +60,7 @@ export function ProductCustomizer() {
         <div><label className="mb-2 block text-xs font-semibold text-slate-300">09 · Estimated quantity</label><input type="number" min="1" value={quantity} onChange={e=>setQuantity(e.target.value)} className="glass-input"/></div>
       </div>
       <div><label className="mb-2 block text-xs font-semibold text-slate-300">10 · Special instructions</label><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Pockets, stitching, panels, fit, measurements, packaging or other details..." className="glass-input"/></div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5"><span className="inline-flex items-center gap-2 text-[11px] text-slate-400"><Scissors className="h-4 w-4 text-brand-tan"/>Custom made to your brief</span><Link href={`/rfq?design=${design}`} className="inline-flex items-center gap-2 rounded-full bg-brand-cognac px-5 py-3 text-xs font-bold text-white transition hover:bg-brand-amber">Continue to RFQ <ArrowRight className="h-4 w-4"/></Link></div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5"><span className="inline-flex items-center gap-2 text-[11px] text-[#C7BCB0]"><Scissors className="h-4 w-4 text-brand-tan"/>Custom made to your brief</span><Link href={`/rfq?design=${design}`} className="inline-flex items-center gap-2 rounded-sm bg-[#CC9E4A] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#0B0B0D] transition hover:bg-[#DFB66A]">Continue to RFQ <ArrowRight className="h-4 w-4"/></Link></div>
     </section>
   </div>;
 }
